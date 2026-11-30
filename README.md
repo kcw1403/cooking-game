@@ -55,5 +55,5 @@ GitHub Pages가 `main` 브랜치의 루트(`/`)를 그대로 배포합니다. �
 
 ## 출처
 
-- 요리 놀이 3D 그림: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT 라이선스, `img/fluent/LICENSE`)
+- 요리 놀이 3D 그림, 색칠 놀이 고양이·코끼리·병아리·앵무새·홍학·공작·나비·꿀벌·애벌레·메뚜기·달팽이·다람쥐·사슴·하마·고슴도치·소·오리 그림(Flat SVG를 색칠 칸으로 바꿈): [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT 라이선스, `img/fluent/LICENSE`)
 - 음성: Microsoft Azure Speech 텍스트 음성 변환(ko-KR-SunHiNeural)으로 만든 mp3
