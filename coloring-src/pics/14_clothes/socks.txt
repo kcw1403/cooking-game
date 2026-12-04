@@ -1,0 +1,8 @@
+// 양말 (clothes) — coloring.html PICS 항목 원문
+  { id: 'socks', name: '양말', cat: 'clothes',
+    regions: [
+      ...[SOCK, RR(116, 40, 68, 30, 8), SOCK_TOE].map(d => TX(d, 110, -14)),     // 뒤 양말 (몸, 목, 발끝)
+      SOCK, RR(116, 40, 68, 30, 8), SOCK_TOE,                                    // 앞 양말 (몸, 목, 발끝)
+      'M120 218Q120 262 150 270Q154 240 120 218Z',                               // 뒤꿈치
+    ],
+    details: [{ d: 'M130 48L130 64M150 48L150 64M170 48L170 64M240 34L240 50M260 34L260 50M280 34L280 50' }] },

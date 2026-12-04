@@ -1,0 +1,8 @@
+// 장화 (clothes) — coloring.html PICS 항목 원문
+  { id: 'boots', name: '장화', cat: 'clothes',
+    regions: [
+      ...[BOOT, RR(124, 44, 92, 30, 8), RR(126, 262, 188, 22, 8)].map(d => TX(d, 70, -12)), // 뒤 장화 (몸, 목, 밑창)
+      BOOT, RR(124, 44, 92, 30, 8), RR(126, 262, 188, 22, 8),                    // 앞 장화 (몸, 목, 밑창)
+      HEART(170, 160, 20),                                                       // 하트
+    ],
+    details: [] },

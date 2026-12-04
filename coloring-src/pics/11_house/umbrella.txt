@@ -1,0 +1,9 @@
+// 우산 (house) — coloring.html PICS 항목 원문
+  { id: 'umbrella', name: '우산', cat: 'house',
+    regions: [
+      'M190 150L210 150L210 252Q210 286 172 286Q138 286 138 254L158 254Q158 266 172 266Q190 266 190 252Z', // 손잡이
+      ...UMB, ...UMB.slice().reverse().map(MX),                                  // 우산 천 네 조각
+      E(200, 32, 14, 14),                                                        // 꼭지
+      DROP(64, 176), DROP(336, 184), DROP(300, 232),                             // 빗방울
+    ],
+    details: [] },

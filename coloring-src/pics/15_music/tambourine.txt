@@ -1,0 +1,9 @@
+// 탬버린 (music) — coloring.html PICS 항목 원문
+  { id: 'tambourine', name: '탬버린', cat: 'music',
+    regions: [
+      E(200, 150, 122, 122) + ER(200, 150, 96, 96),                              // 테
+      E(200, 150, 96, 96),                                                       // 가죽
+      STAR(200, 150, 42, 19),                                                    // 별
+      ...[0, 60, 120, 180, 240, 300].map(a => E(f1(200 + 109 * Math.cos(a * Math.PI / 180)), f1(150 + 109 * Math.sin(a * Math.PI / 180)), 14, 14)), // 방울
+    ],
+    details: [] },

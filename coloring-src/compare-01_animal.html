@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>01_animal 개선 전후 비교</title>
+<style>
+  body { font-family: 'Malgun Gothic', sans-serif; background: #f4efe6; color: #4a3426; margin: 16px; }
+  h1 { font-size: 20px; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+  .cell { background: #fff; border: 1px solid #d8cfc0; border-radius: 6px; padding: 6px; }
+  .cell h3 { margin: 0 0 4px; font-size: 13px; }
+  canvas { width: 100%; height: auto; display: block; background: #fff; }
+  .info { font-size: 11px; line-height: 1.5; white-space: pre-wrap; }
+  .bad { color: #c62828; font-weight: bold; }
+  h2 { font-size: 16px; margin: 10px 0 4px; }
+</style>
+</head>
+<body>
+<h1>01_animal 개선 전후 비교 (개선 전: coloring.html, 개선 후: pics/01_animal/*.txt)</h1>
+<p style="font-size:12px">겹쳐 보기: 주황 = 개선 전, 파랑 = 개선 후. 칸 지도: 칸마다 다른 색, 빨강 = 칸에 둘러싸인 흰 틈. 이 페이지는 로컬 웹서버로 열어야 합니다.</p>
+<div id="out"></div>
+<script src="helpers.js"></script>
+<script>
+const IDS = ['dog', 'cat', 'rabbit', 'bear', 'lion', 'elephant', 'giraffe', 'chick'];
+const VW = 400, VH = 300, K = 2;
+const evalEntry = txt => new Function('return [' + txt + ']')()[0];
+
+// coloring.html 엔진의 drawLines 와 같은 방식으로 선 그림을 그림
+function drawPic(cv, pic, color = '#4a3426', clear = true) {
+  const tmp = document.createElement('canvas'); tmp.width = VW * K; tmp.height = VH * K;
+  const ctx = tmp.getContext('2d'); ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = color;
+  pic.regions.forEach(d => { const p = new Path2D(d);
+    ctx.globalCompositeOperation = 'destination-out'; ctx.fill(p);
+    ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 4.2; ctx.stroke(p); });
+  pic.details.forEach(dt => { const p = new Path2D(dt.d);
+    if (dt.fill) { ctx.fillStyle = color === '#4a3426' ? dt.fill : color; ctx.fill(p); } else { ctx.lineWidth = 3.4; ctx.stroke(p); } });
+  const out = cv.getContext('2d'); if (clear) out.clearRect(0, 0, cv.width, cv.height);
+  out.drawImage(tmp, 0, 0);
+}
+
+function bboxOf(d) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  s.setAttribute('style', 'position:absolute;width:0;height:0;visibility:hidden'); p.setAttribute('d', d); s.appendChild(p); document.body.appendChild(s);
+  const b = p.getBBox(); s.remove(); return b;
+}
+
+// 칸마다 보이는 넓이, 둘러싸인 흰 틈, 그림 범위를 계산
+function analyze(pic) {
+  const ctx = document.createElement('canvas').getContext('2d');
+  const paths = pic.regions.map(d => new Path2D(d));
+  const own = new Int16Array(VW * VH).fill(-1);
+  for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++)
+    for (let i = paths.length - 1; i >= 0; i--) if (ctx.isPointInPath(paths[i], x + .5, y + .5)) { own[y * VW + x] = i; break; }
+  const area = new Array(paths.length).fill(0);
+  own.forEach(v => { if (v >= 0) area[v]++; });
+  // 바깥과 이어진 빈 곳을 지우고 남은 빈 곳 = 둘러싸인 흰 틈
+  const seen = new Uint8Array(VW * VH), st = [];
+  const push = (x, y) => { if (x < 0 || y < 0 || x >= VW || y >= VH) return; const k = y * VW + x; if (seen[k] || own[k] >= 0) return; seen[k] = 1; st.push(k); };
+  for (let x = 0; x < VW; x++) { push(x, 0); push(x, VH - 1); } for (let y = 0; y < VH; y++) { push(0, y); push(VW - 1, y); }
+  while (st.length) { const k = st.pop(), x = k % VW, y = (k / VW) | 0; push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1); }
+  const gaps = [], gapMask = new Uint8Array(VW * VH);
+  for (let k0 = 0; k0 < VW * VH; k0++) {
+    if (own[k0] >= 0 || seen[k0]) continue;
+    let n = 0, sx = 0, sy = 0; const q = [k0]; seen[k0] = 1;
+    while (q.length) { const k = q.pop(), x = k % VW, y = (k / VW) | 0; n++; sx += x; sy += y; gapMask[k] = 1;
+      [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].forEach(([a, b]) => { if (a < 0 || b < 0 || a >= VW || b >= VH) return; const j = b * VW + a; if (seen[j] || own[j] >= 0) return; seen[j] = 1; q.push(j); }); }
+    gaps.push({ area: n, x: Math.round(sx / n), y: Math.round(sy / n) });
+  }
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  [...pic.regions.map(d => [d, 2.1]), ...pic.details.map(dt => [dt.d, dt.fill ? 0 : 1.7])].forEach(([d, h]) => { const b = bboxOf(d);
+    x0 = Math.min(x0, b.x - h); y0 = Math.min(y0, b.y - h); x1 = Math.max(x1, b.x + b.width + h); y1 = Math.max(y1, b.y + b.height + h); });
+  const r1 = v => +v.toFixed(1);
+  return { regions: paths.length, details: pic.details.length, area, minArea: Math.min(...area), gaps,
+    bounds: [r1(x0), r1(y0), r1(x1), r1(y1)], outOfCanvas: x0 < 0 || y0 < 0 || x1 > VW || y1 > VH, own, gapMask };
+}
+
+function drawMap(cv, a) {
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(VW, VH);
+  for (let k = 0; k < VW * VH; k++) { const v = a.own[k]; let c = [255, 255, 255];
+    if (a.gapMask[k]) c = [230, 30, 30]; else if (v >= 0) { const h = v * 47 % 360, f = n => { const t = (n + h / 30) % 12; return Math.round(255 * (.72 - .22 * Math.max(-1, Math.min(t - 3, 9 - t, 1)))); }; c = [f(0), f(8), f(4)]; }
+    img.data.set([...c, 255], k * 4); }
+  const t = document.createElement('canvas'); t.width = VW; t.height = VH; t.getContext('2d').putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(t, 0, 0, cv.width, cv.height);
+}
+
+const mk = () => { const c = document.createElement('canvas'); c.width = VW * K; c.height = VH * K; return c; };
+const infoText = a => `칸 ${a.regions}개, details ${a.details}개\n칸 넓이: ${a.area.join(', ')}\n가장 작은 칸: ${a.minArea}\n범위(선 포함): x ${a.bounds[0]}~${a.bounds[2]}, y ${a.bounds[1]}~${a.bounds[3]}\n둘러싸인 흰 틈: ${a.gaps.length ? a.gaps.map(g => `${g.area}(${g.x},${g.y})`).join(', ') : '없음'}`;
+
+(async () => {
+  const html = await (await fetch('../coloring.html')).text();
+  const out = document.getElementById('out'); window.RESULT = {}; window.ERR = [];
+  for (const id of IDS) {
+    try {
+      const s = html.indexOf(`{ id: '${id}'`), e = html.indexOf("\n  { id: '", s + 5);
+      const before = evalEntry(html.slice(s, e));
+      const after = evalEntry(await (await fetch(`pics/01_animal/${id}.txt`)).text());
+      const aB = analyze(before), aA = analyze(after);
+      const h = document.createElement('h2'); h.textContent = `${after.name} (${id})`; out.appendChild(h);
+      const row = document.createElement('div'); row.className = 'row'; out.appendChild(row);
+      const cell = (title, cv, info) => { const c = document.createElement('div'); c.className = 'cell'; c.innerHTML = `<h3>${title}</h3>`; c.appendChild(cv);
+        if (info) { const p = document.createElement('div'); p.className = 'info'; p.textContent = info; c.appendChild(p); } row.appendChild(c); };
+      const c1 = mk(), c2 = mk(), c3 = mk(), c4 = mk();
+      drawPic(c1, before); drawPic(c2, after);
+      drawPic(c3, before, 'rgba(240,120,0,.75)'); drawPic(c3, after, 'rgba(20,90,220,.75)', false);
+      drawMap(c4, aA);
+      cell('개선 전', c1, infoText(aB)); cell('개선 후', c2, infoText(aA)); cell('겹쳐 보기', c3); cell('개선 후 칸 지도', c4);
+      const slim = a => ({ regions: a.regions, details: a.details, area: a.area, minArea: a.minArea, gaps: a.gaps, bounds: a.bounds, outOfCanvas: a.outOfCanvas });
+      window.RESULT[id] = { before: slim(aB), after: slim(aA) };
+    } catch (err) { window.ERR.push(id + ': ' + err.message); const p = document.createElement('p'); p.className = 'bad'; p.textContent = `${id}: ${err.message}`; out.appendChild(p); }
+  }
+  window.DONE = true;
+})();
+</script>
+</body>
+</html>

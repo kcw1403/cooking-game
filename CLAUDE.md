@@ -41,6 +41,8 @@
 | `voice/list.js` | 음성 mp3 목록 (`VOICE_FILES`: mp3 이름 → 문장). mp3도 `voice/`에 둔다 |
 | `tools/voice-lines.html` | 개발용 도구. 다섯 화면의 `voiceLines()`를 모아 음성 문장표를 만든다 |
 | `docs/음성문장.txt` | 음성 문장표 (mp3 이름, 문장, 쓰는 놀이). `tools/voice-lines.html` 결과를 저장한 것 |
+| `coloring-src/` | 색칠 그림 개발 자료. 앱은 쓰지 않음. `custom/`(원본 선 그림 이미지), `pics/`(그림별 현재 모습 png와 PICS 코드 txt), `contact-sheet.png`(144장 목록), `index.csv`, `rules.md`(그림 규칙 발췌) |
+| `coloring-src/tools/` | 선 그림 이미지를 `PICS` 항목으로 바꾸는 Python 스크립트(`trace.py`, `config.py`, `apply.py`, `gen.py`). 쓰는 방법은 `coloring-src/tools/README.md` |
 
 ## 코드 규칙
 - 각 놀이는 HTML 파일 하나에 CSS·JS를 모두 넣는다. 외부 라이브러리, 이미지, 소리 파일을 쓰지 않는다. 그림은 이모지, CSS, SVG로 그린다. 예외: 음성 mp3와 그 목록(`voice/`), 요리 놀이 3D 그림(`img/fluent/`)만 따로 둔다.

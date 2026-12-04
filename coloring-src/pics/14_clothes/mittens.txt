@@ -1,0 +1,6 @@
+// 장갑 (clothes) — coloring.html PICS 항목 원문
+  { id: 'mittens', name: '장갑', cat: 'clothes',
+    regions: [
+      ...MITTEN, ...MITTEN.map(MX),                                              // 장갑 두 짝 (엄지, 손, 목, 하트)
+    ],
+    details: [{ d: 'M160 276Q200 296 240 276' }] },
