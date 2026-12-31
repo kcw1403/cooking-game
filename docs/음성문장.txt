@@ -1,10 +1,11 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1302개, 글자 8304자
+# 문장 1317개, 글자 8447자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
 b977095e	숫자 놀이	index
 018bad28	색칠 놀이	index
+fd51dabf	생각 놀이터	index
 65bdd6be	만들고 싶은 요리를 눌러요!	cooking
 bf58fa9c	그만할까요?	cooking
 2305b23b	보글보글! 거품을 톡톡 터뜨려 볼까요?	cooking
@@ -18,11 +19,11 @@ b25662eb	다 올렸으면 초록 버튼을 눌러요!	cooking
 37963454	오븐에서 맛있게 익고 있어요!	cooking
 70acf494	계속 꾹 누르고 있어요!	cooking
 f607c3ef	이제 컵을 눌러서 쭉쭉 마셔요!	cooking
-bd08dee4	잘했어요!	cooking,hangul,numbers,coloring
-5320f3c4	최고예요!	cooking,hangul,numbers,coloring
+bd08dee4	잘했어요!	cooking,hangul,numbers,coloring,think
+5320f3c4	최고예요!	cooking,hangul,numbers,coloring,think
 a863bc61	우와, 멋져요!	cooking
 513d1984	참 잘했어요!	cooking,hangul
-6bbdfccc	대단해요!	cooking,hangul,numbers
+6bbdfccc	대단해요!	cooking,hangul,numbers,think
 338e3e39	맛있는 샌드위치를 다 만들었어요!	cooking
 5cb57c9a	채소에 묻은 흙을 쓱쓱 문질러서 깨끗하게 씻어요!	cooking
 cfeee857	토마토를 잘라요. 하얀 점선을 위에서 아래로 쓱 내려요!	cooking
@@ -78,8 +79,8 @@ e1b5d388	김밥 완성! 김밥을 하나씩 눌러서 냠냠 먹어요!	cooking
 db3e36c2	빨간 버튼을 꾹 누르고 있으면 믹서가 돌아가요!	cooking
 0eded171	믹서 통을 꾹 잡고 컵으로 옮겨서 따라요!	cooking
 b8a21865	빨대를 눌러서 컵에 꽂아요!	cooking
-8366f1de	맞았어요!	hangul,numbers
-c3c83526	다시 해 볼까요?	hangul
+8366f1de	맞았어요!	hangul,numbers,think
+c3c83526	다시 해 볼까요?	hangul,think
 2ef6076f	아기 모드	hangul,coloring
 154b5ea6	언니 형 모드	hangul,coloring
 bd1704e6	기역	hangul
@@ -582,24 +583,24 @@ b4a71f2f	산	hangul
 1d040cce	개!	hangul
 a5ee812a	개는 어디 있을까요?	hangul
 6892b2ba	고양이	hangul
-39ef2a01	고양이!	hangul
+39ef2a01	고양이!	hangul,think
 7862a563	고양이는 어디 있을까요?	hangul
 939f0c3c	양	hangul
 8ce1c439	토끼	hangul
-df67b1c8	토끼!	hangul
+df67b1c8	토끼!	hangul,think
 120a201c	토끼는 어디 있을까요?	hangul
 5b25e9c1	사자	hangul
-5caf2ba0	사자!	hangul
+5caf2ba0	사자!	hangul,think
 cbf84af4	사자는 어디 있을까요?	hangul
-f0a50922	호랑이	hangul
-d6cd2fb9	호랑이!	hangul
+f0a50922	호랑이	hangul,think
+d6cd2fb9	호랑이!	hangul,think
 4ee4be9b	호랑이는 어디 있을까요?	hangul
 9356a23c	랑	hangul
-f4445313	코끼리	hangul
-b98ef7b6	코끼리!	hangul
+f4445313	코끼리	hangul,think
+b98ef7b6	코끼리!	hangul,think
 7b36e672	코끼리는 어디 있을까요?	hangul
 9ab439cd	기린	hangul
-75b72e84	기린!	hangul
+75b72e84	기린!	hangul,think
 5a4d22fc	기린은 어디 있을까요?	hangul
 b44d642f	린	hangul
 6adb12f6	원숭이	hangul
@@ -608,21 +609,21 @@ b44d642f	린	hangul
 54a3620f	원	hangul
 27aafa38	숭	hangul
 7461766f	곰	hangul
-836d3cca	곰!	hangul
+836d3cca	곰!	hangul,think
 476bd1ca	곰은 어디 있을까요?	hangul
-f3e47fa1	돼지	hangul
-70b4b680	돼지!	hangul
+f3e47fa1	돼지	hangul,think
+70b4b680	돼지!	hangul,think
 cf625ed4	돼지는 어디 있을까요?	hangul
-e62e6ffe	소!	hangul
+e62e6ffe	소!	hangul,think
 2b38c7da	소는 어디 있을까요?	hangul
 544ccd0f	말	hangul
-e2e6ff6a	말!	hangul
+e2e6ff6a	말!	hangul,think
 33378d6a	말은 어디 있을까요?	hangul
 ebd066e1	여우	hangul
-f911c040	여우!	hangul
+f911c040	여우!	hangul,think
 7c9e7d14	여우는 어디 있을까요?	hangul
-0abe3e31	판다	hangul
-f97bb330	판다!	hangul
+0abe3e31	판다	hangul,think
+f97bb330	판다!	hangul,think
 06e76c84	판다는 어디 있을까요?	hangul
 1490194f	판	hangul
 5b17e3ea	쥐!	hangul
@@ -643,17 +644,17 @@ a30ce218	하마는 어디 있을까요?	hangul
 0155e84d	오리	hangul
 863ce204	오리!	hangul
 63b64248	오리는 어디 있을까요?	hangul
-ad2464e5	고래	hangul
-544aa08c	고래!	hangul
+ad2464e5	고래	hangul,think
+544aa08c	고래!	hangul,think
 136e9b30	고래는 어디 있을까요?	hangul
-e7883d89	문어	hangul
-23790f78	문어!	hangul
+e7883d89	문어	hangul,think
+23790f78	문어!	hangul,think
 e74f558c	문어는 어디 있을까요?	hangul
 3c516047	문	hangul
-7b9eccfe	게!	hangul
+7b9eccfe	게!	hangul,think
 16389eda	게는 어디 있을까요?	hangul
-bbd28ffa	거북이	hangul
-877875c1	거북이!	hangul
+bbd28ffa	거북이	hangul,think
+877875c1	거북이!	hangul,think
 4d3f67a3	거북이는 어디 있을까요?	hangul
 8346cb0c	북	hangul
 44086ba3	물고기	hangul
@@ -661,7 +662,7 @@ bbd28ffa	거북이	hangul
 31095c22	물고기는 어디 있을까요?	hangul
 385159fb	물	hangul
 775bfe68	상어	hangul
-2ed14ceb	상어!	hangul
+2ed14ceb	상어!	hangul,think
 db1e1e05	상어는 어디 있을까요?	hangul
 43a66d4c	상	hangul
 2dfdb22b	돌고래	hangul
@@ -676,7 +677,7 @@ f42ffe1a	돌고래는 어디 있을까요?	hangul
 0b62dd6c	새우!	hangul
 ee0cdf10	새우는 어디 있을까요?	hangul
 4793ac19	나비	hangul
-e5781c28	나비!	hangul
+e5781c28	나비!	hangul,think
 1b3b42fc	나비는 어디 있을까요?	hangul
 c67994d9	개미	hangul
 69658268	개미!	hangul
@@ -687,30 +688,30 @@ c67994d9	개미	hangul
 ce15f035	거미	hangul
 8088ef7c	거미!	hangul
 06407a20	거미는 어디 있을까요?	hangul
-f536904a	무당벌레	hangul
-6fe55871	무당벌레!	hangul
+f536904a	무당벌레	hangul,think
+6fe55871	무당벌레!	hangul,think
 c6968d53	무당벌레는 어디 있을까요?	hangul
 7b5e5b74	당	hangul
 60fc2042	달팽이	hangul
 0fe6fbd9	달팽이!	hangul
 0c823f3b	달팽이는 어디 있을까요?	hangul
-685e3d8b	달	hangul
+685e3d8b	달	hangul,think
 37905068	팽	hangul
-36e20015	사과	hangul
-99c651dc	사과!	hangul
+36e20015	사과	hangul,think
+99c651dc	사과!	hangul,think
 8e3b5800	사과는 어디 있을까요?	hangul
-6f4628db	바나나	hangul
-2572818e	바나나!	hangul
+6f4628db	바나나	hangul,think
+2572818e	바나나!	hangul,think
 914cfd6a	바나나는 어디 있을까요?	hangul
-e940b75d	포도	hangul
-ace0d834	포도!	hangul
+e940b75d	포도	hangul,think
+ace0d834	포도!	hangul,think
 e259cbb8	포도는 어디 있을까요?	hangul
 6f7bb355	딸기	hangul
-f3bb7f9c	딸기!	hangul
+f3bb7f9c	딸기!	hangul,think
 a8919c40	딸기는 어디 있을까요?	hangul
 3c548647	딸	hangul
 1223b8f6	수박	hangul
-653bfa75	수박!	hangul
+653bfa75	수박!	hangul,think
 0a17729b	수박은 어디 있을까요?	hangul
 0f493a70	박	hangul
 afa5faf9	복숭아	hangul
@@ -729,8 +730,8 @@ b69b6fe5	파인애플	hangul
 7f046884	파인애플은 어디 있을까요?	hangul
 fca2d787	인	hangul
 0886946b	플	hangul
-7504b815	키위	hangul
-6a6df9dc	키위!	hangul
+7504b815	키위	hangul,think
+6a6df9dc	키위!	hangul,think
 9028a000	키위는 어디 있을까요?	hangul
 605fc3f3	귤	hangul
 88c14396	귤!	hangul
@@ -744,8 +745,8 @@ bbc46bc0	멜론!	hangul
 e365aea0	멜론은 어디 있을까요?	hangul
 d85255db	멜	hangul
 e44f42bf	론	hangul
-be7e1818	당근	hangul
-198021bb	당근!	hangul
+be7e1818	당근	hangul,think
+198021bb	당근!	hangul,think
 77d99e61	당근은 어디 있을까요?	hangul
 785fe9bb	근	hangul
 f6644e0d	감자	hangul
@@ -759,14 +760,14 @@ ce835423	옥수수!	hangul
 6e42a56f	토마토	hangul
 e0ea39ca	토마토!	hangul
 63faa976	토마토는 어디 있을까요?	hangul
-a9c9dbc5	오이	hangul
-2cc527ec	오이!	hangul
+a9c9dbc5	오이	hangul,think
+2cc527ec	오이!	hangul,think
 25d7bc90	오이는 어디 있을까요?	hangul
 94ac5890	양파	hangul
 bc4f9ea3	양파!	hangul
 c8cd135d	양파는 어디 있을까요?	hangul
-6e480b34	버섯	hangul
-b069720f	버섯!	hangul
+6e480b34	버섯	hangul,think
+b069720f	버섯!	hangul,think
 0208d8cd	버섯은 어디 있을까요?	hangul
 29a6445e	섯	hangul
 6bfab19d	우유	hangul
@@ -775,8 +776,8 @@ b7a5caf4	우유!	hangul
 66187071	피자	hangul
 0878cdf0	피자!	hangul
 85256ec4	피자는 어디 있을까요?	hangul
-f15b5e7d	치즈	hangul
-4ed58ad4	치즈!	hangul
+f15b5e7d	치즈	hangul,think
+4ed58ad4	치즈!	hangul,think
 83390258	치즈는 어디 있을까요?	hangul
 ef4c2e10	빵	hangul
 e5ecb723	빵!	hangul
@@ -801,28 +802,28 @@ a4dbfaf2	케이크!	hangul
 3a389801	사탕!	hangul
 230904af	사탕은 어디 있을까요?	hangul
 4f8d5030	탕	hangul
-938b033e	자동차	hangul
-62d5e9cd	자동차!	hangul
+938b033e	자동차	hangul,think
+62d5e9cd	자동차!	hangul,think
 28b9bf1f	자동차는 어디 있을까요?	hangul
 5b5c9614	동	hangul
 02094685	기차	hangul
-d89a342c	기차!	hangul
+d89a342c	기차!	hangul,think
 5fe00150	기차는 어디 있을까요?	hangul
-e94d85d5	버스	hangul
-3909df1c	버스!	hangul
+e94d85d5	버스	hangul,think
+3909df1c	버스!	hangul,think
 d19686c0	버스는 어디 있을까요?	hangul
 e4b3f4fa	비행기	hangul
-e24a74c1	비행기!	hangul
+e24a74c1	비행기!	hangul,think
 63aba4a3	비행기는 어디 있을까요?	hangul
 8b85cfa4	행	hangul
 dda27b8a	배!	hangul
 5a34f1b6	배는 어디 있을까요?	hangul
 0d188633	자전거	hangul
-af9b0e56	자전거!	hangul
+af9b0e56	자전거!	hangul,think
 7403b312	자전거는 어디 있을까요?	hangul
 009afed3	전	hangul
 22b63f90	헬리콥터	hangul
-55e643a3	헬리콥터!	hangul
+55e643a3	헬리콥터!	hangul,think
 6a31ae5d	헬리콥터는 어디 있을까요?	hangul
 6885988b	헬	hangul
 df9611e0	콥	hangul
@@ -839,12 +840,12 @@ edadf553	경찰차!	hangul
 400a874d	경찰차는 어디 있을까요?	hangul
 b761dfe8	경	hangul
 349504af	찰	hangul
-4dbedad8	로켓	hangul
-5c72b5fb	로켓!	hangul
+4dbedad8	로켓	hangul,think
+5c72b5fb	로켓!	hangul,think
 4e438fa1	로켓은 어디 있을까요?	hangul
 159666e2	켓	hangul
-a99ba9fe	트랙터	hangul
-df0c6a0d	트랙터!	hangul
+a99ba9fe	트랙터	hangul,think
+df0c6a0d	트랙터!	hangul,think
 7cb846df	트랙터는 어디 있을까요?	hangul
 9b56aed4	랙	hangul
 e7efd97c	택시	hangul
@@ -852,16 +853,16 @@ e7efd97c	택시	hangul
 328924b1	택시는 어디 있을까요?	hangul
 578d5cc8	택	hangul
 4d688005	모자	hangul
-ff81b8ac	모자!	hangul
+ff81b8ac	모자!	hangul,think
 32dcccd0	모자는 어디 있을까요?	hangul
-676de1f9	바지	hangul
-a9fa8708	바지!	hangul
+676de1f9	바지	hangul,think
+a9fa8708	바지!	hangul,think
 a14d45dc	바지는 어디 있을까요?	hangul
 506b6284	양말	hangul
-3e0c49bf	양말!	hangul
+3e0c49bf	양말!	hangul,think
 a16e361d	양말은 어디 있을까요?	hangul
-fbf3b54d	우산	hangul
-0ca69904	우산!	hangul
+fbf3b54d	우산	hangul,think
+0ca69904	우산!	hangul,think
 1281b77c	우산은 어디 있을까요?	hangul
 3131c24d	시계	hangul
 dd551004	시계!	hangul
@@ -870,10 +871,10 @@ dd551004	시계!	hangul
 dd37f319	가방!	hangul
 34466927	가방은 어디 있을까요?	hangul
 0aa16615	의자	hangul
-f013e3dc	의자!	hangul
+f013e3dc	의자!	hangul,think
 73019a00	의자는 어디 있을까요?	hangul
-6f616e90	공	hangul
-076140a3	공!	hangul
+6f616e90	공	hangul,think
+076140a3	공!	hangul,think
 323222c9	공은 어디 있을까요?	hangul
 2a2a10ee	운동화	hangul
 2f3875dd	운동화!	hangul
@@ -899,22 +900,22 @@ bfd04db1	연필	hangul
 b6c428b0	연필은 어디 있을까요?	hangul
 749edb6f	연	hangul
 c0862313	필	hangul
-f526ee79	선물	hangul
-44493488	선물!	hangul
+f526ee79	선물	hangul,think
+44493488	선물!	hangul,think
 5ff66c28	선물은 어디 있을까요?	hangul
 24a63c7f	선	hangul
-259ff6a6	해!	hangul
+259ff6a6	해!	hangul,think
 7734a322	해는 어디 있을까요?	hangul
-f65b129e	달!	hangul
+f65b129e	달!	hangul,think
 1ff71606	달은 어디 있을까요?	hangul
 4047f493	별	hangul
 e3463436	별!	hangul
 22ea2c3e	별은 어디 있을까요?	hangul
-778c18a9	나무	hangul
-b98a9e18	나무!	hangul
+778c18a9	나무	hangul,think
+b98a9e18	나무!	hangul,think
 3b429b2c	나무는 어디 있을까요?	hangul
-c56388f2	꽃	hangul
-8eb06429	꽃!	hangul
+c56388f2	꽃	hangul,think
+8eb06429	꽃!	hangul,think
 e95f2cd7	꽃은 어디 있을까요?	hangul
 5e57fa1d	구름	hangul
 c07eec74	구름!	hangul
@@ -927,8 +928,8 @@ fabb2362	눈사람!	hangul
 f0e10622	눈사람은 어디 있을까요?	hangul
 0c5f3fb7	눈	hangul
 885690eb	람	hangul
-d140f15f	무지개	hangul
-e73c295a	무지개!	hangul
+d140f15f	무지개	hangul,think
+e73c295a	무지개!	hangul,think
 7049ab06	무지개는 어디 있을까요?	hangul
 018683b1	번개	hangul
 f6c11bb0	번개!	hangul
@@ -1303,3 +1304,17 @@ fc7dc81e	판다를 칠해 볼까요?	coloring
 9409a842	하마를 칠해 볼까요?	coloring
 2b39246a	고슴도치를 칠해 볼까요?	coloring
 8d9d16bb	얼룩말을 칠해 볼까요?	coloring
+6f1ca4f3	쉬운 놀이	think
+c3e8641d	어려운 놀이	think
+f3a696fc	규칙 찾기	think
+ed62673a	그림자 짝 찾기	think
+f1a7fe28	카드 짝 맞추기	think
+abd96fff	다음에는 무엇이 올까요?	think
+050b1683	빈칸에는 무엇이 들어갈까요?	think
+e75fa0cf	그림을 그림자에 놓아 보세요!	think
+9945d0f1	같은 그림을 찾아보세요!	think
+a3f34d6b	그림과 이름을 짝지어 보세요!	think
+948fac91	짝을 찾았어요!	think
+34c0c39b	스티커를 받았어요!	think
+92382050	한 번 더 할까요?	think
+351f766f	강아지!	think
