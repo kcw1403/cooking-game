@@ -1,0 +1,11 @@
+{
+  "name": "cooking-game-tools",
+  "private": true,
+  "description": "개발용 도구만 있습니다. 놀이 화면은 이 파일 없이 그대로 열립니다.",
+  "scripts": {
+    "assets": "node scripts/process-assets.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

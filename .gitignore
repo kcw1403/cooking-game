@@ -1,3 +1,4 @@
 # 색칠 그림 변환 도구의 중간 결과
 coloring-src/tools/out/
 __pycache__/
+node_modules/

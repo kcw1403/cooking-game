@@ -44,11 +44,12 @@
 | `voice/list.js` | 음성 mp3 목록 (`VOICE_FILES`: mp3 이름 → 문장). mp3도 `voice/`에 둔다 |
 | `tools/voice-lines.html` | 개발용 도구. 일곱 화면의 `voiceLines()`를 모아 음성 문장표를 만든다 |
 | `docs/음성문장.txt` | 음성 문장표 (mp3 이름, 문장, 쓰는 놀이). `tools/voice-lines.html` 결과를 저장한 것 |
+| `assets/raw/`, `public/assets/` | 이미지 AI로 만든 그림의 원본과 게임용 그림. `scripts/process-assets.js`(`npm run assets`)가 누끼·크기·압축을 하고, `public/assets/toddler-assets.js`가 화면에 연결한다. 규칙은 스킬 `toddler-game-assets`. `package.json`은 이 도구용이고 놀이 화면은 쓰지 않는다 |
 | `coloring-src/` | 색칠 그림 개발 자료. 앱은 쓰지 않음. `custom/`(원본 선 그림 이미지), `pics/`(그림별 현재 모습 png와 PICS 코드 txt), `contact-sheet.png`(144장 목록), `index.csv`, `rules.md`(그림 규칙 발췌) |
 | `coloring-src/tools/` | 선 그림 이미지를 `PICS` 항목으로 바꾸는 Python 스크립트(`trace.py`, `config.py`, `apply.py`, `gen.py`). 쓰는 방법은 `coloring-src/tools/README.md` |
 
 ## 코드 규칙
-- 각 놀이는 HTML 파일 하나에 CSS·JS를 모두 넣는다. 외부 라이브러리, 이미지, 소리 파일을 쓰지 않는다. 그림은 이모지, CSS, SVG로 그린다. 예외: 음성 mp3와 그 목록(`voice/`), 요리 놀이 3D 그림(`img/fluent/`)만 따로 둔다.
+- 각 놀이는 HTML 파일 하나에 CSS·JS를 모두 넣는다. 외부 라이브러리, 이미지, 소리 파일을 쓰지 않는다. 그림은 이모지, CSS, SVG로 그린다. 예외: 음성 mp3와 그 목록(`voice/`), 요리 놀이 3D 그림(`img/fluent/`), 이미지 AI로 만든 그림(`public/assets/`)만 따로 둔다.
 - 요리 놀이(`cooking.html`)는 화면에 들어온 이모지 글자를 `img/fluent/<코드>.png`(Microsoft Fluent Emoji 3D, MIT)로 자동으로 바꾼다. 새 이모지를 쓰면 같은 저장소의 3D PNG를 `img/fluent/`에 넣고 `FLUENT` 목록에 코드를 추가한다. 그림이 없는 이모지는 글자 그대로 보인다.
 - 그림을 SVG·CSS·canvas로 직접 그릴 때는 프로젝트 스킬 `svg-3d-style`(`.claude/skills/svg-3d-style/SKILL.md`)의 3D 그림체 규칙을 따른다.
 - 다크 모드에서도 밝은 색 그대로 보이게, 모든 화면에 `<meta name="color-scheme" content="only light">`와 `:root { color-scheme: only light; }`("화면 고정" CSS 블록 안)를 둔다. 새 화면에도 넣는다.
