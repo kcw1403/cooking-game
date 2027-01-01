@@ -12,12 +12,14 @@
   :root {
     --u: min(1vw, 1vh);
     --bg: #e9fbfb; --ink: #3c3a55; --card: #fff; --c1: #ff7fa8; --c2: #2fb9b3; --c3: #ffb52e;
-    --head: calc(var(--u) * 10);
+    --head: calc(var(--u) * 11);
+    --stripe: repeating-linear-gradient(90deg, #ff8fb3 0 calc(var(--u) * 7), #fff 0 calc(var(--u) * 14));   /* 차양 줄무늬 */
+    --scallop: radial-gradient(ellipse calc(var(--u) * 3.5) calc(var(--u) * 3) at calc(var(--u) * 3.5) 0, #ff8fb3 97%, transparent), radial-gradient(ellipse calc(var(--u) * 3.5) calc(var(--u) * 3) at calc(var(--u) * 10.5) 0, #fff 97%, transparent);   /* 차양 끝 물결 */
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
   body {
-    background: var(--bg); color: var(--ink); overflow: hidden;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 calc(var(--u) * 5), transparent 0 calc(var(--u) * 10)), linear-gradient(#e6fafa 0 72%, #f6e3c8 72%, #ecd0a8); color: var(--ink); overflow: hidden;
     font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     touch-action: manipulation; user-select: none; -webkit-user-select: none;
   }
@@ -25,12 +27,21 @@
   svg { display: block; }
 
   header { height: calc(var(--head) + env(safe-area-inset-top)); display: flex; align-items: center; gap: calc(var(--u) * 1.6); padding: env(safe-area-inset-top) calc(var(--u) * 2.4) 0; }
+  /* 첫 화면 말고는 머리줄이 가게 차양과 간판이 됨 */
+  body.in header { position: relative; z-index: 5; background: var(--stripe); box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * 1) rgba(0,0,0,.12); }
+  body.in header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--u) * 3); background: var(--scallop); background-size: calc(var(--u) * 14) 100%; filter: drop-shadow(0 calc(var(--u) * .5) calc(var(--u) * .3) rgba(0,0,0,.12)); pointer-events: none; }
+  body.in main { padding-top: calc(var(--u) * 2.5); }
   #homeBtn { font-size: calc(var(--u) * 4); width: calc(var(--u) * 7.6); height: calc(var(--u) * 7.6); border-radius: calc(var(--u) * 2.2); background: var(--card); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.1); }
   #homeBtn:active { transform: translateY(calc(var(--u) * .4)); box-shadow: none; }
-  #title { font-size: calc(var(--u) * 4); font-weight: 800; flex: 1; white-space: nowrap; }
+  #title { flex: 1; display: flex; justify-content: center; }
+  #title span { display: flex; align-items: center; gap: calc(var(--u) * 1); height: calc(var(--u) * 8.4); padding: 0 calc(var(--u) * 2); border-radius: calc(var(--u) * 2.6); background: linear-gradient(#fffdf6, #ffeecb); border: calc(var(--u) * .6) solid #d79a55; box-shadow: 0 calc(var(--u) * .5) 0 rgba(120,70,20,.35); font-size: calc(var(--u) * 3.7); font-weight: 900; color: #b4466c; white-space: nowrap; }
+  #title svg { height: calc(var(--u) * 7); width: calc(var(--u) * 4.4); }
+  body:not(.in) #title { visibility: hidden; }
   /* 오늘 온 손님 수 */
   #dots { display: flex; gap: calc(var(--u) * 1); }
-  #dots i { width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.4); border-radius: 50%; background: #cfe8e8; transition: background .3s; }
+  #dots { background: rgba(255,255,255,.92); padding: calc(var(--u) * 1.1); border-radius: calc(var(--u) * 3); }
+  #dots:empty { display: none; }
+  #dots i { width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%; background: #d5dfe0; transition: background .3s; }
   #dots i.on { background: var(--c1); }
   #purse { display: flex; align-items: center; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 4); font-weight: 900; background: var(--card); padding: calc(var(--u) * .9) calc(var(--u) * 2.4) calc(var(--u) * .9) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 4); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.08); }
   #purse svg { width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
@@ -48,18 +59,27 @@
 
   /* ---------- 첫 화면: 가게 ---------- */
   #home { gap: calc(var(--u) * 3); }
-  #store { position: relative; width: calc(var(--u) * 84); height: calc(var(--u) * 48); border-radius: calc(var(--u) * 4); background: linear-gradient(#fffaf0, #ffe9d2); box-shadow: 0 calc(var(--u) * 1) 0 rgba(0,0,0,.1); overflow: hidden; }
-  .awning { height: calc(var(--u) * 11); background: repeating-linear-gradient(90deg, #ff8fb3 0 calc(var(--u) * 7), #fff 0 calc(var(--u) * 14)); box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 1) rgba(0,0,0,.12); border-radius: 0 0 calc(var(--u) * 3) calc(var(--u) * 3); }
-  #shown { display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 2); height: calc(var(--u) * 14); font-size: calc(var(--u) * 9); line-height: 1; }
+  #store { position: relative; width: calc(var(--u) * 84); height: calc(var(--u) * 60); }
+  /* 지붕 간판: 전구가 둘러싼 이름판과 커다란 아이스크림 두 개 */
+  #sign { position: absolute; z-index: 2; left: 50%; top: calc(var(--u) * 2); transform: translateX(-50%); height: calc(var(--u) * 12.5); padding: 0 calc(var(--u) * 4); display: flex; align-items: center; border-radius: calc(var(--u) * 4); background: linear-gradient(#ff8db2, #ee5688); border: calc(var(--u) * 1.1) dotted #ffe27a; outline: calc(var(--u) * .7) solid #c93f70; color: #fff; font-size: calc(var(--u) * 6.4); font-weight: 900; white-space: nowrap; text-shadow: 0 calc(var(--u) * .5) 0 rgba(150,20,70,.45); }
+  #store .giant { position: absolute; z-index: 3; top: calc(var(--u) * -3); width: calc(var(--u) * 15); height: calc(var(--u) * 27); filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * .5) rgba(0,0,0,.2)); }
+  #store .giant svg { width: 100%; height: 100%; }
+  #store .giant.l { left: calc(var(--u) * -3); transform: rotate(-9deg); }
+  #store .giant.r { right: calc(var(--u) * -3); transform: rotate(9deg); }
+  #wall { position: absolute; left: 0; right: 0; top: calc(var(--u) * 12); bottom: 0; border-radius: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 1.5) calc(var(--u) * 1.5); background: linear-gradient(#fffaf0, #ffe3c4); box-shadow: 0 calc(var(--u) * 1) 0 rgba(0,0,0,.12); }
+  .awning { position: relative; height: calc(var(--u) * 8); margin: 0 calc(var(--u) * -2); background: var(--stripe); border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0; }
+  .awning::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--u) * 3); background: var(--scallop); background-size: calc(var(--u) * 14) 100%; filter: drop-shadow(0 calc(var(--u) * .5) calc(var(--u) * .3) rgba(0,0,0,.12)); }
+  #shown { display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 2); height: calc(var(--u) * 15); padding-top: calc(var(--u) * 3); font-size: calc(var(--u) * 9); line-height: 1; }
   #case { position: absolute; left: 5%; right: 5%; bottom: 0; height: calc(var(--u) * 21); border-radius: calc(var(--u) * 3) calc(var(--u) * 3) 0 0; background: linear-gradient(#d9f5f6, #9fdfe2); display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * .6); padding-bottom: calc(var(--u) * 2); }
   #case svg { width: calc(var(--u) * 10.4); margin-bottom: calc(var(--u) * 2); }
 
   /* ---------- 장사 ---------- */
-  #play { gap: calc(var(--u) * 3); }
+  #play { gap: calc(var(--u) * 2.2); padding-bottom: calc(var(--u) * 2 + env(safe-area-inset-bottom)); }
   #floor { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5); }
   #guest { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.5); }
-  #bubble { position: relative; width: calc(var(--u) * 31); height: calc(var(--u) * 37); padding: calc(var(--u) * 1.5); border-radius: calc(var(--u) * 5); background: #fff; box-shadow: 0 calc(var(--u) * .7) 0 rgba(0,0,0,.08); touch-action: none; }
+  #bubble { position: relative; width: calc(var(--u) * 31); height: calc(var(--u) * 33.5); padding: calc(var(--u) * 1.5); border-radius: calc(var(--u) * 5); background: #fff; box-shadow: 0 calc(var(--u) * .7) 0 rgba(0,0,0,.08); touch-action: none; }
   #bubble::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -2.2); margin-left: calc(var(--u) * -2); border: calc(var(--u) * 2) solid transparent; border-top-color: #fff; border-bottom: 0; }
+  #bubble.talk { display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 5.2); line-height: 1.35; font-weight: 900; color: #e0588a; text-align: center; word-break: keep-all; animation: popin .35s; }
   #bubble svg { width: 100%; height: 100%; pointer-events: none; }
   #face { font-size: calc(var(--u) * 15); line-height: 1; margin-top: calc(var(--u) * 1.5); }
   #face.come { animation: come .6s ease-out; }
@@ -67,7 +87,7 @@
   .hop { animation: hop .45s; }
   @keyframes hop { 40% { transform: translateY(-10%) scale(1.1); } }
   /* 만드는 자리 */
-  #desk { position: relative; width: calc(var(--u) * 42); height: calc(var(--u) * 50); border-radius: calc(var(--u) * 5); background: linear-gradient(#f7ffff, #cdeff0); box-shadow: inset 0 calc(var(--u) * -6) 0 #a9dfe1, 0 calc(var(--u) * .8) 0 rgba(0,0,0,.08); display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(var(--u) * 3); }
+  #desk { position: relative; width: calc(var(--u) * 42); height: calc(var(--u) * 49); border-radius: calc(var(--u) * 5); background: linear-gradient(#fdffff 0, #d8f3f4 76%, #f0c98d 76%, #d79a55); border: calc(var(--u) * .9) solid #fff; box-shadow: 0 calc(var(--u) * .8) 0 rgba(0,0,0,.12); display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(var(--u) * 3); }
   #made { width: calc(var(--u) * 29); height: calc(var(--u) * 45); touch-action: none; transition: transform .25s; transform-origin: 50% 80%; }
   #made svg { width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * .5) rgba(0,0,0,.16)); }
   #made.drag { transition: none; z-index: 20; }
@@ -76,8 +96,17 @@
   #made.ready { animation: ready .8s infinite alternate ease-in-out; }
   #made.ready.drag { animation: none; }
   @keyframes ready { to { transform: translateY(calc(var(--u) * -2)) rotate(-3deg); } }
-  #tray { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: calc(var(--u) * 2); min-height: calc(var(--u) * 24); width: 100%; }
-  .opt { width: min(calc(var(--u) * 16), 12vw); height: calc(var(--u) * 22); border-radius: calc(var(--u) * 3.5); background: var(--card); box-shadow: 0 calc(var(--u) * .9) 0 rgba(0,0,0,.12); touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .6); font-size: calc(var(--u) * 3); font-weight: 800; white-space: nowrap; }
+  #shelf { min-height: calc(var(--u) * 27); display: flex; align-items: flex-start; justify-content: center; }
+  #tray { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: calc(var(--u) * 2); }
+  /* 맛과 올릴 것은 유리 진열장 안에 담아 보여 줌 */
+  #tray.case { gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.2) calc(var(--u) * 1.8) calc(var(--u) * 1.8); border-radius: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 2) calc(var(--u) * 2); background: linear-gradient(#f4feff, #9fdde1); border: calc(var(--u) * .7) solid #fff; box-shadow: 0 calc(var(--u) * .9) 0 rgba(0,0,0,.14); }
+  /* 가로 화면 양옆: 커다란 아이스크림 모형과 산 장식 */
+  .side { position: absolute; bottom: calc(var(--u) * 36); width: calc(var(--u) * 18); display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 7.5); line-height: 1; pointer-events: none; }
+  .side.l { left: calc(50vw - var(--u) * 63); }
+  .side.r { right: calc(50vw - var(--u) * 63); }
+  .side svg { width: 100%; height: calc(var(--u) * 34); filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * .5) rgba(0,0,0,.16)); }
+  @media (max-aspect-ratio: 5/4) { .side { display: none; } }
+  .opt { width: min(calc(var(--u) * 16), 11.6vw); height: calc(var(--u) * 22); border-radius: calc(var(--u) * 3.5); background: var(--card); box-shadow: 0 calc(var(--u) * .9) 0 rgba(0,0,0,.12); touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .6); font-size: calc(var(--u) * 3); font-weight: 800; white-space: nowrap; }
   .opt svg { width: 88%; height: calc(var(--u) * 15); pointer-events: none; }
   .opt.wide { width: calc(var(--u) * 24); }
   .coin { width: calc(var(--u) * 15); height: calc(var(--u) * 15); align-self: center; touch-action: none; transition: transform .45s, opacity .45s; animation: popin .35s; }
@@ -112,10 +141,10 @@
 
   @media (max-aspect-ratio: 4/5) {
     #home { gap: calc(var(--u) * 6); }
-    #store { width: calc(var(--u) * 90); height: calc(var(--u) * 58); }
+    #store { width: calc(var(--u) * 86); height: calc(var(--u) * 70); }
     #case { height: calc(var(--u) * 26); }
     #play { gap: calc(var(--u) * 7); }
-    #tray { min-height: calc(var(--u) * 47); }
+    #shelf { min-height: calc(var(--u) * 50); }
     #floor { gap: calc(var(--u) * 4); }
     .opt { width: calc(var(--u) * 16); }
     .opt.wide { width: calc(var(--u) * 24); }
@@ -136,7 +165,7 @@ img { -webkit-user-drag: none; }
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <header>
   <button id="homeBtn" aria-label="처음으로">🏠</button>
-  <div id="title">아이스크림 가게</div>
+  <div id="title"></div>
   <div id="dots"></div>
   <div id="purse"><span id="purseIc"></span><span id="coins">0</span></div>
 </header>
@@ -145,17 +174,19 @@ img { -webkit-user-drag: none; }
   <!-- 첫 화면: 내 가게 -->
   <section class="screen active" id="home">
     <button class="pill small" id="modeBtn"></button>
-    <div id="store"><div class="awning"></div><div id="shown"></div><div id="case"></div></div>
+    <div id="store"><div id="sign">아이스크림 가게</div><div class="giant l"></div><div class="giant r"></div>
+      <div id="wall"><div class="awning"></div><div id="shown"></div><div id="case"></div></div></div>
     <div class="row"><button class="pill main" id="openBtn">🍦 장사 시작</button><button class="pill buy" id="buyBtn">🛍️ 물건 사기</button></div>
   </section>
 
   <!-- 장사 -->
   <section class="screen" id="play">
+    <div class="side l"></div><div class="side r" id="sideDeco"></div>
     <div id="floor">
       <div id="guest"><div id="bubble"></div><div id="face"></div></div>
       <div id="desk"><div id="made"></div></div>
     </div>
-    <div id="tray"></div>
+    <div id="shelf"><div id="tray"></div></div>
   </section>
 
   <!-- 물건 사기 -->
@@ -384,6 +415,7 @@ function newGuest() {
   const face = pick(GUESTS.filter(g => !guests.includes(g))); guests.push(face);
   q = { order: makeOrder(), made: { base: null, scoops: [], top: null }, step: '', wrongs: 0, misses: 0, rule: !!LEVEL[mode + sub()].order };
   $('face').textContent = face; replay($('face'), 'come', 600);
+  $('bubble').className = ''; $('tray').className = '';
   $('bubble').innerHTML = iceSVG(q.order, true); $('bubble').style.visibility = 'hidden';
   $('made').className = ''; $('made').style.transform = ''; $('made').innerHTML = ''; $('tray').innerHTML = '';
   later(() => { $('bubble').style.visibility = ''; replay($('bubble'), 'hop', 450); nextStep(); }, 650);
@@ -413,7 +445,7 @@ function nextStep() {
   const o = q.order, m = q.made;
   const step = !m.base ? 'base' : m.scoops.length < o.scoops.length ? 'flavor' : o.top && !m.top ? 'top' : 'serve';
   if (step === q.step) { armIdle(); return; }
-  q.step = step; q.misses = 0; $('tray').innerHTML = '';
+  q.step = step; q.misses = 0; $('tray').innerHTML = ''; $('tray').className = step === 'serve' ? '' : 'case';
   const list = step === 'base' ? BASES : step === 'flavor' ? FLAVORS.filter(f => have.has(f.id)) : step === 'top' ? TOPS.filter(t => have.has(t.id)) : [];
   list.forEach(it => {
     const b = document.createElement('button'); b.className = 'opt' + (step === 'base' ? ' wide' : ''); b.dataset.id = it.id;
@@ -451,22 +483,29 @@ const glowRight = () => { const w = wanted(); $('tray').querySelectorAll('.opt')
   };
   m.addEventListener('pointerup', e => end(e, true)); m.addEventListener('pointercancel', e => end(e, false));
 })();
+const THANKS = ['감사합니다!', '잘 먹겠습니다!'], YUM = '냠냠! 맛있어요!';
+let thanks = '';
 function serve() {
   if (q.step !== 'serve') return;
   q.step = 'eat'; clearIdle();
   const m = $('made'), a = $('desk').getBoundingClientRect(), f = $('face').getBoundingClientRect();
   m.classList.remove('ready', 'glow'); $('bubble').style.visibility = 'hidden';
-  const to = k => `translate(${f.left + f.width / 2 - a.left - a.width / 2}px, ${f.top + f.height / 2 - a.top - a.height * .55}px) scale(${k})`;
+  // 얼굴을 가리지 않게 입 오른쪽 아래에 놓음
+  const to = k => `translate(${f.right - f.width * .06 - a.left - a.width / 2}px, ${f.top + f.height * .72 - a.top - a.height * .6}px) scale(${k})`;
   m.style.transform = to(.55); goodTone(); grade(q.wrongs);
+  // 받으면 말풍선과 말로 인사한 뒤 먹음
+  const say = text => { const b = $('bubble'); b.style.visibility = ''; b.className = 'talk'; b.textContent = text; speak(text); replay($('face'), 'hop', 400); };
+  thanks = THANKS[(THANKS.indexOf(thanks) + 1) % THANKS.length];   // 두 인사를 번갈아 함
+  later(() => say(thanks), 450);
   // 냠냠: 세 입에 나눠 작아짐
-  [.4, .24, 0].forEach((k, i) => later(() => { m.style.transform = to(k); replay($('face'), 'hop', 400); tick(i); }, 700 + i * 450));
-  later(() => speak('냠냠! 맛있어요!'), 500);
-  later(() => celebrate($('face'), ['💖', '⭐', '✨']), 1700);
-  later(pay, 2500);
+  later(() => { speak(YUM); $('bubble').textContent = '냠냠!'; }, 2200);
+  [.4, .24, 0].forEach((k, i) => later(() => { m.style.transform = to(k); replay($('face'), 'hop', 400); tick(i); }, 2400 + i * 450));
+  later(() => celebrate($('face'), ['💖', '⭐', '✨']), 3500);
+  later(pay, 4300);
 }
 function pay() {   // 받은 동전을 하나씩 누르며 셈: 스쿱 수 + 올린 것 + 1
   q.step = 'coins'; const n = q.order.scoops.length + (q.order.top ? 1 : 0) + 1; let got = 0;
-  $('made').innerHTML = ''; $('tray').innerHTML = '';
+  $('made').innerHTML = ''; $('tray').innerHTML = ''; $('tray').className = ''; $('bubble').style.visibility = 'hidden';
   for (let i = 0; i < n; i++) {
     const c = document.createElement('div'); c.className = 'coin'; c.innerHTML = COIN;
     onTap(c, () => {
@@ -505,7 +544,7 @@ function buy(it, b) {
   speak(ALL.every(i => have.has(i.id)) ? M_ALL : [it.name + '!', '새 물건이 생겼어요!']);
 }
 function renderStore() {
-  $('shown').innerHTML = DECOS.filter(d => have.has(d.id)).map(d => `<span>${d.ic}</span>`).join('');
+  $('shown').innerHTML = $('sideDeco').innerHTML = DECOS.filter(d => have.has(d.id)).map(d => `<span>${d.ic}</span>`).join('');
   $('case').innerHTML = FLAVORS.filter(f => have.has(f.id)).map(f => tubSVG(f.id)).join('');
 }
 
@@ -515,7 +554,7 @@ function renderStore() {
 function voiceLines() {
   return ['쉬운 놀이', '어려운 놀이', '장사를 시작해요!', ...BASES.map(b => b.name + '으로 만들어 주세요!'),
     ...FLAVORS.flatMap(f => [rang(f.name), f.name + ' 아이스크림 주세요!']), ...TOPS.map(t => t.name + '도 올려 주세요!'), ...ALL.map(i => i.name + '!'),
-    '아래부터 차례로 쌓아 보세요!', '손님에게 주세요!', '동전을 눌러서 모아요!', '냠냠! 맛있어요!', '오늘 장사 끝!', '참 잘했어요!',
+    '아래부터 차례로 쌓아 보세요!', '손님에게 주세요!', '동전을 눌러서 모아요!', ...THANKS, YUM, '오늘 장사 끝!', '참 잘했어요!',
     M_ASK, M_POOR, M_ALL, '새 물건이 생겼어요!', RETRY, ...PRAISE, ...NATIVE.slice(1)];
 }
 
@@ -535,11 +574,13 @@ function armIdle(after = 0) {
 document.addEventListener('pointerdown', () => { if (curScreen === 'play') armIdle(); }, true);
 
 /* ================= 화면 전환 ================= */
+const SIGN_ICE = iceSVG({ base: 'cone', scoops: ['berry'], top: 'cherry' }, true);   // 간판에 그리는 작은 아이스크림
 const TITLES = { home: '아이스크림 가게', play: '아이스크림 가게', market: '물건 사기', done: '오늘 장사 끝!' };
 function show(id) {
   round++; VOICE.stop(); clearIdle();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  $('title').textContent = TITLES[id]; curScreen = id; $('dots').innerHTML = '';
+  document.body.classList.toggle('in', id !== 'home');
+  $('title').innerHTML = `<span>${SIGN_ICE}${TITLES[id]}${SIGN_ICE}</span>`; curScreen = id; $('dots').innerHTML = '';
   if (id === 'home') renderStore();
   if (id === 'market') { renderMarket(); speak(M_ASK); }
   if (id === 'play') { served = earned = good = bad = 0; guests = []; renderDots(); $('face').textContent = ''; $('bubble').style.visibility = 'hidden'; $('made').innerHTML = $('tray').innerHTML = ''; q = null; speak('장사를 시작해요!'); later(newGuest, 1700); }
@@ -553,6 +594,8 @@ function show(id) {
 // 🏠: 놀이 안에서는 가게 첫 화면으로, 첫 화면에서는 놀이 선택 화면으로
 $('homeBtn').onclick = () => { if (curScreen === 'home') location.href = 'index.html'; else show('home'); };
 $('purseIc').innerHTML = COIN; $('coins').textContent = coins;
+document.querySelector('.giant.l').innerHTML = document.querySelector('.side.l').innerHTML = iceSVG({ base: 'cone', scoops: ['choco', 'milk', 'berry'], top: 'cherry' }, true);
+document.querySelector('.giant.r').innerHTML = iceSVG({ base: 'cone', scoops: ['grape', 'melon', 'soda'], top: 'star' }, true);
 renderMode(); renderStore();
 
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
