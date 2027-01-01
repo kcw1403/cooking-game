@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1483개, 글자 10000자
+# 문장 1486개, 글자 10025자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -890,7 +890,7 @@ b0a3f2e3	운	hangul
 830aa28d	안경!	hangul
 72b8da33	안경은 어디 있을까요?	hangul
 0085f560	곰인형	hangul
-13e11553	곰인형!	hangul,icecream
+13e11553	곰인형!	hangul
 28147ad9	곰인형은 어디 있을까요?	hangul
 0f8b5870	형	hangul
 bf944c80	책	hangul
@@ -916,7 +916,7 @@ e3463436	별!	hangul
 b98a9e18	나무!	hangul,think
 3b429b2c	나무는 어디 있을까요?	hangul
 c56388f2	꽃	hangul,think
-8eb06429	꽃!	hangul,think,icecream
+8eb06429	꽃!	hangul,think
 e95f2cd7	꽃은 어디 있을까요?	hangul
 5e57fa1d	구름	hangul
 c07eec74	구름!	hangul
@@ -930,7 +930,7 @@ f0e10622	눈사람은 어디 있을까요?	hangul
 0c5f3fb7	눈	hangul
 885690eb	람	hangul
 d140f15f	무지개	hangul,think
-e73c295a	무지개!	hangul,think,icecream
+e73c295a	무지개!	hangul,think
 7049ab06	무지개는 어디 있을까요?	hangul
 018683b1	번개	hangul
 f6c11bb0	번개!	hangul
@@ -1472,7 +1472,10 @@ a2d1ce60	쿠키!	icecream
 8a1d6beb	별사탕!	icecream
 75a131a4	무지개 가루!	icecream
 239a956b	풍선!	icecream
-f4de9a23	왕관!	icecream
+a9f4e06c	화분!	icecream
+9c22a5d7	파라솔 탁자예요!	icecream
+f1f1e7a9	반짝이 전구!	icecream
+a5ffcb81	아이스크림 트럭!	icecream
 e0d1fccb	아래부터 차례로 쌓아 보세요!	icecream
 488c41c8	손님에게 주세요!	icecream
 48002623	동전을 눌러서 모아요!	icecream
