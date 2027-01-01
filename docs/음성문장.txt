@@ -7,6 +7,9 @@ b977095e	숫자 놀이	index
 018bad28	색칠 놀이	index
 fd51dabf	생각 놀이터	index
 866a1af5	아이스크림 가게	index
+a7a47c12	잘 먹겠습니다!	cooking,icecream
+8263fb92	냠냠! 맛있어요!	cooking,icecream
+5def7d3f	감사합니다!	cooking,icecream
 65bdd6be	만들고 싶은 요리를 눌러요!	cooking
 bf58fa9c	그만할까요?	cooking
 2305b23b	보글보글! 거품을 톡톡 터뜨려 볼까요?	cooking
@@ -1854,9 +1857,6 @@ a5ffcb81	아이스크림 트럭!	icecream
 e0d1fccb	아래부터 차례로 쌓아 보세요!	icecream
 488c41c8	손님에게 주세요!	icecream
 48002623	동전을 눌러서 모아요!	icecream
-5def7d3f	감사합니다!	icecream
-a7a47c12	잘 먹겠습니다!	icecream
-8263fb92	냠냠! 맛있어요!	icecream
 aefafc58	오늘 장사 끝!	icecream
 9a642e50	마음대로 만들어 주세요!	icecream
 13bf7f43	정말 마음에 들어요!	icecream
