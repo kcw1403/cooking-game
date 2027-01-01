@@ -39,8 +39,8 @@
 | `icecream.html` | 아이스크림 가게. 물건은 `FLAVORS`·`TOPS`·`BASES`·`DECOS`(`price` 0은 처음부터 있음), 난이도는 `LEVEL`, 아이스크림 그림은 `iceSVG`, 손님은 `CHAR`·`guestSVG`, 오늘의 날은 `THEMES`·`sceneSVG`, 톡톡 뿌리는 것은 `POUR`. 물건을 늘리면 이름이 들어간 음성 문장도 새로 만든다 |
 | `index_v1_sandwich.html` | 첫 버전 보관용, 수정하지 않음 |
 | `img/fluent/` | 요리 놀이 3D 그림 (Fluent Emoji 3D PNG, 파일 이름은 이모지 코드). `LICENSE`를 지우지 않는다 |
-| `tools/make-voice.ps1` | 음성 mp3 만들기 (Azure TTS). 키는 사용자 환경 변수 `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`에서 읽는다 |
-| `tools/make-voice-melo.py` | Azure 키 없이 음성 mp3 만들기 (MeloTTS 한국어, 무료). 아직 mp3가 없는 문장만 만든다. 만든 뒤에는 발음을 꼭 확인한다 (문장 첫 낱말과 "~기"가 흐려질 때가 있음) |
+| `tools/make-voice.ps1` | 예전에 쓴 음성 mp3 만들기 (Azure TTS, 지금은 쓰지 않음). 키는 사용자 환경 변수 `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`에서 읽는다 |
+| `tools/make-voice-melo.py` | 음성 mp3 만들기 (MeloTTS 한국어, 무료). 새 문장은 이 도구로 만든다. 아직 mp3가 없는 문장만 만들고, 일곱 화면의 `voice/list.js?v=` 버전도 바꾼다. 만든 뒤에는 발음을 꼭 확인한다 (문장 첫 낱말과 "~기"가 흐려질 때가 있음) |
 | `voice/list.js` | 음성 mp3 목록 (`VOICE_FILES`: mp3 이름 → 문장). mp3도 `voice/`에 둔다 |
 | `tools/voice-lines.html` | 개발용 도구. 일곱 화면의 `voiceLines()`를 모아 음성 문장표를 만든다 |
 | `docs/음성문장.txt` | 음성 문장표 (mp3 이름, 문장, 쓰는 놀이). `tools/voice-lines.html` 결과를 저장한 것 |
@@ -55,7 +55,7 @@
 - 크기는 `--u: min(1vw, 1vh)` 단위로 정해 가로·세로 화면 모두에 맞춘다.
 - 터치는 Pointer Events를 쓰고, iOS 확대·스크롤·길게 누르기 메뉴를 막는다. 막는 코드는 "화면 고정" CSS·JS 블록으로 일곱 화면에 똑같이 들어 있다(두 손가락 확대, 두 번 눌러 확대, 화면 끌기·튕김, 길게 누르기 메뉴, Ctrl+휠). 한 손가락 끌기는 실제로 스크롤할 내용이 있는 `overflow-y: auto` 목록 안에서만 허용한다. 새 화면을 만들면 이 블록을 그대로 넣는다.
 - 요리 놀이의 각 단계는 `hintFn`으로 다음에 할 동작(tap / rub / drag)을 알려 줘야 한다. 힌트 손가락과 자동 테스트가 이 값을 쓴다.
-- 음성은 `speak()`(요리 놀이는 `say()`)로만 읽는다. `speak()`는 `VOICE.play()`를 거쳐, `voice/list.js`에 있는 문장은 `voice/<문장 해시>.mp3`를 재생하고 없으면 Web Speech API(ko-KR)로 읽는다. 문장 배열을 주면 조각을 이어서 읽는다 (예: `speak([낱말 + '!', 칭찬])`).
+- 음성은 `speak()`(요리 놀이는 `say()`)로만 읽는다. `speak()`는 `VOICE.play()`를 거쳐, `voice/list.js`에 있는 문장은 `voice/<문장 해시>.mp3`를 재생한다. **기기 음성(Web Speech API)은 쓰지 않는다.** mp3가 없는 문장은 소리가 나지 않으므로, 새 문장은 MeloTTS(`tools/make-voice-melo.py`)로 꼭 mp3를 만든다. 문장 배열을 주면 조각을 이어서 읽는다 (예: `speak([낱말 + '!', 칭찬])`).
 - `VOICE` 코드는 `index.html`, `cooking.html`, `hangul.html`, `numbers.html`, `coloring.html`, `think.html`, `icecream.html`에 똑같이 들어 있다. 고칠 때는 일곱 파일을 함께 고친다.
 - 읽는 문장을 새로 넣거나 바꾸면 그 파일의 `voiceLines()`에도 반영하고, `tools/voice-lines.html`로 `docs/음성문장.txt`를 다시 만든다. 숫자·낱말·칭찬을 이어 붙이는 문장은 한 문장으로 합치지 말고 배열로 나눠서 문장 수를 줄인다.
 - mp3로 바꾸는 작업 진행 상황은 `docs/개발기록.md` 5장에 있다.

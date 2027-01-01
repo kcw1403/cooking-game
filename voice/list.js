@@ -1,6 +1,6 @@
 // 음성 mp3 목록: { 'mp3 이름(문장 해시)': '문장' }
-// tools/make-voice.ps1이 만듭니다 (음성: ko-KR-SunHiNeural, 빠르기: 0%). 직접 고치지 않습니다.
-// 여기에 없는 문장은 기기 음성(Web Speech API)으로 읽습니다.
+// tools/make-voice-melo.py가 만듭니다 (예전 문장은 ko-KR-SunHiNeural, 그 뒤 문장은 MeloTTS). 직접 고치지 않습니다.
+// 여기에 없는 문장은 소리가 나지 않습니다.
 window.VOICE_FILES = {
   '41857883': '요리 놀이',
   'd2366115': '한글 놀이터',

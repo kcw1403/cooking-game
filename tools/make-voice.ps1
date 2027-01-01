@@ -57,7 +57,7 @@ $lines = $rows | Where-Object { Test-Path (Join-Path $vdir "$($_.Hash).mp3") } |
 $js = @(
   '// 음성 mp3 목록: { ''mp3 이름(문장 해시)'': ''문장'' }'
   "// tools/make-voice.ps1이 만듭니다 (음성: $Voice, 빠르기: $Rate). 직접 고치지 않습니다."
-  '// 여기에 없는 문장은 기기 음성(Web Speech API)으로 읽습니다.'
+  '// 여기에 없는 문장은 소리가 나지 않습니다.'
   'window.VOICE_FILES = {'
 ) + $lines + '};'
 [IO.File]::WriteAllText((Join-Path $vdir 'list.js'), ($js -join "`n") + "`n", (New-Object Text.UTF8Encoding($false)))

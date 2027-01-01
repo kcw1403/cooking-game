@@ -130,7 +130,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js"></script>
+<script src="voice/list.js?v=23ae2a06"></script>
 </head>
 <body>
 <header>
@@ -187,9 +187,9 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const hasBatchim = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c % 28 !== 0; };
 const eul = w => w + (hasBatchim(w) ? '을' : '를');
 
-/* ================= 음성 재생 (mp3 우선, 없으면 기기 음성) =================
-   voice/list.js의 VOICE_FILES에 있는 문장은 voice/<이름>.mp3를 재생하고, 없으면 기기 음성(Web Speech API)으로 읽습니다.
-   문장 배열을 주면 조각 mp3를 차례로 이어서 재생합니다. 한 조각이라도 mp3가 없으면 전체를 기기 음성으로 읽습니다.
+/* ================= 음성 재생 (미리 만든 mp3만) =================
+   voice/list.js의 VOICE_FILES에 있는 문장을 voice/<이름>.mp3로 재생합니다. 기기 음성(Web Speech API)은 쓰지 않습니다.
+   문장 배열을 주면 조각 mp3를 차례로 이어서 재생합니다. mp3가 없는 문장은 소리 없이 넘어가므로, 새 문장은 꼭 mp3를 만듭니다.
    mp3 이름은 문장의 FNV-1a 해시(16진수 8자리)입니다. tools/voice-lines.html도 같은 방식으로 이름을 만듭니다.
    이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
 const VOICE = (() => {
@@ -198,65 +198,58 @@ const VOICE = (() => {
   const heard = new Set();   // 지금까지 읽은 문장 (문장 목록 점검용)
   const bufs = {};
   let ctx = null, src = null, token = 0;
-  function unlock() {        // 아이패드는 터치 안에서 소리 장치를 켜야 그 뒤에 소리가 납니다
+  function unlock() {        // 아이패드는 터치 안에서 소리 장치를 켜야 그 뒤에 소리가 납니다. 화면을 잠갔다 켜면 interrupted가 되기도 해서 running이 아니면 다시 켭니다
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === 'suspended') ctx.resume();
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
     } catch (e) { /* 소리 장치 없음 */ }
   }
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
-  function load(h) {
-    return bufs[h] = bufs[h] || fetch(`voice/${h}.mp3`)
+  const get = (h, left = 1) => fetch(`voice/${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
       .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .catch(e => { if (!left) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(h, left - 1)); });
+  function load(h) {
+    return bufs[h] = bufs[h] || get(h)
       .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
       .catch(e => { delete bufs[h]; throw e; });
   }
   function stop() {
     token++;
     if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
   }
-  // parts: 문장 하나 또는 문장 배열, tts(전체 문장): 기기 음성으로 읽는 함수, onend: mp3를 다 재생한 뒤 부를 함수
-  function play(parts, tts, onend) {
+  // parts: 문장 하나 또는 문장 배열, onend: 다 재생했거나 재생하지 못할 때 부를 함수
+  function play(parts, onend = () => {}) {
     stop();
     const list = [].concat(parts).filter(Boolean).map(norm).filter(Boolean);
-    if (!list.length) return;
+    if (!list.length) { onend(); return; }
     list.forEach(t => heard.add(t));
     const files = window.VOICE_FILES || {}, hs = list.map(hash);
     unlock();
-    if (!ctx || !hs.every((h, i) => files[h] === list[i])) { tts(list.join(' ')); return; }
+    if (!ctx || !hs.every((h, i) => files[h] === list[i])) { console.warn('mp3 없음:', list.join(' ')); onend(); return; }
     const my = token;
     Promise.all(hs.map(load)).then(bs => {
       let i = 0;
       const next = () => {
         if (my !== token) return;
-        if (i >= bs.length) { src = null; if (onend) onend(); return; }
+        if (i >= bs.length) { src = null; onend(); return; }
         src = ctx.createBufferSource(); src.buffer = bs[i++]; src.connect(ctx.destination);
         src.onended = next; src.start();
       };
       next();
-    }).catch(() => { if (my === token) tts(list.join(' ')); });
+    }).catch(() => { if (my === token) onend(); });
   }
   return { play, stop, heard, hash, norm };
 })();
 
-let koVoice = null;
-function pickVoice() { const vs = speechSynthesis.getVoices(); koVoice = vs.find(v => /^ko/i.test(v.lang)) || null; }
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function ttsSpeak(text) {
-  if (!('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = .9; u.pitch = 1.2;
-  speechSynthesis.speak(u);
-}
 // text: 문장 하나 또는 이어 읽을 문장 배열
-function speak(text) { VOICE.play(text, ttsSpeak); }
+function speak(text) { VOICE.play(text); }
 
 /* ---------- 효과음 ---------- */
 let AC = null;
 function tone(freqs, type = 'sine') {
   try {
     if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === 'suspended') AC.resume();
+    if (AC.state !== 'running') AC.resume();
     freqs.forEach((f, i) => {
       const t = AC.currentTime + i * 0.08, o = AC.createOscillator(), g = AC.createGain();
       o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
