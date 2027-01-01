@@ -11,7 +11,7 @@
   :root {
     --u: min(1vw, 1vh);
     --bg: #fff5fa; --ink: #4a2d42; --card: #fff;
-    --c1: #ff7fb0; --c2: #7a8cf0; --c3: #ff9f4a; --c4: #2fb98a;
+    --c1: #ff7fb0; --c2: #7a8cf0; --c3: #ff9f4a; --c4: #2fb98a; --c5: #a06be0;
     --head: calc(var(--u) * 10);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,17 +38,18 @@
 
   /* ---------- 첫 화면 ---------- */
   .pill { font-size: calc(var(--u) * 3.2); font-weight: 800; padding: calc(var(--u) * 1.6) calc(var(--u) * 4); border-radius: calc(var(--u) * 5); background: var(--card); box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.1); }
-  .menu { display: grid; grid-template-columns: auto auto; justify-content: center; gap: calc(var(--u) * 3.5); }
+  .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 3.5); width: calc(var(--u) * 127); }
   .menu button {
-    width: calc(var(--u) * 58); height: calc(var(--u) * 24); border-radius: calc(var(--u) * 5); color: #fff;
-    display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3);
+    width: calc(var(--u) * 40); height: calc(var(--u) * 26); border-radius: calc(var(--u) * 5); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 1.5);
     font-size: calc(var(--u) * 4.4); font-weight: 800; white-space: nowrap; box-shadow: 0 calc(var(--u) * 1.1) 0 rgba(0,0,0,.15);
   }
-  .menu .ic { height: calc(var(--u) * 15); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 7.6); line-height: 1; }
+  .menu .ic { height: calc(var(--u) * 13); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 7.6); line-height: 1; }
   .menu .ic svg { height: 100%; }
   .menu .ic svg + svg { margin-left: calc(var(--u) * -5); }
   .menu .mini { font-style: normal; font-size: calc(var(--u) * 7); padding: calc(var(--u) * 2.4) calc(var(--u) * 1); background: #fff; border-radius: calc(var(--u) * 2); transform: rotate(-7deg); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.12); }
   .menu .mini + .mini { transform: rotate(7deg); margin-left: calc(var(--u) * 1); }
+  #sortIc i { width: calc(var(--u) * 8); height: calc(var(--u) * 8); border-radius: 50%; border: calc(var(--u) * .7) solid #fff; margin: 0 calc(var(--u) * -.6); }
   .menu button:active, .opt:active, .pill:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .3) 0 rgba(0,0,0,.15); }
   #shelf { display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 1); min-height: calc(var(--u) * 9); padding: 0 calc(var(--u) * 3); border-radius: calc(var(--u) * 4.5); background: rgba(255,255,255,.75); font-size: calc(var(--u) * 5); line-height: 1; }
   #shelf:empty { visibility: hidden; }
@@ -124,6 +125,21 @@
   #goods .opt { --s: calc(var(--u) * 20); }
   #goods .opt.num { font-weight: 900; }
 
+  /* ---------- 분류하기 ---------- */
+  #sort { gap: calc(var(--u) * 4); }
+  #bins { display: flex; justify-content: center; gap: calc(var(--u) * 3); }
+  .bin { width: min(calc(92vw / var(--n) - var(--u) * 3), calc(var(--u) * 46)); height: calc(var(--u) * 38); border-radius: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 7) calc(var(--u) * 7); background: linear-gradient(#f3d9ad, #e0b878); box-shadow: 0 calc(var(--u) * .8) 0 rgba(0,0,0,.1); padding: calc(var(--u) * 1.5); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1); touch-action: none; }
+  /* 바구니 이름표: 색깔 동그라미, 그림자, 또는 대표 그림 + 이름 */
+  .bin .sign { pointer-events: none; height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 2.5); border-radius: calc(var(--u) * 3); background: #fff; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 1.4); font-size: calc(var(--u) * 9); line-height: 1; white-space: nowrap; }
+  .bin .sign b { font-size: calc(var(--u) * 4); }
+  .bin .sign i { width: calc(var(--u) * 11); height: calc(var(--u) * 11); border-radius: 50%; }
+  .bin .sign svg { height: calc(var(--u) * 12); width: calc(var(--u) * 15); display: block; }
+  .bin .in { pointer-events: none; flex: 1; width: 100%; display: grid; grid-template-columns: repeat(var(--k), 1fr); align-items: center; }
+  .bin .in > div { display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 10); line-height: 1; animation: popin .35s; }
+  .bin .in svg { width: 94%; height: calc(var(--u) * 15); display: block; }
+  #tray { --s: calc(var(--u) * 19); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 2); }
+  #tray .piece { font-size: calc(var(--s) * .66); line-height: 1; display: flex; align-items: center; justify-content: center; }
+
   /* ---------- 한 판 끝 ---------- */
   #gift { font-size: calc(var(--u) * 34); line-height: 1; animation: popin .6s; }
   #done .btns { display: flex; gap: calc(var(--u) * 3); }
@@ -139,10 +155,12 @@
   @keyframes fly { 0% { transform: translate(0,0) scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
 
   @media (orientation: portrait) {
-    .menu { grid-template-columns: auto; }
-    .menu button { width: calc(var(--u) * 74); height: calc(var(--u) * 21); gap: calc(var(--u) * 5); font-size: calc(var(--u) * 5.4); }
+    .menu { width: calc(var(--u) * 80); gap: calc(var(--u) * 2.6); }
+    .menu button { flex-direction: row; width: calc(var(--u) * 74); height: calc(var(--u) * 16.5); gap: calc(var(--u) * 5); font-size: calc(var(--u) * 5.4); }
     #home { gap: calc(var(--u) * 3); }
     #shop { gap: calc(var(--u) * 9); }
+    #sort { gap: calc(var(--u) * 8); }
+    #tray { --s: calc(var(--u) * 24); width: calc(var(--u) * 82); }
     #pattern, #shadow { gap: calc(var(--u) * 12); }
     #board { --c: var(--cp); --r: var(--rp); }
   }
@@ -170,6 +188,7 @@ img { -webkit-user-drag: none; }
       <button data-go="shadow" style="background:var(--c2)"><span class="ic" id="shadowIc"></span>그림자 짝 찾기</button>
       <button data-go="memory" style="background:var(--c3)"><span class="ic"><i class="mini">🍎</i><i class="mini">🍎</i></span>카드 짝 맞추기</button>
       <button data-go="shop" style="background:var(--c4)"><span class="ic">🧺🍓</span>가게 놀이</button>
+      <button data-go="sort" style="background:var(--c5)"><span class="ic" id="sortIc"></span>분류하기</button>
     </div>
     <div id="shelf"></div>
   </section>
@@ -197,6 +216,12 @@ img { -webkit-user-drag: none; }
     <div id="guest"><div id="guestFace"></div><div id="order"></div></div>
     <div id="counter"><div id="basket"></div><button id="giveBtn" aria-label="다 담았어요"><svg viewBox="0 0 100 100"><path d="M24 53L43 72L77 31" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div id="goods"></div>
+  </section>
+
+  <!-- 분류하기 -->
+  <section class="screen" id="sort">
+    <div id="bins"></div>
+    <div id="tray"></div>
   </section>
 
   <!-- 한 판 끝: 스티커 -->
@@ -444,13 +469,13 @@ function onTap(el, fn) {
   el.addEventListener('pointercancel', e => { if (e.pointerId === id) id = null; });
 }
 
-/* 한 판: 규칙 찾기·그림자·가게 놀이는 5문제, 카드 짝은 판 하나 */
-const ROUND = 5;
+/* 한 판: 규칙 찾기·그림자·가게 놀이는 5문제, 분류하기는 3문제, 카드 짝은 판 하나 */
+const ROUNDS = { pattern: 5, shadow: 5, shop: 5, sort: 3, memory: 1 };
 let solved = 0, game = 'pattern';
-function renderDots(n = ROUND) { $('dots').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < solved ? 'on' : ''}"></i>`).join(''); }
+function renderDots() { $('dots').innerHTML = Array.from({ length: ROUNDS[game] }, (_, i) => `<i class="${i < solved ? 'on' : ''}"></i>`).join(''); }
 function solvedOne(next, ms) {
   solved++; renderDots(); clearIdle();
-  later(solved >= ROUND ? () => show('done') : next, ms);
+  later(solved >= ROUNDS[game] ? () => show('done') : next, ms);
 }
 
 /* ================= 규칙 찾기 ================= */
@@ -577,8 +602,8 @@ function newShadow(delay = 200) {
   }
   later(() => speak(S_ASK), delay); armIdle(delay);
 }
-// 끌기: 손을 뗀 곳에서 가장 가까운 빈 그림자가 가까이 있으면 onDrop, 거의 안 움직였으면 누르기(onTapped)로 봄
-function makeDrag(p, onTapped, onDrop) {
+// 끌기: 손을 뗄 때 놓을 곳(targets) 안이거나 가까우면 onDrop, 거의 안 움직였으면 누르기(onTapped)로 봄
+function makeDrag(p, onTapped, onDrop, targets = '#slots .slot:not(.full)') {
   let id = null, x0 = 0, y0 = 0, moved = false;
   p.addEventListener('pointerdown', e => {
     if (id !== null || p.classList.contains('gone')) return;
@@ -597,8 +622,8 @@ function makeDrag(p, onTapped, onDrop) {
     p.classList.remove('drag'); p.style.transform = '';
     if (!ok) return;
     let best = null, bd = r.width * .7;
-    document.querySelectorAll('#slots .slot:not(.full)').forEach(s => {
-      const q = s.getBoundingClientRect(), d = Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy);
+    document.querySelectorAll(targets).forEach(s => {
+      const q = s.getBoundingClientRect(), d = cx > q.left && cx < q.right && cy > q.top && cy < q.bottom ? 0 : Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy);
       if (d < bd) { bd = d; best = s; }
     });
     if (best) onDrop(best);
@@ -758,6 +783,89 @@ function newShop(delay = 200) {
 }
 onTap($('order'), () => { if (gq.phase === 'pack') armIdle(sayOrder()); });   // 말풍선을 누르면 주문을 다시 읽음
 
+/* ================= 분류하기 ================= */
+// by: 나누는 기준. color 색깔, group 종류(동물·탈것…), both 같은 그림을 색깔과 종류로 한 번씩(순서는 섞음). bins: 바구니 수, items: 그림 수
+const CLEVEL = {
+  easy1: { by: 'color', bins: 2, items: 4 },
+  easy2: { by: 'group', bins: 2, items: 6 },
+  hard1: { by: 'both', bins: 2, items: 6 },
+  hard2: { by: 'both', bins: 3, items: 6 },
+};
+// 빨강과 초록은 구별하기 어려운 아이가 있어서 한 문제에 함께 내지 않음
+const HUES = { red: ['빨간색', '#ff6b6b'], yellow: ['노란색', '#ffdb4d'], blue: ['파란색', '#5b9dff'], green: ['초록색', '#5ccb76'] };
+const HUESETS = [['red', 'yellow', 'blue'], ['yellow', 'blue', 'green']];
+const SKINDS = ['car', 'butterfly', 'umbrella', 'octopus', 'cat', 'whale', 'bus', 'turtle'];   // 어떤 색으로 칠해도 어색하지 않은 그림
+// 종류: [이름, 바구니 대표 그림, 물건들]
+const GROUPS = [
+  ['동물', '🐻', [['🐱','고양이'],['🐰','토끼'],['🦁','사자'],['🐘','코끼리'],['🐷','돼지']]],
+  ['탈것', '🚕', [['🚂','기차'],['✈️','비행기'],['🚲','자전거'],['🚌','버스'],['🚗','자동차']]],
+  ['채소', '🥦', [['🥕','당근'],['🥔','감자'],['🥒','오이'],['🌽','옥수수']]],
+  ['옷', '👕', [['👖','바지'],['🧦','양말'],['🧢','모자'],['🧤','장갑']]],
+];
+const C_COLOR = '같은 색깔끼리 담아 보세요!', C_KIND = '같은 종류끼리 담아 보세요!', C_AGAIN = '이번에는 다르게 나눠 볼까요?';
+let cq = null;
+// 문제: items [{html, name, color, kind}], phases ['color' | 'kind'], bins(기준) → [{key, sign, say}]
+function makeSort(cfg) {
+  if (cfg.by === 'group') {
+    const gs = shuffle(GROUPS).slice(0, cfg.bins);
+    return { phases: ['kind'], items: shuffle(gs.flatMap(g => shuffle(g[2]).slice(0, cfg.items / cfg.bins).map(([e, w]) => ({ html: e, name: w, kind: g[0] })))),
+      bins: { kind: gs.map(g => ({ key: g[0], sign: `<span>${g[1]}</span><b>${g[0]}</b>`, say: g[0] })) } };
+  }
+  const hues = shuffle(pick(HUESETS)).slice(0, cfg.bins), n = cfg.bins;
+  const kinds = shuffle(SKINDS.filter(k => cfg.by === 'color' || k !== 'bus')).slice(0, cfg.by === 'color' ? cfg.items : n);   // 자동차와 버스는 그림자가 비슷해 종류로 나눌 때는 버스를 뺌
+  const item = (h, k) => ({ html: picSVG({ ...PIC[k], tint: HUES[h][1] }), name: PIC[k].name + '!', color: h, kind: k });
+  let items;
+  if (cfg.by === 'color') items = kinds.map((k, i) => item(hues[i % n], k));
+  else {   // 색깔과 종류가 모두 같은 수로 나뉘게 고름: 2×2는 대각선을 하나씩 더, 3×3은 대각선을 뺌
+    const all = hues.flatMap((h, i) => kinds.map((k, j) => [i, j]));
+    const cells = n === 2 ? [...all, [0, 0], [1, 1]] : all.filter(([i, j]) => i !== j);
+    items = cells.map(([i, j]) => item(hues[i], kinds[j]));
+  }
+  return { phases: cfg.by === 'color' ? ['color'] : shuffle(['color', 'kind']), items: shuffle(items), bins: {
+    color: hues.map(h => ({ key: h, sign: `<i style="background:${HUES[h][1]}"></i>`, say: HUES[h][0] })),
+    kind: kinds.map(k => ({ key: k, sign: shadowSVG(PIC[k]), say: PIC[k].name + '!' })) } };
+}
+const cAsk = () => cq.phases[cq.at] === 'color' ? C_COLOR : C_KIND;
+function newSort(delay = 200) {
+  round++;
+  cq = makeSort(CLEVEL[mode + sub('sort')]); cq.at = 0; cq.wrongs = 0;
+  sortPhase([], delay);
+}
+function sortPhase(intro, delay) {
+  const q = cq, by = q.phases[q.at], bins = $('bins'), tray = $('tray'); let left = q.items.length, sel = null;
+  bins.innerHTML = ''; tray.innerHTML = ''; bins.style.setProperty('--n', q.bins[by].length); bins.style.setProperty('--k', q.items.length / q.bins[by].length);
+  const unglow = () => bins.querySelectorAll('.glow').forEach(e => e.classList.remove('glow'));
+  const unselect = () => { if (sel) sel.classList.remove('sel'); sel = null; };
+  q.bins[by].forEach(b => {
+    const d = document.createElement('div'); d.className = 'bin'; d.dataset.key = b.key; d.innerHTML = `<div class="sign">${b.sign}</div><div class="in"></div>`;
+    onTap(d, () => { if (sel) drop(sel, d); else if (left) speak(b.say); });   // 그림을 고른 뒤 누르면 담고, 그냥 누르면 이름을 읽음
+    bins.appendChild(d);
+  });
+  shuffle(q.items).forEach(it => {
+    const p = document.createElement('div'); p.className = 'piece'; p.innerHTML = it.html; p.dataset.key = it[by]; p.item = it; p.miss = 0;
+    makeDrag(p, () => { const same = sel === p; unselect(); if (!same) { sel = p; p.classList.add('sel'); speak(it.name); } }, d => drop(p, d), '#bins .bin');
+    tray.appendChild(p);
+  });
+  function drop(p, d) {
+    if (p.classList.contains('gone')) return;
+    unselect(); unglow();
+    if (d.dataset.key !== p.dataset.key) {
+      q.wrongs++; p.miss++; shake(d); badTone(); later(() => speak(RETRY), 350);
+      if (p.miss >= 2) [...bins.children].find(e => e.dataset.key === p.dataset.key).classList.add('glow');
+      return;
+    }
+    p.classList.add('gone'); left--;
+    const e = document.createElement('div'); e.innerHTML = p.item.html; d.lastChild.appendChild(e);
+    if (left) { tick(q.items.length - left); speak(q.bins[by].find(b => b.key === d.dataset.key).say); return; }
+    goodTone(); [...bins.children].forEach(celebrate);
+    if (q.at + 1 < q.phases.length) {   // 같은 그림을 다른 기준으로 다시 나눔
+      clearIdle(); speak(pick(PRAISE));
+      later(() => { q.at++; sortPhase([C_AGAIN], 0); }, 2200);
+    } else { speak(pick(PRAISE)); grade('sort', q.wrongs); solvedOne(newSort, 2800); }
+  }
+  later(() => speak([...intro, cAsk()]), delay); armIdle(delay + (intro.length ? 2500 : 0));
+}
+
 /* ================= 한 판 끝: 스티커 ================= */
 const stickers = [].concat(load('think-stickers', [])).filter(s => STICKERS.includes(s));
 function renderShelf() {
@@ -779,7 +887,8 @@ $('doneHome').onclick = () => show('home');
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
   return ['쉬운 놀이', '어려운 놀이', ...Object.values(SAY), '다음에는 무엇이 올까요?', '빈칸에는 무엇이 들어갈까요?', S_ASK,
-    '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', G_ASK, G_TOTAL, '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
+    '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', G_ASK, G_TOTAL, C_COLOR, C_KIND, C_AGAIN, '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
+    ...Object.values(HUES).map(h => h[0]), ...GROUPS.flatMap(g => [g[0], ...g[2].map(([, w]) => w)]),
     ...NATIVE.slice(1), ...COUNTER.slice(1).map(c => c + ' 개!'), ...GOODS.map(([, w]) => w),
     ...PSETS.flat().flatMap(([, w]) => [w, w + '!']), ...MEM.map(([, w]) => w + '!'), ...PICS.map(p => p.name + '!')];
 }
@@ -795,6 +904,7 @@ const IDLE = {
     const need = gq.want.find(([g, n]) => inBasket(g[1]).length < n);   // 덜 담은 물건, 다 담았으면 ✔ 버튼
     return [need ? document.querySelector(`#goods [data-w="${need[0][1]}"]`) : $('giveBtn'), sayOrder()];
   },
+  sort: () => { speak(cAsk()); return [document.querySelector('#tray .piece:not(.gone)'), 0]; },
   memory: () => { speak(mAsk()); return [document.querySelector('.cardm:not(.open)'), 0]; },
 };
 let idleT = null, curScreen = 'home', idleGlow = [];
@@ -808,12 +918,12 @@ function armIdle(after = 0) {   // after: 안내를 읽는 시간
   };
   idleT = setTimeout(fire, after + 8000);
 }
-document.addEventListener('pointerdown', () => { if (IDLE[curScreen] && solved < ROUND) armIdle(); }, true);
+document.addEventListener('pointerdown', () => { if (IDLE[curScreen] && solved < ROUNDS[game]) armIdle(); }, true);
 
 /* ================= 화면 전환 ================= */
-const TITLES = { home: '생각 놀이터', pattern: '규칙 찾기', shadow: '그림자 짝 찾기', memory: '카드 짝 맞추기', shop: '가게 놀이', done: '참 잘했어요!' };
-const SAY = { pattern: TITLES.pattern, shadow: TITLES.shadow, memory: TITLES.memory, shop: TITLES.shop };   // 첫 화면에서 누르면 읽는 이름
-const START = { pattern: newPattern, shadow: newShadow, memory: newMemory, shop: newShop };
+const TITLES = { home: '생각 놀이터', pattern: '규칙 찾기', shadow: '그림자 짝 찾기', memory: '카드 짝 맞추기', shop: '가게 놀이', sort: '분류하기', done: '참 잘했어요!' };
+const SAY = { pattern: TITLES.pattern, shadow: TITLES.shadow, memory: TITLES.memory, shop: TITLES.shop, sort: TITLES.sort };   // 첫 화면에서 누르면 읽는 이름
+const START = { pattern: newPattern, shadow: newShadow, memory: newMemory, shop: newShop, sort: newSort };
 function show(id, intro) {
   round++; seqToken++; VOICE.stop(); clearIdle();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
@@ -830,6 +940,7 @@ function show(id, intro) {
 $('homeBtn').onclick = () => { if (curScreen === 'home') location.href = 'index.html'; else show('home'); };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go, true));
 $('shadowIc').innerHTML = shadowSVG(PIC.rabbit) + picSVG(PIC.rabbit);
+$('sortIc').innerHTML = ['red', 'yellow', 'blue'].map(h => `<i style="background:${HUES[h][1]}"></i>`).join('');
 renderMode(); renderShelf();
 
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================

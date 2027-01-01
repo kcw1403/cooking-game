@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1319개, 글자 8469자
+# 문장 1323개, 글자 8519자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -582,14 +582,14 @@ cd3734b8	화산은 어디 있을까요?	hangul
 b4a71f2f	산	hangul
 1d040cce	개!	hangul
 a5ee812a	개는 어디 있을까요?	hangul
-6892b2ba	고양이	hangul
+6892b2ba	고양이	hangul,think
 39ef2a01	고양이!	hangul,think
 7862a563	고양이는 어디 있을까요?	hangul
 939f0c3c	양	hangul
-8ce1c439	토끼	hangul
+8ce1c439	토끼	hangul,think
 df67b1c8	토끼!	hangul,think
 120a201c	토끼는 어디 있을까요?	hangul
-5b25e9c1	사자	hangul
+5b25e9c1	사자	hangul,think
 5caf2ba0	사자!	hangul,think
 cbf84af4	사자는 어디 있을까요?	hangul
 f0a50922	호랑이	hangul,think
@@ -749,11 +749,11 @@ be7e1818	당근	hangul,think
 198021bb	당근!	hangul,think
 77d99e61	당근은 어디 있을까요?	hangul
 785fe9bb	근	hangul
-f6644e0d	감자	hangul
+f6644e0d	감자	hangul,think
 0be70f44	감자!	hangul
 e2ef2a08	감자는 어디 있을까요?	hangul
 1462724f	감	hangul
-70313d10	옥수수	hangul
+70313d10	옥수수	hangul,think
 ce835423	옥수수!	hangul
 23f27bdd	옥수수는 어디 있을까요?	hangul
 1fa4a1a0	옥	hangul
@@ -806,19 +806,19 @@ a4dbfaf2	케이크!	hangul
 62d5e9cd	자동차!	hangul,think
 28b9bf1f	자동차는 어디 있을까요?	hangul
 5b5c9614	동	hangul
-02094685	기차	hangul
+02094685	기차	hangul,think
 d89a342c	기차!	hangul,think
 5fe00150	기차는 어디 있을까요?	hangul
 e94d85d5	버스	hangul,think
 3909df1c	버스!	hangul,think
 d19686c0	버스는 어디 있을까요?	hangul
-e4b3f4fa	비행기	hangul
+e4b3f4fa	비행기	hangul,think
 e24a74c1	비행기!	hangul,think
 63aba4a3	비행기는 어디 있을까요?	hangul
 8b85cfa4	행	hangul
 dda27b8a	배!	hangul
 5a34f1b6	배는 어디 있을까요?	hangul
-0d188633	자전거	hangul
+0d188633	자전거	hangul,think
 af9b0e56	자전거!	hangul,think
 7403b312	자전거는 어디 있을까요?	hangul
 009afed3	전	hangul
@@ -852,13 +852,13 @@ e7efd97c	택시	hangul
 7b932d67	택시!	hangul
 328924b1	택시는 어디 있을까요?	hangul
 578d5cc8	택	hangul
-4d688005	모자	hangul
+4d688005	모자	hangul,think
 ff81b8ac	모자!	hangul,think
 32dcccd0	모자는 어디 있을까요?	hangul
 676de1f9	바지	hangul,think
 a9fa8708	바지!	hangul,think
 a14d45dc	바지는 어디 있을까요?	hangul
-506b6284	양말	hangul
+506b6284	양말	hangul,think
 3e0c49bf	양말!	hangul,think
 a16e361d	양말은 어디 있을까요?	hangul
 fbf3b54d	우산	hangul,think
@@ -880,7 +880,7 @@ f013e3dc	의자!	hangul,think
 2f3875dd	운동화!	hangul
 2486482f	운동화는 어디 있을까요?	hangul
 b0a3f2e3	운	hangul
-7e751823	장갑	hangul
+7e751823	장갑	hangul,think
 1454cb26	장갑!	hangul
 722242ce	장갑은 어디 있을까요?	hangul
 9fa24520	장	hangul
@@ -1117,10 +1117,10 @@ e9b772f9	색을 고르고 쓱쓱 칠해 봐요!	coloring
 f883473d	아직 그림이 없어요. 그림을 칠해 봐요!	coloring
 cf664fa8	내 그림책	coloring
 6773faa2	이 그림을 지울까요?	coloring
-fa1b15f8	동물	coloring
+fa1b15f8	동물	coloring,think
 0876284f	바다 친구	coloring
 c80493e3	공룡	coloring
-7764251c	탈것	coloring
+7764251c	탈것	coloring,think
 4d767ec2	음식	coloring
 0d11d8e9	자연과 날씨	coloring
 13a78eae	곤충	coloring
@@ -1128,29 +1128,29 @@ d1035d88	장난감 놀이	coloring
 baba6ea0	공주와 우주	coloring
 0ed00447	농장	coloring
 2ff8c13e	우리 집	coloring
-c8de174d	채소	coloring
-31a4bdf6	옷	coloring
+c8de174d	채소	coloring,think
+31a4bdf6	옷	coloring,think
 58df8210	악기	coloring
 8c9a64d3	놀이터	coloring
 a928c60a	간식	coloring
 f078015d	숲속 동물	coloring
 c035f5a6	예뻐요!	coloring
 272cf465	멋져요!	coloring
-75638a20	빨간색	coloring
+75638a20	빨간색	coloring,think
 4e0ccb89	분홍색	coloring
 c0cae207	연분홍색	coloring
 625a6c80	자주색	coloring
 48d4818d	주황색	coloring
 bc407dbc	살구색	coloring
-53683c24	노란색	coloring
+53683c24	노란색	coloring,think
 0f0e0258	레몬색	coloring
 0175d75a	금색	coloring
 46ad06ec	연두색	coloring
-832717b5	초록색	coloring
+832717b5	초록색	coloring,think
 aa9179a7	진초록색	coloring
 03a6e482	청록색	coloring
 d52d666c	하늘색	coloring
-06261428	파란색	coloring
+06261428	파란색	coloring,think
 b1a979fa	남색	coloring
 93f3090c	보라색	coloring
 ad28400a	연보라색	coloring
@@ -1310,12 +1310,16 @@ f3a696fc	규칙 찾기	think
 ed62673a	그림자 짝 찾기	think
 f1a7fe28	카드 짝 맞추기	think
 6be467df	가게 놀이	think
+e0b4ed81	분류하기	think
 abd96fff	다음에는 무엇이 올까요?	think
 050b1683	빈칸에는 무엇이 들어갈까요?	think
 e75fa0cf	그림을 그림자에 놓아 보세요!	think
 9945d0f1	같은 그림을 찾아보세요!	think
 a3f34d6b	그림과 이름을 짝지어 보세요!	think
 d42abcf4	손님이 말한 만큼 담아 주세요!	think
+f6b8b216	같은 색깔끼리 담아 보세요!	think
+822aa15e	같은 종류끼리 담아 보세요!	think
+aa204480	이번에는 다르게 나눠 볼까요?	think
 948fac91	짝을 찾았어요!	think
 34c0c39b	스티커를 받았어요!	think
 92382050	한 번 더 할까요?	think
