@@ -243,7 +243,7 @@ const VOICE = (() => {
   const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
   const heard = new Set();   // 지금까지 읽은 문장 (문장 목록 점검용)
   const bufs = {};
-  let ctx = null, src = null, token = 0;
+  let ctx = null, src = null, token = 0, busy = false;   // busy: 말하는 중
   function unlock() {        // 아이패드는 터치 안에서 소리 장치를 켜야 그 뒤에 소리가 납니다. 화면을 잠갔다 켜면 interrupted가 되기도 해서 running이 아니면 다시 켭니다
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
@@ -263,14 +263,21 @@ const VOICE = (() => {
     const top = Math.max(...e, 0), on = e.filter(v => v > top * .03); if (!on.length) return 1;
     return Math.min(LEVEL_TO / Math.sqrt(on.reduce((a, b) => a + b) / on.length), .95 / peak, 3);
   }
+  // 말소리가 있는 구간 [시작, 끝](초). mp3 뒤쪽에 소리 없는 부분이 약 1초 있어, 이어 읽을 때 늦어지고 다음 말에 끊기던 것을 막음
+  function voiceOf(buf) {
+    const x = buf.getChannelData(0), w = Math.round(buf.sampleRate * .02), e = [];
+    for (let i = 0; i + w <= x.length; i += w) { let s = 0; for (let k = i; k < i + w; k++) s += x[k] * x[k]; e.push(s); }
+    const top = Math.max(...e, 0), on = v => v > top * .001; let a = e.findIndex(on), b = e.length - 1; while (b > a && !on(e[b])) b--;
+    return a < 0 ? [0, buf.duration] : [Math.max(0, a * .02 - .05), Math.min(buf.duration, (b + 1) * .02 + .12)];
+  }
   function load(h) {
     return bufs[h] = bufs[h] || get(h)
       .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
-      .then(buf => ({ buf, gain: gainOf(buf) }))
+      .then(buf => ({ buf, gain: gainOf(buf), cut: voiceOf(buf) }))
       .catch(e => { delete bufs[h]; throw e; });
   }
   function stop() {
-    token++;
+    token++; busy = false;
     if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
   }
   // parts: 문장 하나 또는 문장 배열, onend: 다 재생했거나 재생하지 못할 때 부를 함수
@@ -282,20 +289,20 @@ const VOICE = (() => {
     const files = window.VOICE_FILES || {}, hs = list.map(hash);
     unlock();
     if (!ctx || !hs.every((h, i) => files[h] === list[i])) { console.warn('mp3 없음:', list.join(' ')); onend(); return; }
-    const my = token;
+    const my = token; busy = true;
     Promise.all(hs.map(load)).then(bs => {
       let i = 0;
       const next = () => {
         if (my !== token) return;
-        if (i >= bs.length) { src = null; onend(); return; }
-        const { buf, gain } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
+        if (i >= bs.length) { src = null; busy = false; onend(); return; }
+        const { buf, gain, cut } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
         src = ctx.createBufferSource(); src.buffer = buf; src.connect(g);
-        src.onended = next; src.start();
+        src.onended = next; src.start(0, cut[0], cut[1] - cut[0]);
       };
       next();
-    }).catch(() => { if (my === token) onend(); });
+    }).catch(() => { if (my === token) { busy = false; onend(); } });
   }
-  return { play, stop, heard, hash, norm, gainOf };
+  return { play, stop, heard, hash, norm, gainOf, voiceOf, talking: () => busy };
 })();
 
 /* ---------- 소리 ---------- */
@@ -446,6 +453,12 @@ function celebrate(el) {
 const PRAISE = ['잘했어요!', '맞았어요!', '최고예요!', '대단해요!'];
 let round = 0;   // 화면이 바뀌면 예약된 다음 문제를 취소
 function later(f, ms) { const r = round; setTimeout(() => { if (r === round) f(); }, ms); }
+// 다음 문제로: 적어도 ms만큼 쉬고, 말(결과와 칭찬)이 끝날 때까지 기다림 (많아야 3초 더)
+function afterTalk(f, ms) {
+  const r = round, end = performance.now() + ms + 3000;
+  const go = () => { if (r !== round) return; if (VOICE.talking() && performance.now() < end) setTimeout(go, 120); else setTimeout(() => { if (r === round) f(); }, 250); };
+  setTimeout(go, ms);
+}
 function shake(el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 450); }
 
 // 보기 버튼 만들기: 정답이면 onRight, 틀리면 흔들고 다시 읽기
@@ -487,7 +500,7 @@ function newCount() {
         const big = $('countBub'); bubNum(big, n); palGood();
         goodTone(); celebrate(big); addStar(); speak(`모두 ${NATIVE[n]}! 숫자 ${SINO[n]}`);
       }, 600);
-      later(newCount, 3800);
+      afterTalk(newCount, 3300);
     }
   });
   speak('하나씩 눌러서 세어 봐요!');
@@ -498,7 +511,7 @@ let listenN = 0;
 const listenSay = () => speak(`${NATIVE[listenN]}! 숫자 ${eul(SINO[listenN])} 찾아요!`);
 function newListen() {
   listenN = newN();
-  makeOpts($('listenOpts'), listenN, 3, () => { later(() => speak([`${SINO[listenN]}!`, pick(PRAISE)]), 300); later(newListen, 2000); }, listenSay);
+  makeOpts($('listenOpts'), listenN, 3, () => { later(() => speak([`${SINO[listenN]}!`, pick(PRAISE)]), 300); afterTalk(newListen, 1600); }, listenSay);
   later(listenSay, 300);
 }
 $('listenSay').onclick = () => { listenSay(); palsNow().forEach(palHop); };
@@ -514,7 +527,7 @@ function newHowMany() {
     tick(c); speak(NATIVE[c]); bubNum($('hmBub'), c);
   });
   bubAsk($('hmBub'), '몇 개일까요?');
-  makeOpts($('hmOpts'), hmN, 3, () => { later(() => speak([`${COUNTER[hmN]} 개! ${SINO[hmN]}!`, pick(PRAISE)]), 300); later(newHowMany, 2300); },
+  makeOpts($('hmOpts'), hmN, 3, () => { later(() => speak([`${COUNTER[hmN]} 개! ${SINO[hmN]}!`, pick(PRAISE)]), 300); afterTalk(newHowMany, 1900); },
     () => speak('그림을 하나씩 눌러서 세어 봐요!'));
   later(() => speak('몇 개일까요?'), 300);
 }
@@ -546,7 +559,7 @@ function newCompare() {
       if (right) {
         locked = true; cmpCountId++; p.classList.add('right'); goodTone(); palGood([col.querySelector('.pal')]); celebrate(p); addStar();
         later(() => speak([cmpResult(more, Math.max(a, b), Math.min(a, b)), pick(PRAISE)]), 300);
-        later(newCompare, 2800);
+        afterTalk(newCompare, 2200);
       } else { cmpCountId++; p.classList.add('wrong'); shake(p); badTone(); setTimeout(cmpSay, 400); }
     };
     const pal = document.createElement('div'); pal.className = 'pal'; pal.dataset.head = ''; drawPal(pal);
@@ -613,6 +626,7 @@ document.addEventListener('pointerdown', resetIdle, true);
 const TITLES = { home: '숫자 놀이터', count: '하나씩 세기', listen: '듣고 고르기', howmany: '몇 개일까?', compare: '많다 적다' };
 const START = { count: newCount, listen: newListen, howmany: newHowMany, compare: newCompare };
 function show(id) {
+  shownAt = performance.now();
   document.querySelectorAll(`#${id} .pal`).forEach(drawPal);   // 화면을 열 때마다 다른 친구
   round++;
   VOICE.stop();
@@ -623,8 +637,9 @@ function show(id) {
   resetIdle();
 }
 // 🏠: 놀이 안에서는 숫자 놀이터 첫 화면으로, 첫 화면에서는 놀이 선택 화면으로
+let shownAt = 0;   // 🏠를 빠르게 두 번 눌러 놀이 밖으로 나가지 않게, 화면이 바뀐 직후에는 나가기를 받지 않음
 $('homeBtn').onclick = () => {
-  if ($('home').classList.contains('active')) location.href = 'index.html';
+  if ($('home').classList.contains('active')) { if (performance.now() - shownAt > 900) location.href = 'index.html'; }
   else show('home');
 };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));

@@ -665,7 +665,7 @@ const VOICE = (() => {
   const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
   const heard = new Set();   // 지금까지 읽은 문장 (문장 목록 점검용)
   const bufs = {};
-  let ctx = null, src = null, token = 0;
+  let ctx = null, src = null, token = 0, busy = false;   // busy: 말하는 중
   function unlock() {        // 아이패드는 터치 안에서 소리 장치를 켜야 그 뒤에 소리가 납니다. 화면을 잠갔다 켜면 interrupted가 되기도 해서 running이 아니면 다시 켭니다
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
@@ -685,14 +685,21 @@ const VOICE = (() => {
     const top = Math.max(...e, 0), on = e.filter(v => v > top * .03); if (!on.length) return 1;
     return Math.min(LEVEL_TO / Math.sqrt(on.reduce((a, b) => a + b) / on.length), .95 / peak, 3);
   }
+  // 말소리가 있는 구간 [시작, 끝](초). mp3 뒤쪽에 소리 없는 부분이 약 1초 있어, 이어 읽을 때 늦어지고 다음 말에 끊기던 것을 막음
+  function voiceOf(buf) {
+    const x = buf.getChannelData(0), w = Math.round(buf.sampleRate * .02), e = [];
+    for (let i = 0; i + w <= x.length; i += w) { let s = 0; for (let k = i; k < i + w; k++) s += x[k] * x[k]; e.push(s); }
+    const top = Math.max(...e, 0), on = v => v > top * .001; let a = e.findIndex(on), b = e.length - 1; while (b > a && !on(e[b])) b--;
+    return a < 0 ? [0, buf.duration] : [Math.max(0, a * .02 - .05), Math.min(buf.duration, (b + 1) * .02 + .12)];
+  }
   function load(h) {
     return bufs[h] = bufs[h] || get(h)
       .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
-      .then(buf => ({ buf, gain: gainOf(buf) }))
+      .then(buf => ({ buf, gain: gainOf(buf), cut: voiceOf(buf) }))
       .catch(e => { delete bufs[h]; throw e; });
   }
   function stop() {
-    token++;
+    token++; busy = false;
     if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
   }
   // parts: 문장 하나 또는 문장 배열, onend: 다 재생했거나 재생하지 못할 때 부를 함수
@@ -704,20 +711,20 @@ const VOICE = (() => {
     const files = window.VOICE_FILES || {}, hs = list.map(hash);
     unlock();
     if (!ctx || !hs.every((h, i) => files[h] === list[i])) { console.warn('mp3 없음:', list.join(' ')); onend(); return; }
-    const my = token;
+    const my = token; busy = true;
     Promise.all(hs.map(load)).then(bs => {
       let i = 0;
       const next = () => {
         if (my !== token) return;
-        if (i >= bs.length) { src = null; onend(); return; }
-        const { buf, gain } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
+        if (i >= bs.length) { src = null; busy = false; onend(); return; }
+        const { buf, gain, cut } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
         src = ctx.createBufferSource(); src.buffer = buf; src.connect(g);
-        src.onended = next; src.start();
+        src.onended = next; src.start(0, cut[0], cut[1] - cut[0]);
       };
       next();
-    }).catch(() => { if (my === token) onend(); });
+    }).catch(() => { if (my === token) { busy = false; onend(); } });
   }
-  return { play, stop, heard, hash, norm, gainOf };
+  return { play, stop, heard, hash, norm, gainOf, voiceOf, talking: () => busy };
 })();
 
 // text: 문장 하나 또는 이어 읽을 문장 배열 (예: [낱말, 칭찬])
@@ -887,6 +894,7 @@ const palBad = () => palsNow().forEach(e => palAct(e, 'think', 900));
 /* ================= 화면 전환 ================= */
 const TITLES = { home: '한글 놀이터', compose: '글자 만들기', quiz: '듣고 고르기', trace: '따라 쓰기', words: '그림 단어', listenpic: '듣고 그림 찾기' };
 function show(id) {
+  shownAt = performance.now();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   $('title').textContent = TITLES[id];
   $('cheer').classList.remove('on'); document.querySelectorAll(`#${id} .pal`).forEach(drawPal);   // 화면을 열 때마다 다른 친구
@@ -902,8 +910,9 @@ function show(id) {
   resetIdle();
 }
 /* 🏠: 놀이 화면에서는 한글 놀이터 첫 화면으로, 첫 화면에서는 놀이 선택 화면으로 */
+let shownAt = 0;   // 🏠를 빠르게 두 번 눌러 놀이 밖으로 나가지 않게, 화면이 바뀐 직후에는 나가기를 받지 않음
 $('homeBtn').onclick = () => {
-  if ($('home').classList.contains('active')) location.href = 'index.html';
+  if ($('home').classList.contains('active')) { if (performance.now() - shownAt > 900) location.href = 'index.html'; }
   else show('home');
 };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));

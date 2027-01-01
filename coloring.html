@@ -44,6 +44,7 @@
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: min(96vw, 980px, max(50vw, calc((100vh - 360px) * 1.9))); }
   .picard { position: relative; background: var(--card); border-radius: 22px; padding: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.1); }
   .picard svg { display: block; width: 100%; height: auto; }
+  .picard .dr { display: block; width: 100%; border-radius: 12px; pointer-events: none; }
   .picard .nm { font-size: clamp(15px, 2vw, 20px); font-weight: 800; text-align: center; margin-top: 2px; }
   .picard .ok { position: absolute; right: 8px; top: 6px; font-size: 26px; }
 
@@ -198,7 +199,7 @@ const VOICE = (() => {
   const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
   const heard = new Set();   // 지금까지 읽은 문장 (문장 목록 점검용)
   const bufs = {};
-  let ctx = null, src = null, token = 0;
+  let ctx = null, src = null, token = 0, busy = false;   // busy: 말하는 중
   function unlock() {        // 아이패드는 터치 안에서 소리 장치를 켜야 그 뒤에 소리가 납니다. 화면을 잠갔다 켜면 interrupted가 되기도 해서 running이 아니면 다시 켭니다
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
@@ -218,14 +219,21 @@ const VOICE = (() => {
     const top = Math.max(...e, 0), on = e.filter(v => v > top * .03); if (!on.length) return 1;
     return Math.min(LEVEL_TO / Math.sqrt(on.reduce((a, b) => a + b) / on.length), .95 / peak, 3);
   }
+  // 말소리가 있는 구간 [시작, 끝](초). mp3 뒤쪽에 소리 없는 부분이 약 1초 있어, 이어 읽을 때 늦어지고 다음 말에 끊기던 것을 막음
+  function voiceOf(buf) {
+    const x = buf.getChannelData(0), w = Math.round(buf.sampleRate * .02), e = [];
+    for (let i = 0; i + w <= x.length; i += w) { let s = 0; for (let k = i; k < i + w; k++) s += x[k] * x[k]; e.push(s); }
+    const top = Math.max(...e, 0), on = v => v > top * .001; let a = e.findIndex(on), b = e.length - 1; while (b > a && !on(e[b])) b--;
+    return a < 0 ? [0, buf.duration] : [Math.max(0, a * .02 - .05), Math.min(buf.duration, (b + 1) * .02 + .12)];
+  }
   function load(h) {
     return bufs[h] = bufs[h] || get(h)
       .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
-      .then(buf => ({ buf, gain: gainOf(buf) }))
+      .then(buf => ({ buf, gain: gainOf(buf), cut: voiceOf(buf) }))
       .catch(e => { delete bufs[h]; throw e; });
   }
   function stop() {
-    token++;
+    token++; busy = false;
     if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
   }
   // parts: 문장 하나 또는 문장 배열, onend: 다 재생했거나 재생하지 못할 때 부를 함수
@@ -237,20 +245,20 @@ const VOICE = (() => {
     const files = window.VOICE_FILES || {}, hs = list.map(hash);
     unlock();
     if (!ctx || !hs.every((h, i) => files[h] === list[i])) { console.warn('mp3 없음:', list.join(' ')); onend(); return; }
-    const my = token;
+    const my = token; busy = true;
     Promise.all(hs.map(load)).then(bs => {
       let i = 0;
       const next = () => {
         if (my !== token) return;
-        if (i >= bs.length) { src = null; onend(); return; }
-        const { buf, gain } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
+        if (i >= bs.length) { src = null; busy = false; onend(); return; }
+        const { buf, gain, cut } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
         src = ctx.createBufferSource(); src.buffer = buf; src.connect(g);
-        src.onended = next; src.start();
+        src.onended = next; src.start(0, cut[0], cut[1] - cut[0]);
       };
       next();
-    }).catch(() => { if (my === token) onend(); });
+    }).catch(() => { if (my === token) { busy = false; onend(); } });
   }
-  return { play, stop, heard, hash, norm, gainOf };
+  return { play, stop, heard, hash, norm, gainOf, voiceOf, talking: () => busy };
 })();
 
 // text: 문장 하나 또는 이어 읽을 문장 배열
@@ -2109,7 +2117,7 @@ function fillRegion(i, color) {
   ctx.fillStyle = color; ctx.fillRect(-20, -20, VW + 40, VH + 40); ctx.restore();
   if (!painted.has(i)) { painted.add(i); drawShade(i); }
 }
-function openPic(p) {
+function openPic(p, fresh) {   // fresh: 칠하던 것을 되살리지 않고 새로
   pic = p; paths = p.regions.map(d => new Path2D(d)); boxes = p.regions.map(bboxOf);
   minus = paths.map(pp => { const m = new Path2D(); m.addPath(RECT); m.addPath(pp); return m; });
   painted = new Set(); stroked = false;
@@ -2118,8 +2126,48 @@ function openPic(p) {
   glowSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); glowSvg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); glowSvg.classList.add('glowsvg');
   box.append(cvPaint, cvShade, cvLines, glowSvg);
   drawLines(); layout();
-  $('doneBtn').classList.remove('show');
+  $('doneBtn').classList.remove('show'); dirty = false;
+  if (!fresh) restoreDraft();
 }
+
+/* ---------- 칠하던 그림 자동 저장 ----------
+   칠할 때마다 잠시 뒤 기기(IndexedDB)에 저장하고, 같은 그림을 다시 열면 이어서 칠함. 🏠·모드 버튼을 누르거나 화면을 닫아도 남음.
+   그림 하나: { id, blob: 칠한 것(PNG), thumb: 작은 그림, painted: 칠한 칸 번호, t }. 가장 최근 20장만 둠. 다 칠하거나 🔄로 지우면 없앰 */
+const DRAFT_MAX = 20, drafts = new Map();
+let dirty = false, draftT = null, draftDB = null;   // dirty: 저장하지 않은 칠이 있음
+const dbDo = f => { try { if (draftDB) f(draftDB.transaction('drafts', 'readwrite').objectStore('drafts')); } catch (e) { /* 저장 공간이 없으면 화면을 닫기 전까지만 기억 */ } };
+try {
+  const rq = indexedDB.open('color-drafts', 1);
+  rq.onupgradeneeded = () => rq.result.createObjectStore('drafts', { keyPath: 'id' });
+  rq.onsuccess = () => {
+    draftDB = rq.result;
+    draftDB.transaction('drafts').objectStore('drafts').getAll().onsuccess = e => {
+      e.target.result.forEach(d => { if (!drafts.has(d.id) && PICS.some(p => p.id === d.id)) drafts.set(d.id, d); });
+      if ($('home').classList.contains('active')) renderHome();
+    };
+  };
+} catch (e) { /* IndexedDB 없음 */ }
+function saveDraft() {
+  clearTimeout(draftT); if (!dirty || !pic) return;
+  dirty = false; const cv = cvPaint, d = { id: pic.id, blob: null, thumb: snapshot(320), painted: [...painted], t: Date.now() };
+  d.cv = cv; drafts.set(d.id, d);   // cv: PNG가 다 만들어지기 전에 다시 열 때 씀
+  cv.toBlob(b => {
+    if (drafts.get(d.id) !== d) return;   // 그사이 더 칠했거나 지움
+    d.blob = b; delete d.cv; dbDo(o => o.put(d));
+    [...drafts.values()].sort((a, b) => b.t - a.t).slice(DRAFT_MAX).forEach(x => dropDraft(x.id));
+  });
+}
+function touchDraft() { dirty = true; clearTimeout(draftT); draftT = setTimeout(saveDraft, 400); }
+function dropDraft(id) { drafts.delete(id); dbDo(o => o.delete(id)); }
+function restoreDraft() {   // openPic 뒤에 부름: 칠하던 것이 있으면 되살림
+  const d = drafts.get(pic.id); if (!d) return;
+  const cv = cvPaint, put = im => { const x = cv.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.drawImage(im, 0, 0, cv.width, cv.height); x.restore(); };   // 그사이 새로 칠한 것 아래에 그림
+  d.painted.forEach(i => { if (i < paths.length && !painted.has(i)) { painted.add(i); drawShade(i); } });
+  if (d.cv) put(d.cv);
+  else { const im = new Image(), u = URL.createObjectURL(d.blob); im.onload = () => { put(im); URL.revokeObjectURL(u); }; im.onerror = () => URL.revokeObjectURL(u); im.src = u; }
+  if (!babyMode && painted.size) { stroked = true; $('doneBtn').classList.add('show'); }
+}
+['pagehide', 'visibilitychange'].forEach(t => addEventListener(t, saveDraft));
 
 /* ---------- 터치: 아기 모드는 톡 채우기, 언니·형 모드는 문질러 칠하기 ---------- */
 let drawing = null;   // { region, last:{x,y} }
@@ -2134,7 +2182,7 @@ function onDown(e) {
   const v = toV(e), i = regionAt(v.x, v.y); clearGlow(); closeBar();   // 그림을 만지면 색 바를 닫음
   if (i < 0) return;
   if (babyMode) {
-    fillRegion(i, curColor); fillTone();
+    fillRegion(i, curColor); fillTone(); touchDraft();
     if (painted.size === paths.length) setTimeout(finishPic, 500);
     return;
   }
@@ -2149,7 +2197,7 @@ function onMove(e) {
   const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [], evs = co.length ? co : [e];   // 합쳐진 움직임이 없으면 이번 움직임만
   for (const ev of evs) { const v = toV(ev); strokeSeg(drawing.region, drawing.last, v); drawing.last = v; }
 }
-function onUp(e) { if (drawing && e.pointerId === drawing.id) drawing = null; }
+function onUp(e) { if (drawing && e.pointerId === drawing.id) { drawing = null; touchDraft(); } }
 
 /* ---------- 화면 배치: 가로는 오른쪽에 색, 세로는 아래에 색. 그림은 4:3로 꽉 차게 ---------- */
 function layout() {
@@ -2206,7 +2254,8 @@ function showCur(pop) {
 }
 $('sizeBig').onclick = () => { brush = 16; renderPalette(); tone([500]); };
 $('sizeSmall').onclick = () => { brush = 7; renderPalette(); tone([800]); };
-$('resetBtn').onclick = () => { openPic(pic); speak('처음부터 다시 칠해요!'); };
+const resetPic = () => { clearTimeout(draftT); dirty = false; dropDraft(pic.id); openPic(pic, true); speak('처음부터 다시 칠해요!'); };
+$('resetBtn').onclick = () => { if (!painted.size) { resetPic(); return; } askErase(snapshot(), resetPic); };   // 칠한 것이 있으면 먼저 물어봄
 $('doneBtn').onclick = () => finishPic();
 
 /* ================= 완성, 그림책 ================= */
@@ -2220,7 +2269,8 @@ function snapshot(w = 480) {
   return c.toDataURL('image/jpeg', .85);
 }
 function finishPic() {
-  if (!pic || $('finish').classList.contains('on')) return;
+  if (!pic || $('finish').classList.contains('on') || !$('paint').classList.contains('active')) return;
+  clearTimeout(draftT); dirty = false; dropDraft(pic.id);   // 다 칠한 그림은 그림책으로
   const img = snapshot();
   let book = loadBook(); book.unshift({ id: pic.id, img, t: Date.now() }); book = book.slice(0, 30);
   while (!saveBook(book) && book.length > 1) book.pop();   // 저장 공간이 모자라면 오래된 그림부터 덜어냄
@@ -2245,9 +2295,10 @@ function renderBook() {
   speak('내 그림책');
 }
 $('viewer').onclick = () => $('viewer').classList.remove('on');
-let delIdx = -1;
-function askDelete(idx) { delIdx = idx; $('confirmImg').src = loadBook()[idx].img; $('confirm').classList.add('on'); speak('이 그림을 지울까요?'); }
-$('delYes').onclick = () => { const b = loadBook(); b.splice(delIdx, 1); saveBook(b); $('confirm').classList.remove('on'); renderBook(); };
+let onErase = null;
+function askErase(img, yes) { onErase = yes; $('confirmImg').src = img; $('confirm').classList.add('on'); speak('이 그림을 지울까요?'); }
+function askDelete(idx) { askErase(loadBook()[idx].img, () => { const b = loadBook(); b.splice(idx, 1); saveBook(b); renderBook(); }); }
+$('delYes').onclick = () => { $('confirm').classList.remove('on'); if (onErase) onErase(); onErase = null; };
 $('delNo').onclick = () => $('confirm').classList.remove('on');
 
 /* ================= 그림 고르기 화면 ================= */
@@ -2277,7 +2328,8 @@ function renderHome() {
   const g = $('picGrid'), ds = doneSet(); g.innerHTML = '';
   PICS.filter(p => p.cat === curCat).forEach(p => {
     const b = document.createElement('button'); b.className = 'picard';
-    b.innerHTML = thumbSVG(p) + `<div class="nm">${p.name}</div>` + (ds.has(p.id) ? '<div class="ok">⭐</div>' : '');
+    const dr = drafts.get(p.id);   // 칠하던 그림은 칠한 모습 그대로 보여 줌
+    b.innerHTML = (dr ? `<img class="dr" src="${dr.thumb}" alt="">` : thumbSVG(p)) + `<div class="nm">${p.name}</div>` + (ds.has(p.id) ? '<div class="ok">⭐</div>' : '');
     b.onclick = () => { tone([600, 900]); startPic(p); };
     g.appendChild(b);
   });
@@ -2308,6 +2360,7 @@ document.addEventListener('pointerdown', resetIdle, true);
 /* ================= 화면 전환, 모드 ================= */
 const TITLES = { home: '색칠 놀이', paint: '색칠 놀이', book: '내 그림책' };
 function show(id) {
+  saveDraft(); $('confirm').classList.remove('on'); shownAt = performance.now();
   VOICE.stop(); closeBar();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   $('title').textContent = id === 'paint' && pic ? pic.name : TITLES[id];
@@ -2320,10 +2373,11 @@ function applyMode() { $('modeBtn').textContent = babyMode ? '👶 아기 모드
 $('modeBtn').onclick = () => {
   babyMode = !babyMode; try { localStorage.setItem('color-mode', babyMode ? 'baby' : 'big'); } catch (e) {}
   applyMode(); speak(babyMode ? '아기 모드' : '언니 형 모드');
-  if ($('paint').classList.contains('active')) { openPic(pic); renderPalette(); }
+  if ($('paint').classList.contains('active')) { saveDraft(); openPic(pic); renderPalette(); }
 };
 // 🏠: 칠하기·그림책에서는 그림 고르기로, 그림 고르기에서는 놀이 선택 화면으로
-$('homeBtn').onclick = () => { if ($('home').classList.contains('active')) location.href = 'index.html'; else { $('finish').classList.remove('on'); show('home'); } };
+let shownAt = 0;   // 🏠를 빠르게 두 번 눌러 놀이 밖으로 나가지 않게, 화면이 바뀐 직후에는 나가기를 받지 않음
+$('homeBtn').onclick = () => { if ($('home').classList.contains('active')) { if (performance.now() - shownAt < 900) return; location.href = 'index.html'; } else { $('finish').classList.remove('on'); show('home'); } };
 $('bookBtn').onclick = () => { $('finish').classList.remove('on'); tone([600, 900]); show('book'); };
 
 const picEl = $('pic');
