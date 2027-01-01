@@ -74,7 +74,10 @@ async function one(file) {
   let img;
   if (type === 'bg') {
     const m = await sharp(src).metadata(); if (m.width < T.w) warn.push(`원본 너비가 ${m.width}px로 작아서 흐릴 수 있습니다 (${T.w}px 이상 권장)`);
-    img = sharp(src).rotate().resize(T.w, T.h, { fit: 'cover' }).removeAlpha();
+    // crop: 쓸 부분만 [왼쪽, 위, 너비, 높이] (이때는 자른 모양 그대로 너비만 1920으로), blur: 살짝 흐리게
+    img = opt.crop ? sharp(await sharp(src).rotate().extract({ left: opt.crop[0], top: opt.crop[1], width: opt.crop[2], height: opt.crop[3] }).png().toBuffer()).resize(T.w, null, { withoutEnlargement: true }) : sharp(src).rotate().resize(T.w, T.h, { fit: 'cover' });
+    if (opt.blur) img = img.blur(opt.blur);
+    img = img.removeAlpha();
   } else {
     const { data, info } = await sharp(src).rotate().ensureAlpha().raw().toBuffer({ resolveWithObject: true }), { width: w, height: h } = info;
     let clear = 0; for (let i = 3; i < data.length; i += 4) if (data[i] < 8) clear++;
