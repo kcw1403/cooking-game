@@ -1,0 +1,84 @@
+"""음성 mp3 만들기 (MeloTTS 한국어, 무료). docs/음성문장.txt에서 아직 mp3가 없는 문장만 만들고 voice/list.js를 다시 씁니다.
+
+- Azure 키가 없을 때 tools/make-voice.ps1 대신 씁니다. 이미 있는 mp3(선히 음성)는 건드리지 않습니다.
+- 모델: myshell-ai/MeloTTS-Korean (MIT). 처음 실행할 때 Hugging Face에서 모델을 받습니다(약 700MB).
+- 준비 (Python 3.11, ffmpeg):
+    git clone https://github.com/myshell-ai/MeloTTS
+    pip install "torch==2.2.2" "torchaudio==2.2.2" "numpy<2" "setuptools<70" transformers==4.27.4 cached_path txtsplit num2words==0.5.12 \\
+      jamo==0.4.1 g2pkk anyascii==0.3.2 librosa==0.9.1 unidecode==1.3.7 pydub loguru tqdm soundfile python-mecab-ko g2p_en==2.1.0 inflect==7.0.0
+- 실행 (저장소 폴더에서): python tools/make-voice-melo.py <MeloTTS 폴더> [--redo mp3이름:seed ...]
+  발음이 이상한 문장은 --redo로 seed를 바꿔 다시 만듭니다.
+"""
+import re
+import subprocess
+import sys
+import tempfile
+import types
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VOICE = ROOT / 'voice'
+SPEED = 0.95      # 빠르기
+LOUD = -19.7      # 기존 선히 mp3의 음량 (LUFS, 4초로 채워서 잰 값)
+
+
+def load_model(src):
+    """한국어만 쓰므로 다른 언어 모듈과 영어 사전은 빈 것으로 바꿔 설치할 것을 줄임"""
+    sys.path.insert(0, src)
+    import nltk
+    import nltk.corpus
+    nltk.download = lambda *a, **k: True
+    nltk.corpus.cmudict = type('D', (), {'dict': staticmethod(dict)})
+    langs = ['chinese', 'japanese', 'english', 'chinese_mix', 'french', 'spanish']
+    for m in langs + ['chinese_bert', 'english_bert', 'spanish_bert', 'french_bert']:
+        x = types.ModuleType('melo.text.' + m)
+        x.get_bert_feature = None
+        sys.modules['melo.text.' + m] = x
+    import melo.text
+    for m in langs:
+        setattr(melo.text, m, sys.modules['melo.text.' + m])
+    from melo.api import TTS
+    return TTS(language='KR', device='cpu')
+
+
+def loudness(f):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(f), '-af', 'apad=whole_dur=4,ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])
+
+
+def ff(*a):
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', *map(str, a)], check=True)
+
+
+def make(tts, text, out, seed):
+    import torch
+    torch.manual_seed(seed)
+    cut = 'silenceremove=start_periods=1:start_threshold=-45dB'
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / 'a.wav', Path(d) / 'b.wav'
+        tts.tts_to_file(text, 0, str(a), speed=SPEED, quiet=True, noise_scale_w=0.5)
+        # 앞뒤 무음을 자르고 앞 0.15초, 뒤 0.3초만 남김
+        ff('-i', a, '-af', f'{cut},areverse,{cut},areverse,adelay=150:all=1,apad=pad_dur=0.3', '-ar', 24000, '-ac', 1, b)
+        ff('-i', b, '-af', f'volume={LOUD - loudness(b):.1f}dB,alimiter=limit=0.9:level=0', '-b:a', '48k', out)
+
+
+def main():
+    redo = dict(x.split(':') for x in sys.argv[3:]) if '--redo' in sys.argv else {}
+    rows = [l.split('\t')[:2] for l in (ROOT / 'docs/음성문장.txt').read_text(encoding='utf-8').splitlines() if l and not l.startswith('#')]
+    todo = [(h, t) for h, t in rows if h in redo or not (VOICE / f'{h}.mp3').exists()]
+    if todo:
+        tts = load_model(sys.argv[1])
+        for i, (h, t) in enumerate(todo, 1):
+            make(tts, t, VOICE / f'{h}.mp3', int(redo.get(h, 7)))
+            print(f'[{i}/{len(todo)}] {h} {t}', flush=True)
+    # voice/list.js 다시 쓰기: 머리말은 그대로 두고 mp3가 있는 문장만 넣음 (make-voice.ps1과 같은 형식)
+    f = VOICE / 'list.js'
+    head = f.read_text(encoding='utf-8').split('window.VOICE_FILES')[0]
+    esc = lambda t: t.replace('\\', '\\\\').replace("'", "\\'")
+    lines = [f"  '{h}': '{esc(t)}'," for h, t in rows if (VOICE / f'{h}.mp3').exists()]
+    f.write_text(head + 'window.VOICE_FILES = {\n' + '\n'.join(lines) + '\n};\n', encoding='utf-8')
+    print(f'끝: 새로 만듦 {len(todo)}, 목록 {len(lines)} / 문장 {len(rows)}')
+
+
+if __name__ == '__main__':
+    main()

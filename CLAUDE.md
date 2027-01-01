@@ -39,6 +39,7 @@
 | `index_v1_sandwich.html` | 첫 버전 보관용, 수정하지 않음 |
 | `img/fluent/` | 요리 놀이 3D 그림 (Fluent Emoji 3D PNG, 파일 이름은 이모지 코드). `LICENSE`를 지우지 않는다 |
 | `tools/make-voice.ps1` | 음성 mp3 만들기 (Azure TTS). 키는 사용자 환경 변수 `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`에서 읽는다 |
+| `tools/make-voice-melo.py` | Azure 키 없이 음성 mp3 만들기 (MeloTTS 한국어, 무료). 아직 mp3가 없는 문장만 만든다. 만든 뒤에는 발음을 꼭 확인한다 (문장 첫 낱말과 "~기"가 흐려질 때가 있음) |
 | `voice/list.js` | 음성 mp3 목록 (`VOICE_FILES`: mp3 이름 → 문장). mp3도 `voice/`에 둔다 |
 | `tools/voice-lines.html` | 개발용 도구. 여섯 화면의 `voiceLines()`를 모아 음성 문장표를 만든다 |
 | `docs/음성문장.txt` | 음성 문장표 (mp3 이름, 문장, 쓰는 놀이). `tools/voice-lines.html` 결과를 저장한 것 |

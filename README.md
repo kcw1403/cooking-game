@@ -25,7 +25,7 @@
   - 한글·숫자·색칠·생각 놀이: 놀이 안에서 누르면 그 놀이의 첫 화면으로, 첫 화면에서 누르면 선택 화면으로 갑니다.
 - 아이가 한동안 아무것도 누르지 않으면, 안내를 다시 읽어 주고 누를 곳을 손가락이나 반짝임으로 알려 줍니다.
 - 도장, 별, 스티커, 모드 설정, 색칠 그림책은 기기 브라우저 안(localStorage)에 저장됩니다. 주소가 바뀌거나 브라우저 데이터를 지우면 처음으로 돌아갑니다.
-- 음성은 미리 만든 mp3(`voice/`, Azure 선히 음성)로 읽고, mp3가 없는 문장만 기기에 있는 한국어 음성(Web Speech API)으로 읽습니다. 아이패드는 화면을 한 번 만진 뒤부터 소리가 납니다.
+- 음성은 미리 만든 mp3(`voice/`, Azure 선히 음성과 MeloTTS 음성)로 읽고, mp3가 없는 문장만 기기에 있는 한국어 음성(Web Speech API)으로 읽습니다. 아이패드는 화면을 한 번 만진 뒤부터 소리가 납니다.
 
 ## 아이패드에서 쓰기
 
@@ -57,4 +57,4 @@ GitHub Pages가 `main` 브랜치의 루트(`/`)를 그대로 배포합니다. �
 ## 출처
 
 - 요리 놀이 3D 그림, 색칠 놀이 병아리·앵무새·꿀벌·달팽이·고슴도치 그림(Flat SVG를 색칠 칸으로 바꿈): [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT 라이선스, `img/fluent/LICENSE`)
-- 음성: Microsoft Azure Speech 텍스트 음성 변환(ko-KR-SunHiNeural)으로 만든 mp3
+- 음성: Microsoft Azure Speech 텍스트 음성 변환(ko-KR-SunHiNeural)으로 만든 mp3. 생각 놀이터의 안내와 손님 주문 141개는 [MeloTTS](https://github.com/myshell-ai/MeloTTS) 한국어 모델(MIT 라이선스)로 만든 mp3

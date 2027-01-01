@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1323개, 글자 8519자
+# 문장 1443개, 글자 9657자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -706,11 +706,11 @@ c6968d53	무당벌레는 어디 있을까요?	hangul
 e940b75d	포도	hangul,think
 ace0d834	포도!	hangul,think
 e259cbb8	포도는 어디 있을까요?	hangul
-6f7bb355	딸기	hangul,think
+6f7bb355	딸기	hangul
 f3bb7f9c	딸기!	hangul,think
 a8919c40	딸기는 어디 있을까요?	hangul
 3c548647	딸	hangul
-1223b8f6	수박	hangul,think
+1223b8f6	수박	hangul
 653bfa75	수박!	hangul,think
 0a17729b	수박은 어디 있을까요?	hangul
 0f493a70	박	hangul
@@ -733,7 +733,7 @@ fca2d787	인	hangul
 7504b815	키위	hangul,think
 6a6df9dc	키위!	hangul,think
 9028a000	키위는 어디 있을까요?	hangul
-605fc3f3	귤	hangul,think
+605fc3f3	귤	hangul
 88c14396	귤!	hangul
 94de211e	귤은 어디 있을까요?	hangul
 956905f8	망고	hangul
@@ -757,7 +757,7 @@ e2ef2a08	감자는 어디 있을까요?	hangul
 ce835423	옥수수!	hangul
 23f27bdd	옥수수는 어디 있을까요?	hangul
 1fa4a1a0	옥	hangul
-6e42a56f	토마토	hangul,think
+6e42a56f	토마토	hangul
 e0ea39ca	토마토!	hangul
 63faa976	토마토는 어디 있을까요?	hangul
 a9c9dbc5	오이	hangul,think
@@ -779,10 +779,10 @@ b7a5caf4	우유!	hangul
 f15b5e7d	치즈	hangul,think
 4ed58ad4	치즈!	hangul,think
 83390258	치즈는 어디 있을까요?	hangul
-ef4c2e10	빵	hangul,think
+ef4c2e10	빵	hangul
 e5ecb723	빵!	hangul
 84066949	빵은 어디 있을까요?	hangul
-17df8291	달걀	hangul,think
+17df8291	달걀	hangul
 44dabb10	달걀!	hangul
 e4494210	달걀은 어디 있을까요?	hangul
 c461f45f	걀	hangul
@@ -791,14 +791,14 @@ ec10bdc8	주먹밥!	hangul
 74705f68	주먹밥은 어디 있을까요?	hangul
 3b52f1b4	먹	hangul
 1f4953a0	밥	hangul
-8a09a683	아이스크림	hangul,think
+8a09a683	아이스크림	hangul
 ef315106	아이스크림!	hangul
 7134edae	아이스크림은 어디 있을까요?	hangul
 b84d6a7b	림	hangul
 455138a7	케이크	hangul
 a4dbfaf2	케이크!	hangul
 5af3859e	케이크는 어디 있을까요?	hangul
-1e404cba	사탕	hangul,think
+1e404cba	사탕	hangul
 3a389801	사탕!	hangul
 230904af	사탕은 어디 있을까요?	hangul
 4f8d5030	탕	hangul
@@ -1306,21 +1306,141 @@ fc7dc81e	판다를 칠해 볼까요?	coloring
 8d9d16bb	얼룩말을 칠해 볼까요?	coloring
 6f1ca4f3	쉬운 놀이	think
 c3e8641d	어려운 놀이	think
-f3a696fc	규칙 찾기	think
-ed62673a	그림자 짝 찾기	think
+1ccea373	다음 그림은 무엇일까요?	think
+b28558af	그림자 찾기	think
 f1a7fe28	카드 짝 맞추기	think
 6be467df	가게 놀이	think
-e0b4ed81	분류하기	think
+e3fda433	나눠 담기	think
 abd96fff	다음에는 무엇이 올까요?	think
 050b1683	빈칸에는 무엇이 들어갈까요?	think
 e75fa0cf	그림을 그림자에 놓아 보세요!	think
 9945d0f1	같은 그림을 찾아보세요!	think
 a3f34d6b	그림과 이름을 짝지어 보세요!	think
 d42abcf4	손님이 말한 만큼 담아 주세요!	think
-f6b8b216	같은 색깔끼리 담아 보세요!	think
+8a051130	같은 색깔을 모아 보세요!	think
 822aa15e	같은 종류끼리 담아 보세요!	think
 aa204480	이번에는 다르게 나눠 볼까요?	think
 948fac91	짝을 찾았어요!	think
 34c0c39b	스티커를 받았어요!	think
 92382050	한 번 더 할까요?	think
+f6f94b1c	사과 한 개 주세요!	think
+01bffb12	사과 하나랑	think
+769320a0	사과 두 개 주세요!	think
+c7e82da0	사과 두 개랑	think
+e3f16e28	사과 세 개 주세요!	think
+4a0eda28	사과 세 개랑	think
+d702e4c4	사과 네 개 주세요!	think
+50ab5ef4	사과 네 개랑	think
+e77aa455	사과 다섯 개 주세요!	think
+db8b07c5	사과 다섯 개랑	think
+4ee9c984	감자 한 개 주세요!	think
+8ad3a64a	감자 하나랑	think
+73891418	감자 두 개 주세요!	think
+225b0a98	감자 두 개랑	think
+bc157550	감자 세 개 주세요!	think
+4c893ad0	감자 세 개랑	think
+e3b44c5c	감자 네 개 주세요!	think
+84ffc22c	감자 네 개랑	think
+8cab1d4d	감자 다섯 개 주세요!	think
+28bdcd1d	감자 다섯 개랑	think
+160e58dc	딸기 한 개 주세요!	think
+f0e54bd2	딸기 하나랑	think
+6c94ae60	딸기 두 개 주세요!	think
+95f4f1e0	딸기 두 개랑	think
+7fbc6268	딸기 세 개 주세요!	think
+417b21e8	딸기 세 개랑	think
+47187e04	딸기 네 개 주세요!	think
+8e37c6b4	딸기 네 개랑	think
+8ef85b95	딸기 다섯 개 주세요!	think
+125a9d85	딸기 다섯 개랑	think
+55ce6e2e	바나나 한 개 주세요!	think
+2b1a40d8	바나나 하나랑	think
+f6e8d2aa	바나나 두 개 주세요!	think
+13904baa	바나나 두 개랑	think
+5298bba2	바나나 세 개 주세요!	think
+50eaf8a2	바나나 세 개랑	think
+f64b1426	바나나 네 개 주세요!	think
+58488176	바나나 네 개랑	think
+060269ff	바나나 다섯 개 주세요!	think
+25e0852f	바나나 다섯 개랑	think
+fe768f95	수박 한 개 주세요!	think
+ea757b89	수박 하나랑	think
+5c02bd01	수박 두 개 주세요!	think
+6035a4d1	수박 두 개랑	think
+3c15d699	수박 세 개 주세요!	think
+99c99f49	수박 세 개랑	think
+9018706d	수박 네 개 주세요!	think
+7caf1dbd	수박 네 개랑	think
+6d3f374e	수박 다섯 개 주세요!	think
+ddff56be	수박 다섯 개랑	think
+0feaa26b	당근 한 개 주세요!	think
+a37bb2eb	당근 하나랑	think
+faa5dc77	당근 두 개 주세요!	think
+95c918a7	당근 두 개랑	think
+b3c2c89f	당근 세 개 주세요!	think
+79b3fc4f	당근 세 개랑	think
+7b8f9df3	당근 네 개 주세요!	think
+c9946bf3	당근 네 개랑	think
+a6163004	당근 다섯 개 주세요!	think
+837cd8b4	당근 다섯 개랑	think
+4961c833	빵 한 개 주세요!	think
+2084ae83	빵 하나랑	think
+25b5650f	빵 두 개 주세요!	think
+f0224d7f	빵 두 개랑	think
+d66c26a7	빵 세 개 주세요!	think
+ca3f5e97	빵 세 개랑	think
+bdc1c12b	빵 네 개 주세요!	think
+482aec4b	빵 네 개랑	think
+675e0f9c	빵 다섯 개 주세요!	think
+a6ba7eec	빵 다섯 개랑	think
+87127774	치즈 한 개 주세요!	think
+88bbc95a	치즈 하나랑	think
+7e291bc8	치즈 두 개 주세요!	think
+9a3ea6c8	치즈 두 개랑	think
+3ea16d00	치즈 세 개 주세요!	think
+41f5f480	치즈 세 개랑	think
+8cc8d6ec	치즈 네 개 주세요!	think
+edf96cfc	치즈 네 개랑	think
+0fba37bd	치즈 다섯 개 주세요!	think
+1050578d	치즈 다섯 개랑	think
+77021ae0	달걀 한 개 주세요!	think
+1a6b319e	달걀 하나랑	think
+494cc95c	달걀 두 개 주세요!	think
+2fd76b2c	달걀 두 개랑	think
+94069914	달걀 세 개 주세요!	think
+3e0743c4	달걀 세 개랑	think
+be958f18	달걀 네 개 주세요!	think
+8926d998	달걀 네 개랑	think
+9cbb3969	달걀 다섯 개 주세요!	think
+2c347999	달걀 다섯 개랑	think
+7ddced81	사탕 한 개 주세요!	think
+ee4ab26d	사탕 하나랑	think
+2bf02215	사탕 두 개 주세요!	think
+cefae505	사탕 두 개랑	think
+ba3ed47d	사탕 세 개 주세요!	think
+42683bcd	사탕 세 개랑	think
+f8876109	사탕 네 개 주세요!	think
+ec2eb339	사탕 네 개랑	think
+a7ed398a	사탕 다섯 개 주세요!	think
+b242440a	사탕 다섯 개랑	think
+5b6fd066	아이스크림 한 개 주세요!	think
+3ee2f880	아이스크림 하나랑	think
+61eaaa12	아이스크림 두 개 주세요!	think
+59616712	아이스크림 두 개랑	think
+ba947eda	아이스크림 세 개 주세요!	think
+e67dcf5a	아이스크림 세 개랑	think
+f9ee44ee	아이스크림 네 개 주세요!	think
+081736de	아이스크림 네 개랑	think
+764da767	아이스크림 다섯 개 주세요!	think
+3d7607d7	아이스크림 다섯 개랑	think
+4025f9fa	토마토 한 개 주세요!	think
+cd37733c	토마토 하나랑	think
+0227eb7e	토마토 두 개 주세요!	think
+b42319ae	토마토 두 개랑	think
+00aadbc6	토마토 세 개 주세요!	think
+47e38116	토마토 세 개랑	think
+8346c5c2	토마토 네 개 주세요!	think
+d9986b42	토마토 네 개랑	think
+ea4fcacb	토마토 다섯 개 주세요!	think
+3e4cd1eb	토마토 다섯 개랑	think
 351f766f	강아지!	think

@@ -693,7 +693,7 @@ const GLEVEL = {
   hard1: { kinds: 2, min: 1, max: 3, goods: 3, total: true },
   hard2: { kinds: 2, min: 2, max: 5, goods: 4, total: true },   // 합은 9까지
 };
-const GOODS = [['🍎','사과'],['🍊','귤'],['🍓','딸기'],['🍌','바나나'],['🍉','수박'],['🥕','당근'],['🍞','빵'],['🧀','치즈'],['🥚','달걀'],['🍭','사탕'],['🍦','아이스크림'],['🍅','토마토']];
+const GOODS = [['🍎','사과'],['🥔','감자'],['🍓','딸기'],['🍌','바나나'],['🍉','수박'],['🥕','당근'],['🍞','빵'],['🧀','치즈'],['🥚','달걀'],['🍭','사탕'],['🍦','아이스크림'],['🍅','토마토']];
 const GUESTS = ['🐻', '🐰', '🐱', '🐶', '🐷', '🐼', '🦊', '🐯', '🐸', '🐵'];
 const NATIVE = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
 const COUNTER = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
@@ -707,15 +707,17 @@ function makeOrder(cfg) {
     if (sum <= 9) return { goods: shuffle(goods), want, sum, cfg, phase: 'pack' };
   }
 }
-// 주문을 물건마다 "사과" "세 개!" 차례로 읽으며 말풍선 그림을 튀게 함. 걸리는 시간을 돌려줌
+// 손님 말: 마지막 물건은 "사과 세 개 주세요!", 그 앞 물건은 "감자 두 개랑"(한 개는 "감자 하나랑"). 개수는 5개까지 (GLEVEL의 max)
+const orderLine = (w, n, last) => last ? `${w} ${COUNTER[n]} 개 주세요!` : `${w} ${n === 1 ? '하나' : COUNTER[n] + ' 개'}랑`;
+const ORDER_STEP = 2200;   // 물건 하나 주문을 읽는 간격
+// 주문을 차례로 읽으며 말풍선 그림을 튀게 함. 걸리는 시간을 돌려줌
 function sayOrder(delay = 0) {
   const my = ++seqToken, els = $('order').children;
   const at = (f, ms) => later(() => { if (my === seqToken) f(); }, delay + ms);
   gq.want.forEach(([g, n], i) => {
-    at(() => { replay($('guestFace'), 'hop', 450); replay(els[i], 'hop', 450); speak(g[1], 1); }, i * 2100);
-    at(() => speak(COUNTER[n] + ' 개!'), i * 2100 + STEP);
+    at(() => { replay($('guestFace'), 'hop', 450); replay(els[i], 'hop', 450); speak(orderLine(g[1], n, i === gq.want.length - 1), 1); }, i * ORDER_STEP);
   });
-  return delay + gq.want.length * 2100;
+  return delay + gq.want.length * ORDER_STEP + 300;
 }
 const inBasket = w => [...document.querySelectorAll('#basket .got')].filter(e => e.dataset.w === w);
 function newShop(delay = 200) {
@@ -802,7 +804,7 @@ const GROUPS = [
   ['채소', '🥦', [['🥕','당근'],['🥔','감자'],['🥒','오이'],['🌽','옥수수']]],
   ['옷', '👕', [['👖','바지'],['🧦','양말'],['🧢','모자'],['🧤','장갑']]],
 ];
-const C_COLOR = '같은 색깔끼리 담아 보세요!', C_KIND = '같은 종류끼리 담아 보세요!', C_AGAIN = '이번에는 다르게 나눠 볼까요?';
+const C_COLOR = '같은 색깔을 모아 보세요!', C_KIND = '같은 종류끼리 담아 보세요!', C_AGAIN = '이번에는 다르게 나눠 볼까요?';
 let cq = null;
 // 문제: items [{html, name, color, kind}], phases ['color' | 'kind'], bins(기준) → [{key, sign, say}]
 function makeSort(cfg) {
@@ -889,7 +891,7 @@ function voiceLines() {
   return ['쉬운 놀이', '어려운 놀이', ...Object.values(SAY), '다음에는 무엇이 올까요?', '빈칸에는 무엇이 들어갈까요?', S_ASK,
     '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', G_ASK, G_TOTAL, C_COLOR, C_KIND, C_AGAIN, '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
     ...Object.values(HUES).map(h => h[0]), ...GROUPS.flatMap(g => [g[0], ...g[2].map(([, w]) => w)]),
-    ...NATIVE.slice(1), ...COUNTER.slice(1).map(c => c + ' 개!'), ...GOODS.map(([, w]) => w),
+    ...NATIVE.slice(1), ...COUNTER.slice(1).map(c => c + ' 개!'), ...GOODS.flatMap(([, w]) => [1, 2, 3, 4, 5].flatMap(n => [orderLine(w, n, true), orderLine(w, n, false)])),
     ...PSETS.flat().flatMap(([, w]) => [w, w + '!']), ...MEM.map(([, w]) => w + '!'), ...PICS.map(p => p.name + '!')];
 }
 
@@ -922,7 +924,8 @@ document.addEventListener('pointerdown', () => { if (IDLE[curScreen] && solved <
 
 /* ================= 화면 전환 ================= */
 const TITLES = { home: '생각 놀이터', pattern: '규칙 찾기', shadow: '그림자 짝 찾기', memory: '카드 짝 맞추기', shop: '가게 놀이', sort: '분류하기', done: '참 잘했어요!' };
-const SAY = { pattern: TITLES.pattern, shadow: TITLES.shadow, memory: TITLES.memory, shop: TITLES.shop, sort: TITLES.sort };   // 첫 화면에서 누르면 읽는 이름
+// 첫 화면에서 누르면 읽는 이름. 규칙·그림자·분류는 화면 글자 그대로는 음성이 또렷하지 않아 쉬운 말로 바꿔 읽음
+const SAY = { pattern: '다음 그림은 무엇일까요?', shadow: '그림자 찾기', memory: TITLES.memory, shop: TITLES.shop, sort: '나눠 담기' };
 const START = { pattern: newPattern, shadow: newShadow, memory: newMemory, shop: newShop, sort: newSort };
 function show(id, intro) {
   round++; seqToken++; VOICE.stop(); clearIdle();
