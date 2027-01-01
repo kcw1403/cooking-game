@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1486개, 글자 10025자
+# 문장 1537개, 글자 10463자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -659,7 +659,7 @@ bbd28ffa	거북이	hangul,think
 4d3f67a3	거북이는 어디 있을까요?	hangul
 8346cb0c	북	hangul
 44086ba3	물고기	hangul
-9b413da6	물고기!	hangul
+9b413da6	물고기!	hangul,icecream
 31095c22	물고기는 어디 있을까요?	hangul
 385159fb	물	hangul
 775bfe68	상어	hangul
@@ -699,7 +699,7 @@ c6968d53	무당벌레는 어디 있을까요?	hangul
 685e3d8b	달	hangul,think
 37905068	팽	hangul
 36e20015	사과	hangul,think
-99c651dc	사과!	hangul,think
+99c651dc	사과!	hangul,think,icecream
 8e3b5800	사과는 어디 있을까요?	hangul
 6f4628db	바나나	hangul,think
 2572818e	바나나!	hangul,think,icecream
@@ -712,11 +712,11 @@ f3bb7f9c	딸기!	hangul,think,icecream
 a8919c40	딸기는 어디 있을까요?	hangul
 3c548647	딸	hangul
 1223b8f6	수박	hangul
-653bfa75	수박!	hangul,think
+653bfa75	수박!	hangul,think,icecream
 0a17729b	수박은 어디 있을까요?	hangul
 0f493a70	박	hangul
 afa5faf9	복숭아	hangul
-5a49e208	복숭아!	hangul
+5a49e208	복숭아!	hangul,icecream
 fe495edc	복숭아는 어디 있을까요?	hangul
 6f483e90	복	hangul
 7bba0b81	레몬	hangul
@@ -738,7 +738,7 @@ fca2d787	인	hangul
 88c14396	귤!	hangul
 94de211e	귤은 어디 있을까요?	hangul
 956905f8	망고	hangul
-0d54349b	망고!	hangul
+0d54349b	망고!	hangul,icecream
 feced2f5	망고는 어디 있을까요?	hangul
 574cd1c8	망	hangul
 458c3d61	멜론	hangul
@@ -866,7 +866,7 @@ fbf3b54d	우산	hangul,think
 0ca69904	우산!	hangul,think
 1281b77c	우산은 어디 있을까요?	hangul
 3131c24d	시계	hangul
-dd551004	시계!	hangul
+dd551004	시계!	hangul,icecream
 5c484848	시계는 어디 있을까요?	hangul
 1daed402	가방	hangul
 dd37f319	가방!	hangul
@@ -890,7 +890,7 @@ b0a3f2e3	운	hangul
 830aa28d	안경!	hangul
 72b8da33	안경은 어디 있을까요?	hangul
 0085f560	곰인형	hangul
-13e11553	곰인형!	hangul
+13e11553	곰인형!	hangul,icecream
 28147ad9	곰인형은 어디 있을까요?	hangul
 0f8b5870	형	hangul
 bf944c80	책	hangul
@@ -930,7 +930,7 @@ f0e10622	눈사람은 어디 있을까요?	hangul
 0c5f3fb7	눈	hangul
 885690eb	람	hangul
 d140f15f	무지개	hangul,think
-e73c295a	무지개!	hangul,think
+e73c295a	무지개!	hangul,think,icecream
 7049ab06	무지개는 어디 있을까요?	hangul
 018683b1	번개	hangul
 f6c11bb0	번개!	hangul
@@ -1017,7 +1017,7 @@ ba753e8d	다섯 개가 두 개보다 많아요!	numbers
 efac9074	두 개가 다섯 개보다 적어요!	numbers
 a3901df5	다섯 개가 세 개보다 많아요!	numbers
 2cfb948c	세 개가 다섯 개보다 적어요!	numbers
-54c92d2c	여섯	numbers,think
+54c92d2c	여섯	numbers,think,icecream
 cc49f503	모두 여섯! 숫자 육	numbers
 88b8f768	여섯! 숫자 육을 찾아요!	numbers
 e6b9beb7	육!	numbers
@@ -1031,7 +1031,7 @@ df42374d	여섯 개가 세 개보다 많아요!	numbers
 4e3a70e4	세 개가 여섯 개보다 적어요!	numbers
 5e5bce59	여섯 개가 네 개보다 많아요!	numbers
 d85a83f8	네 개가 여섯 개보다 적어요!	numbers
-31cc04fe	일곱	numbers,think
+31cc04fe	일곱	numbers,think,icecream
 89da571a	모두 일곱! 숫자 칠	numbers
 4282faa9	일곱! 숫자 칠을 찾아요!	numbers
 78c4bcba	칠!	numbers
@@ -1047,7 +1047,7 @@ a60cd93f	일곱 개가 네 개보다 많아요!	numbers
 6009124a	네 개가 일곱 개보다 적어요!	numbers
 0b6efd34	일곱 개가 다섯 개보다 많아요!	numbers
 90faffb3	다섯 개가 일곱 개보다 적어요!	numbers
-857ceebc	여덟	numbers,think
+857ceebc	여덟	numbers,think,icecream
 e8ded73c	모두 여덟! 숫자 팔	numbers
 0fd068fb	여덟! 숫자 팔을 찾아요!	numbers
 34ce1e86	팔!	numbers
@@ -1448,6 +1448,10 @@ ea4fcacb	토마토 다섯 개 주세요!	think
 e6d5c132	장사를 시작해요!	icecream
 5956257e	콘으로 만들어 주세요!	icecream
 8e39952f	컵으로 만들어 주세요!	icecream
+88ed7543	별 컵으로 만들어 주세요!	icecream
+49e26c1c	초코 콘으로 만들어 주세요!	icecream
+8067ab45	와플 컵으로 만들어 주세요!	icecream
+8b944e68	딸기 콘으로 만들어 주세요!	icecream
 42a8808c	딸기랑	icecream
 5ddada40	딸기 아이스크림 주세요!	icecream
 cb93bbd8	초코랑	icecream
@@ -1462,19 +1466,66 @@ b3fcdee4	소다랑	icecream
 b831ac6c	멜론 아이스크림 주세요!	icecream
 fbc14124	포도랑	icecream
 ad261358	포도 아이스크림 주세요!	icecream
+9e63db4b	망고랑	icecream
+5b8bff3f	망고 아이스크림 주세요!	icecream
+eae6e4cc	사과랑	icecream
+f92aea80	사과 아이스크림 주세요!	icecream
+36496095	수박이랑	icecream
+821caa59	수박 아이스크림 주세요!	icecream
+c1c696f8	민트랑	icecream
+80c44174	민트 아이스크림 주세요!	icecream
+e938dab8	복숭아랑	icecream
+2426f934	복숭아 아이스크림 주세요!	icecream
+b5594e1f	녹차랑	icecream
+f4bfd36b	녹차 아이스크림 주세요!	icecream
+29593a37	솜사탕이랑	icecream
+29f5e137	솜사탕 아이스크림 주세요!	icecream
+21fa29a8	우주랑	icecream
+379d0ea4	우주 아이스크림 주세요!	icecream
+362f764a	무지개랑	icecream
+cf578cae	무지개 아이스크림 주세요!	icecream
 c4ff0028	체리도 올려 주세요!	icecream
 71e8187c	쿠키도 올려 주세요!	icecream
 0c611417	별사탕도 올려 주세요!	icecream
 031a8378	무지개 가루도 올려 주세요!	icecream
+34b3a5cc	마시멜로도 올려 주세요!	icecream
+3266a4c0	딸기도 올려 주세요!	icecream
+30629bcd	초코 막대도 올려 주세요!	icecream
+7b12349f	생크림도 올려 주세요!	icecream
+134fa677	초코 시럽도 올려 주세요!	icecream
+79680ae0	곰 젤리도 올려 주세요!	icecream
+7e73a5f3	하트 초콜릿도 올려 주세요!	icecream
+6002abf3	종이 우산도 올려 주세요!	icecream
 7c7780e8	초코!	icecream
 637e70f4	소다!	icecream
+32e75c48	민트!	icecream
+64e5e52f	녹차!	icecream
+c66d52b3	솜사탕!	icecream
+7153c998	우주!	icecream
 a2d1ce60	쿠키!	icecream
 8a1d6beb	별사탕!	icecream
 75a131a4	무지개 가루!	icecream
+3994e010	마시멜로!	icecream
+b407e12d	초코 막대예요!	icecream
+ae933143	생크림!	icecream
+378dab2b	초코 시럽이에요!	icecream
+c09d7b3c	곰 젤리!	icecream
+f5da990f	하트 초콜릿!	icecream
+2a980b0f	종이 우산!	icecream
+8372acb7	별 컵이에요!	icecream
+3bf78228	초코 콘!	icecream
+26b3e3c1	와플 컵!	icecream
+0a26159c	딸기 콘!	icecream
 239a956b	풍선!	icecream
 a9f4e06c	화분!	icecream
+99dc0140	알록달록 예뻐요!	icecream
+74c3aace	귀여운 친구가 왔어요!	icecream
+6607cece	라디오!	icecream
 9c22a5d7	파라솔 탁자예요!	icecream
 f1f1e7a9	반짝이 전구!	icecream
+0ad55008	사과나무!	icecream
+4459a3bb	가로등!	icecream
+c2183456	반짝반짝 해님!	icecream
 a5ffcb81	아이스크림 트럭!	icecream
 e0d1fccb	아래부터 차례로 쌓아 보세요!	icecream
 488c41c8	손님에게 주세요!	icecream

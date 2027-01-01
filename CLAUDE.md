@@ -36,7 +36,7 @@
 | `numbers.html` | 숫자 놀이터 (1~5 / 1~10) |
 | `coloring.html` | 색칠 놀이 (아기 모드 12색 톡 채우기 / 언니·형 모드 24색 문질러 칠하기, 내 그림책). 그림 144장(18개 카테고리 × 8장, 한 장에 5칸 이상)은 `PICS` 배열(칸 `regions`, 눈·입 `details`, 카테고리 `cat`), 카테고리는 `CATS`, 색은 `COLORS`(크레용을 누르면 `tintsOf`로 연한 색~진한 색 7칸 바) |
 | `think.html` | 생각 놀이터 (규칙 찾기, 그림자 짝 찾기, 카드 짝 맞추기, 가게 놀이, 분류하기). 난이도는 `mode`(easy/hard)와 자동 단계 `sub()`, 단계별 설정은 `PLEVEL`·`SLEVEL`·`MLEVEL`·`GLEVEL`·`CLEVEL`. 그림자 그림 24장은 `coloring.html`의 `PICS`를 복사한 것이라, 원본 그림을 고치면 여기도 함께 고친다 |
-| `icecream.html` | 아이스크림 가게. 물건은 `FLAVORS`·`TOPS`·`DECOS`(`price` 0은 처음부터 있음), 난이도는 `LEVEL`, 그림은 `iceSVG`. 물건을 늘리면 이름이 들어간 음성 문장도 새로 만든다 |
+| `icecream.html` | 아이스크림 가게. 물건은 `FLAVORS`·`TOPS`·`BASES`·`DECOS`(`price` 0은 처음부터 있음), 난이도는 `LEVEL`, 그림은 `iceSVG`. 물건을 늘리면 이름이 들어간 음성 문장도 새로 만든다 |
 | `index_v1_sandwich.html` | 첫 버전 보관용, 수정하지 않음 |
 | `img/fluent/` | 요리 놀이 3D 그림 (Fluent Emoji 3D PNG, 파일 이름은 이모지 코드). `LICENSE`를 지우지 않는다 |
 | `tools/make-voice.ps1` | 음성 mp3 만들기 (Azure TTS). 키는 사용자 환경 변수 `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`에서 읽는다 |
