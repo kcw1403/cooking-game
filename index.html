@@ -18,7 +18,7 @@ body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
 h1{margin:0;font-size:calc(var(--u)*8);font-weight:900;text-align:center;}
 .cards{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);justify-content:center;max-width:calc(var(--u)*120);}
-.card{width:calc(var(--u)*36);height:calc(var(--u)*33);border-radius:calc(var(--u)*5);text-decoration:none;color:#fff;
+.card{width:min(calc(var(--u)*36),30vw);height:calc(var(--u)*33);border-radius:calc(var(--u)*5);text-decoration:none;color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);
   font-size:calc(var(--u)*4.6);font-weight:900;white-space:nowrap;box-shadow:0 calc(var(--u)*1.5) 0 rgba(0,0,0,.18);transition:transform .1s;}
 .card .ic{font-size:calc(var(--u)*16);line-height:1;animation:bob 2s ease-in-out infinite;}
@@ -27,7 +27,7 @@ h1{margin:0;font-size:calc(var(--u)*8);font-weight:900;text-align:center;}
 .card:nth-child(4) .ic{animation-delay:-.35s;}
 .card:nth-child(5) .ic{animation-delay:-1.05s;}
 .card:nth-child(6) .ic{animation-delay:-1.75s;}
-@media (orientation:portrait){.cards{max-width:calc(var(--u)*80);}.card{width:calc(var(--u)*36);height:calc(var(--u)*33);font-size:calc(var(--u)*5);}}
+@media (max-aspect-ratio:4/5){.cards{max-width:calc(var(--u)*80);}.card{width:calc(var(--u)*36);height:calc(var(--u)*33);font-size:calc(var(--u)*5);}}
 .card:active{transform:translateY(calc(var(--u)*1.2));box-shadow:none;}
 .cook{background:linear-gradient(#ffa54f,#ff7a1a);}
 .hangul{background:linear-gradient(#7fb4ff,#4d8ef0);}
