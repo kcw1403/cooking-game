@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1537개, 글자 10463자
+# 문장 1559개, 글자 10655자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -584,50 +584,50 @@ b4a71f2f	산	hangul
 1d040cce	개!	hangul
 a5ee812a	개는 어디 있을까요?	hangul
 6892b2ba	고양이	hangul,think
-39ef2a01	고양이!	hangul,think
+39ef2a01	고양이!	hangul,think,icecream
 7862a563	고양이는 어디 있을까요?	hangul
 939f0c3c	양	hangul
 8ce1c439	토끼	hangul,think
-df67b1c8	토끼!	hangul,think
+df67b1c8	토끼!	hangul,think,icecream
 120a201c	토끼는 어디 있을까요?	hangul
 5b25e9c1	사자	hangul,think
-5caf2ba0	사자!	hangul,think
+5caf2ba0	사자!	hangul,think,icecream
 cbf84af4	사자는 어디 있을까요?	hangul
 f0a50922	호랑이	hangul,think
-d6cd2fb9	호랑이!	hangul,think
+d6cd2fb9	호랑이!	hangul,think,icecream
 4ee4be9b	호랑이는 어디 있을까요?	hangul
 9356a23c	랑	hangul
 f4445313	코끼리	hangul,think
-b98ef7b6	코끼리!	hangul,think
+b98ef7b6	코끼리!	hangul,think,icecream
 7b36e672	코끼리는 어디 있을까요?	hangul
 9ab439cd	기린	hangul
 75b72e84	기린!	hangul,think
 5a4d22fc	기린은 어디 있을까요?	hangul
 b44d642f	린	hangul
 6adb12f6	원숭이	hangul
-0ddea875	원숭이!	hangul
+0ddea875	원숭이!	hangul,icecream
 639f1dc7	원숭이는 어디 있을까요?	hangul
 54a3620f	원	hangul
 27aafa38	숭	hangul
 7461766f	곰	hangul
-836d3cca	곰!	hangul,think
+836d3cca	곰!	hangul,think,icecream
 476bd1ca	곰은 어디 있을까요?	hangul
 f3e47fa1	돼지	hangul,think
-70b4b680	돼지!	hangul,think
+70b4b680	돼지!	hangul,think,icecream
 cf625ed4	돼지는 어디 있을까요?	hangul
-e62e6ffe	소!	hangul,think
+e62e6ffe	소!	hangul,think,icecream
 2b38c7da	소는 어디 있을까요?	hangul
 544ccd0f	말	hangul
-e2e6ff6a	말!	hangul,think
+e2e6ff6a	말!	hangul,think,icecream
 33378d6a	말은 어디 있을까요?	hangul
 ebd066e1	여우	hangul
-f911c040	여우!	hangul,think
+f911c040	여우!	hangul,think,icecream
 7c9e7d14	여우는 어디 있을까요?	hangul
 0abe3e31	판다	hangul,think
-f97bb330	판다!	hangul,think
+f97bb330	판다!	hangul,think,icecream
 06e76c84	판다는 어디 있을까요?	hangul
 1490194f	판	hangul
-5b17e3ea	쥐!	hangul
+5b17e3ea	쥐!	hangul,icecream
 9d307116	쥐는 어디 있을까요?	hangul
 806011a7	양!	hangul
 d0ef5385	양은 어디 있을까요?	hangul
@@ -640,7 +640,7 @@ b89f467b	얼	hangul
 0be6fa14	하마!	hangul
 a30ce218	하마는 어디 있을까요?	hangul
 675e3bf8	닭	hangul
-9258369b	닭!	hangul
+9258369b	닭!	hangul,icecream
 98682441	닭은 어디 있을까요?	hangul
 0155e84d	오리	hangul
 863ce204	오리!	hangul
@@ -925,7 +925,7 @@ c07eec74	구름!	hangul
 e9783ab6	비!	hangul
 eb19db72	비는 어디 있을까요?	hangul
 5e6c7477	눈사람	hangul
-fabb2362	눈사람!	hangul
+fabb2362	눈사람!	hangul,icecream
 f0e10622	눈사람은 어디 있을까요?	hangul
 0c5f3fb7	눈	hangul
 885690eb	람	hangul
@@ -1444,7 +1444,7 @@ b42319ae	토마토 두 개랑	think
 d9986b42	토마토 네 개랑	think
 ea4fcacb	토마토 다섯 개 주세요!	think
 3e4cd1eb	토마토 다섯 개랑	think
-351f766f	강아지!	think
+351f766f	강아지!	think,icecream
 e6d5c132	장사를 시작해요!	icecream
 5956257e	콘으로 만들어 주세요!	icecream
 8e39952f	컵으로 만들어 주세요!	icecream
@@ -1486,6 +1486,7 @@ f4bfd36b	녹차 아이스크림 주세요!	icecream
 cf578cae	무지개 아이스크림 주세요!	icecream
 c4ff0028	체리도 올려 주세요!	icecream
 71e8187c	쿠키도 올려 주세요!	icecream
+e4bf5953	구슬 사탕도 올려 주세요!	icecream
 0c611417	별사탕도 올려 주세요!	icecream
 031a8378	무지개 가루도 올려 주세요!	icecream
 34b3a5cc	마시멜로도 올려 주세요!	icecream
@@ -1503,6 +1504,7 @@ c4ff0028	체리도 올려 주세요!	icecream
 c66d52b3	솜사탕!	icecream
 7153c998	우주!	icecream
 a2d1ce60	쿠키!	icecream
+afc6086f	구슬 사탕!	icecream
 8a1d6beb	별사탕!	icecream
 75a131a4	무지개 가루!	icecream
 3994e010	마시멜로!	icecream
@@ -1534,6 +1536,26 @@ e0d1fccb	아래부터 차례로 쌓아 보세요!	icecream
 a7a47c12	잘 먹겠습니다!	icecream
 8263fb92	냠냠! 맛있어요!	icecream
 aefafc58	오늘 장사 끝!	icecream
+9a642e50	마음대로 만들어 주세요!	icecream
+13bf7f43	정말 마음에 들어요!	icecream
+3afa4ef4	톡톡 눌러 보세요!	icecream
+03e55e4c	친구를 모아 보세요!	icecream
+fe330b60	새 친구를 만났어요!	icecream
+b692d4f6	친구를 모두 만났어요!	icecream
+49154b4d	오늘은 날씨가 좋아요!	icecream
+07308819	오늘은 소풍 가는 날이에요!	icecream
+98c1097e	오늘은 눈이 와요!	icecream
+97b8977b	오늘은 생일 잔치를 해요!	icecream
+dcffae71	오늘은 별이 반짝반짝 빛나요!	icecream
+2f8b8b72	개구리예요!	icecream
+82ae3b0a	코알라예요!	icecream
+2e78e617	병아리!	icecream
+21b987d3	늑대예요!	icecream
+2e5e58a2	유니콘!	icecream
+a1349a66	공룡!	icecream
+9358482f	로봇!	icecream
+0ac9fb14	산타!	icecream
+ae34ee3f	공주!	icecream
 2ced71d1	무엇을 살까요?	icecream
 cd2d2dc3	동전이 더 필요해요!	icecream
 3202e325	다 샀어요! 정말 멋져요!	icecream
