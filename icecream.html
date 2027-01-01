@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아이스크림">
+<title>아이스크림 가게</title>
+<style>
+  :root {
+    --u: min(1vw, 1vh);
+    --bg: #e9fbfb; --ink: #3c3a55; --card: #fff; --c1: #ff7fa8; --c2: #2fb9b3; --c3: #ffb52e;
+    --head: calc(var(--u) * 10);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); overflow: hidden;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  }
+  button { font-family: inherit; color: var(--ink); cursor: pointer; border: none; padding: 0; }
+  svg { display: block; }
+
+  header { height: calc(var(--head) + env(safe-area-inset-top)); display: flex; align-items: center; gap: calc(var(--u) * 1.6); padding: env(safe-area-inset-top) calc(var(--u) * 2.4) 0; }
+  #homeBtn { font-size: calc(var(--u) * 4); width: calc(var(--u) * 7.6); height: calc(var(--u) * 7.6); border-radius: calc(var(--u) * 2.2); background: var(--card); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.1); }
+  #homeBtn:active { transform: translateY(calc(var(--u) * .4)); box-shadow: none; }
+  #title { font-size: calc(var(--u) * 4); font-weight: 800; flex: 1; white-space: nowrap; }
+  /* 오늘 온 손님 수 */
+  #dots { display: flex; gap: calc(var(--u) * 1); }
+  #dots i { width: calc(var(--u) * 2.4); height: calc(var(--u) * 2.4); border-radius: 50%; background: #cfe8e8; transition: background .3s; }
+  #dots i.on { background: var(--c1); }
+  #purse { display: flex; align-items: center; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 4); font-weight: 900; background: var(--card); padding: calc(var(--u) * .9) calc(var(--u) * 2.4) calc(var(--u) * .9) calc(var(--u) * 1.2); border-radius: calc(var(--u) * 4); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.08); }
+  #purse svg { width: calc(var(--u) * 5); height: calc(var(--u) * 5); }
+  #purse.hop { animation: hop .45s; }
+
+  main { height: calc(100% - var(--head) - env(safe-area-inset-top)); }
+  .screen { display: none; height: 100%; padding: calc(var(--u) * 1) calc(var(--u) * 2.4) calc(var(--u) * 3 + env(safe-area-inset-bottom)); flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 4); }
+  .screen.active { display: flex; }
+  .pill { font-size: calc(var(--u) * 4.2); font-weight: 800; padding: calc(var(--u) * 2) calc(var(--u) * 4.5); border-radius: calc(var(--u) * 6); background: var(--card); box-shadow: 0 calc(var(--u) * .7) 0 rgba(0,0,0,.12); white-space: nowrap; }
+  .pill.main { background: var(--c1); color: #fff; }
+  .pill.buy { background: var(--c3); color: #fff; }
+  .pill.small { font-size: calc(var(--u) * 3.2); padding: calc(var(--u) * 1.4) calc(var(--u) * 3.4); }
+  .pill:active, .opt:active { transform: translateY(calc(var(--u) * .6)); box-shadow: 0 calc(var(--u) * .2) 0 rgba(0,0,0,.12); }
+  .row { display: flex; gap: calc(var(--u) * 3); justify-content: center; }
+
+  /* ---------- 첫 화면: 가게 ---------- */
+  #home { gap: calc(var(--u) * 3); }
+  #store { position: relative; width: calc(var(--u) * 84); height: calc(var(--u) * 48); border-radius: calc(var(--u) * 4); background: linear-gradient(#fffaf0, #ffe9d2); box-shadow: 0 calc(var(--u) * 1) 0 rgba(0,0,0,.1); overflow: hidden; }
+  .awning { height: calc(var(--u) * 11); background: repeating-linear-gradient(90deg, #ff8fb3 0 calc(var(--u) * 7), #fff 0 calc(var(--u) * 14)); box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 1) rgba(0,0,0,.12); border-radius: 0 0 calc(var(--u) * 3) calc(var(--u) * 3); }
+  #shown { display: flex; justify-content: center; align-items: center; gap: calc(var(--u) * 2); height: calc(var(--u) * 14); font-size: calc(var(--u) * 9); line-height: 1; }
+  #case { position: absolute; left: 5%; right: 5%; bottom: 0; height: calc(var(--u) * 21); border-radius: calc(var(--u) * 3) calc(var(--u) * 3) 0 0; background: linear-gradient(#d9f5f6, #9fdfe2); display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * .6); padding-bottom: calc(var(--u) * 2); }
+  #case svg { width: calc(var(--u) * 10.4); margin-bottom: calc(var(--u) * 2); }
+
+  /* ---------- 장사 ---------- */
+  #play { gap: calc(var(--u) * 3); }
+  #floor { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5); }
+  #guest { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.5); }
+  #bubble { position: relative; width: calc(var(--u) * 31); height: calc(var(--u) * 37); padding: calc(var(--u) * 1.5); border-radius: calc(var(--u) * 5); background: #fff; box-shadow: 0 calc(var(--u) * .7) 0 rgba(0,0,0,.08); touch-action: none; }
+  #bubble::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -2.2); margin-left: calc(var(--u) * -2); border: calc(var(--u) * 2) solid transparent; border-top-color: #fff; border-bottom: 0; }
+  #bubble svg { width: 100%; height: 100%; pointer-events: none; }
+  #face { font-size: calc(var(--u) * 15); line-height: 1; margin-top: calc(var(--u) * 1.5); }
+  #face.come { animation: come .6s ease-out; }
+  @keyframes come { from { transform: translateX(-60vw); } }
+  .hop { animation: hop .45s; }
+  @keyframes hop { 40% { transform: translateY(-10%) scale(1.1); } }
+  /* 만드는 자리 */
+  #desk { position: relative; width: calc(var(--u) * 42); height: calc(var(--u) * 50); border-radius: calc(var(--u) * 5); background: linear-gradient(#f7ffff, #cdeff0); box-shadow: inset 0 calc(var(--u) * -6) 0 #a9dfe1, 0 calc(var(--u) * .8) 0 rgba(0,0,0,.08); display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(var(--u) * 3); }
+  #made { width: calc(var(--u) * 29); height: calc(var(--u) * 45); touch-action: none; transition: transform .25s; transform-origin: 50% 80%; }
+  #made svg { width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * .5) rgba(0,0,0,.16)); }
+  #made.drag { transition: none; z-index: 20; }
+  #made.pop { animation: squash .35s; }
+  @keyframes squash { 35% { transform: scale(1.1, .92); } 70% { transform: scale(.96, 1.05); } }
+  #made.ready { animation: ready .8s infinite alternate ease-in-out; }
+  #made.ready.drag { animation: none; }
+  @keyframes ready { to { transform: translateY(calc(var(--u) * -2)) rotate(-3deg); } }
+  #tray { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: calc(var(--u) * 2); min-height: calc(var(--u) * 24); width: 100%; }
+  .opt { width: calc(var(--u) * 16); height: calc(var(--u) * 22); border-radius: calc(var(--u) * 3.5); background: var(--card); box-shadow: 0 calc(var(--u) * .9) 0 rgba(0,0,0,.12); touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .6); font-size: calc(var(--u) * 3); font-weight: 800; white-space: nowrap; }
+  .opt svg { width: 88%; height: calc(var(--u) * 15); pointer-events: none; }
+  .opt.wide { width: calc(var(--u) * 24); }
+  .coin { width: calc(var(--u) * 15); height: calc(var(--u) * 15); align-self: center; touch-action: none; transition: transform .45s, opacity .45s; animation: popin .35s; }
+  .coin svg { width: 100%; height: 100%; }
+  .coin.got { opacity: 0; transform: translateY(-40vh) scale(.4); pointer-events: none; }
+  @keyframes popin { from { transform: scale(0); } 70% { transform: scale(1.15); } }
+
+  /* ---------- 물건 사기 ---------- */
+  #market { gap: calc(var(--u) * 3); }
+  #goods { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 2); width: min(96vw, calc(var(--u) * 124)); }
+  .good { position: relative; width: calc(var(--u) * 18.5); height: calc(var(--u) * 27); border-radius: calc(var(--u) * 3.5); background: var(--card); box-shadow: 0 calc(var(--u) * .8) 0 rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .7); font-size: calc(var(--u) * 2.9); font-weight: 800; white-space: nowrap; }
+  .good .pic { height: calc(var(--u) * 13); display: flex; align-items: center; font-size: calc(var(--u) * 10); line-height: 1; }
+  .good .pic svg { width: calc(var(--u) * 14); height: 100%; }
+  .good .price { display: flex; align-items: center; gap: calc(var(--u) * .6); font-size: calc(var(--u) * 3.6); font-weight: 900; color: #b87800; }
+  .good .price svg { width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); }
+  .good.poor .pic, .good.poor .price { opacity: .4; }
+  .good.have { background: #dcf6e6; box-shadow: none; }
+  .good.have .price { color: #2b9a62; }
+
+  /* ---------- 장사 끝 ---------- */
+  #today { display: flex; align-items: center; gap: calc(var(--u) * 2); font-size: calc(var(--u) * 15); font-weight: 900; }
+  #today svg { width: calc(var(--u) * 19); height: calc(var(--u) * 19); }
+  #doneGuests { font-size: calc(var(--u) * 10); line-height: 1; letter-spacing: calc(var(--u) * 1); }
+
+  .shake { animation: shake .4s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(calc(var(--u) * -1.6)); } 75% { transform: translateX(calc(var(--u) * 1.6)); } }
+  .glow { animation: glow .7s infinite alternate !important; }
+  @keyframes glow { from { box-shadow: 0 0 0 0 #ffd54a; } to { box-shadow: 0 0 0 calc(var(--u) * 1.4) #ffd54a; } }
+  .coin.glow { border-radius: 50%; }
+  .fx { position: fixed; pointer-events: none; font-size: calc(var(--u) * 5.6); animation: fly 1.1s ease-out forwards; z-index: 50; }
+  @keyframes fly { 0% { transform: translate(0,0) scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
+
+  @media (orientation: portrait) {
+    #home { gap: calc(var(--u) * 6); }
+    #store { width: calc(var(--u) * 90); height: calc(var(--u) * 58); }
+    #case { height: calc(var(--u) * 26); }
+    #play { gap: calc(var(--u) * 7); }
+    #tray { min-height: calc(var(--u) * 47); }
+    #floor { gap: calc(var(--u) * 4); }
+    .good { width: calc(var(--u) * 21); height: calc(var(--u) * 29); }
+    #done .row { flex-direction: column; align-items: center; }
+  }
+/* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+* { overscroll-behavior: contain; }
+img { -webkit-user-drag: none; }
+</style>
+<script src="voice/list.js"></script>
+</head>
+<body>
+<!-- 그림에 함께 쓰는 그라데이션. 맛마다 f-이름 (코드에서 채움) -->
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<header>
+  <button id="homeBtn" aria-label="처음으로">🏠</button>
+  <div id="title">아이스크림 가게</div>
+  <div id="dots"></div>
+  <div id="purse"><span id="purseIc"></span><span id="coins">0</span></div>
+</header>
+
+<main>
+  <!-- 첫 화면: 내 가게 -->
+  <section class="screen active" id="home">
+    <button class="pill small" id="modeBtn"></button>
+    <div id="store"><div class="awning"></div><div id="shown"></div><div id="case"></div></div>
+    <div class="row"><button class="pill main" id="openBtn">🍦 장사 시작</button><button class="pill buy" id="buyBtn">🛍️ 물건 사기</button></div>
+  </section>
+
+  <!-- 장사 -->
+  <section class="screen" id="play">
+    <div id="floor">
+      <div id="guest"><div id="bubble"></div><div id="face"></div></div>
+      <div id="desk"><div id="made"></div></div>
+    </div>
+    <div id="tray"></div>
+  </section>
+
+  <!-- 물건 사기 -->
+  <section class="screen" id="market">
+    <div id="goods"></div>
+    <button class="pill main" id="openBtn2">🍦 장사 시작</button>
+  </section>
+
+  <!-- 장사 끝 -->
+  <section class="screen" id="done">
+    <div id="doneGuests"></div>
+    <div id="today"></div>
+    <div class="row"><button class="pill buy" id="doneBuy">🛍️ 물건 사기</button><button class="pill main" id="again">🍦 한 번 더</button></div>
+  </section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rand = n => Math.floor(Math.random() * n);
+const pick = a => a[rand(a.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ================= 음성 재생 (mp3 우선, 없으면 기기 음성) =================
+   voice/list.js의 VOICE_FILES에 있는 문장은 voice/<이름>.mp3를 재생하고, 없으면 기기 음성(Web Speech API)으로 읽습니다.
+   문장 배열을 주면 조각 mp3를 차례로 이어서 재생합니다. 한 조각이라도 mp3가 없으면 전체를 기기 음성으로 읽습니다.
+   mp3 이름은 문장의 FNV-1a 해시(16진수 8자리)입니다. tools/voice-lines.html도 같은 방식으로 이름을 만듭니다.
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+const VOICE = (() => {
+  const norm = t => String(t).trim().replace(/\s+/g, ' ');
+  const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+  const heard = new Set();   // 지금까지 읽은 문장 (문장 목록 점검용)
+  const bufs = {};
+  let ctx = null, src = null, token = 0;
+  function unlock() {        // 아이패드는 터치 안에서 소리 장치를 켜야 그 뒤에 소리가 납니다
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch (e) { /* 소리 장치 없음 */ }
+  }
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
+  function load(h) {
+    return bufs[h] = bufs[h] || fetch(`voice/${h}.mp3`)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
+      .catch(e => { delete bufs[h]; throw e; });
+  }
+  function stop() {
+    token++;
+    if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  }
+  // parts: 문장 하나 또는 문장 배열, tts(전체 문장): 기기 음성으로 읽는 함수, onend: mp3를 다 재생한 뒤 부를 함수
+  function play(parts, tts, onend) {
+    stop();
+    const list = [].concat(parts).filter(Boolean).map(norm).filter(Boolean);
+    if (!list.length) return;
+    list.forEach(t => heard.add(t));
+    const files = window.VOICE_FILES || {}, hs = list.map(hash);
+    unlock();
+    if (!ctx || !hs.every((h, i) => files[h] === list[i])) { tts(list.join(' ')); return; }
+    const my = token;
+    Promise.all(hs.map(load)).then(bs => {
+      let i = 0;
+      const next = () => {
+        if (my !== token) return;
+        if (i >= bs.length) { src = null; if (onend) onend(); return; }
+        src = ctx.createBufferSource(); src.buffer = bs[i++]; src.connect(ctx.destination);
+        src.onended = next; src.start();
+      };
+      next();
+    }).catch(() => { if (my === token) tts(list.join(' ')); });
+  }
+  return { play, stop, heard, hash, norm };
+})();
+
+/* ---------- 소리 ---------- */
+let koVoice = null;
+function pickVoice() { const vs = speechSynthesis.getVoices(); koVoice = vs.find(v => v.lang === 'ko-KR') || vs.find(v => v.lang && v.lang.startsWith('ko')) || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function ttsSpeak(text, rate) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = rate; u.pitch = 1.2;
+  speechSynthesis.speak(u);
+}
+// text: 문장 하나 또는 이어 읽을 문장 배열 (예: [문장, 칭찬])
+function speak(text, rate = 0.85) { VOICE.play(text, t => ttsSpeak(t, rate)); }
+let AC = null;
+function tone(freqs) {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    freqs.forEach((f, i) => {
+      const t = AC.currentTime + i * 0.09, o = AC.createOscillator(), g = AC.createGain();
+      o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.3);
+    });
+  } catch (e) {}
+}
+const goodTone = () => tone([660, 880, 1100]), badTone = () => tone([300, 220]), tick = n => tone([400 + n * 50]);
+
+/* ================= 물건 =================
+   flavor 맛, top 위에 올리는 것, deco 가게 장식. price가 0이면 처음부터 가지고 있음
+   c: [밝은 색, 본색, 어두운 색] */
+const FLAVORS = [
+  { id: 'berry', name: '딸기', price: 0, c: ['#ffd3e0', '#ff8fb0', '#e0587f'] },
+  { id: 'choco', name: '초코', price: 0, c: ['#b98560', '#85502f', '#54301a'] },
+  { id: 'milk', name: '우유', price: 0, c: ['#ffffff', '#fff3d4', '#e6cf9c'] },
+  { id: 'banana', name: '바나나', price: 6, c: ['#fff4a8', '#ffd93b', '#e0ab12'] },
+  { id: 'soda', name: '소다', price: 8, c: ['#d5f3ff', '#77cdf5', '#3a97cf'] },
+  { id: 'melon', name: '멜론', price: 10, c: ['#e2f9c4', '#a3dc6c', '#68ab35'] },
+  { id: 'grape', name: '포도', price: 12, c: ['#e2c9fb', '#a877e0', '#7044ac'] },
+];
+const TOPS = [
+  { id: 'cherry', name: '체리', price: 0 },
+  { id: 'cookie', name: '쿠키', price: 0 },
+  { id: 'star', name: '별사탕', price: 7 },
+  { id: 'rainbow', name: '무지개 가루', price: 9 },
+];
+const DECOS = [
+  { id: 'balloon', name: '풍선', price: 6, ic: '🎈' },
+  { id: 'flower', name: '꽃', price: 8, ic: '🌷' },
+  { id: 'teddy', name: '곰인형', price: 10, ic: '🧸' },
+  { id: 'bow', name: '무지개', price: 12, ic: '🌈' },
+  { id: 'crown', name: '왕관', price: 15, ic: '👑' },
+];
+const BASES = [{ id: 'cone', name: '콘' }, { id: 'cup', name: '컵' }];
+const ALL = [...FLAVORS, ...TOPS, ...DECOS], ITEM = Object.fromEntries([...ALL, ...BASES].map(i => [i.id, i]));
+const GUESTS = ['🐻', '🐰', '🐱', '🐶', '🐷', '🐼', '🦊', '🐯', '🐸', '🐵', '🦁', '🐨'];
+
+/* ================= 그림 (svg-3d-style 규칙: 빛은 왼쪽 위, 테두리 없이 3단 그라데이션) ================= */
+const rg = (id, [a, b, c]) => `<radialGradient id="${id}" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const lg = (id, [a, b, c], v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+$('defs').innerHTML = '<defs>' + FLAVORS.map(f => rg('f-' + f.id, f.c)).join('') + lg('g-cone', ['#ffe0a3', '#eeb25c', '#c47f2c']) + lg('g-cup', ['#ffffff', '#ffc4d6', '#f08aab'])
+  + rg('g-cherry', ['#ff8d8d', '#e3262f', '#a5121c']) + rg('g-cookie', ['#f3cf95', '#d19a55', '#9a6428']) + rg('g-star', ['#fff6b8', '#ffd02e', '#e39a00']) + rg('g-coin', ['#fff3b0', '#ffc928', '#d99200'])
+  + lg('g-tub', ['#ffffff', '#e4ecf0', '#aebcc4'], true) + '</defs>';
+// 한 스쿱: 둥근 공 + 아래쪽 물결
+const scoopG = (id, cx, cy) => `<g fill="url(#f-${id})"><path d="M${cx - 28} ${cy + 9}q3 13 11 7q5 9 12 3q6 9 12 1q6 7 11-1q8 3 10-10z"/><circle cx="${cx}" cy="${cy}" r="25.5"/></g><ellipse cx="${cx - 10}" cy="${cy - 12}" rx="7" ry="4.5" fill="#fff" opacity=".5" transform="rotate(-35 ${cx - 10} ${cy - 12})"/>`;
+// 위에 올리는 것. (x, y)는 맨 위 스쿱의 꼭대기
+const topG = (id, x, y) => ({
+  cherry: `<path d="M${x} ${y - 9}q3-12 13-15" fill="none" stroke="#4f8a35" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x}" cy="${y - 2}" r="9.5" fill="url(#g-cherry)"/><ellipse cx="${x - 3.5}" cy="${y - 5.5}" rx="2.8" ry="1.9" fill="#fff" opacity=".7"/>`,
+  cookie: `<g transform="rotate(14 ${x + 8} ${y})"><circle cx="${x + 7}" cy="${y - 1}" r="13" fill="url(#g-cookie)"/><g fill="#5b3419"><circle cx="${x + 2}" cy="${y - 5}" r="2.2"/><circle cx="${x + 11}" cy="${y - 7}" r="2"/><circle cx="${x + 8}" cy="${y + 2}" r="2.3"/><circle cx="${x + 15}" cy="${y}" r="1.8"/></g></g>`,
+  star: `<path d="M${x} ${y - 17}l4.2 8.8 9.6 1.3-7 6.7 1.7 9.6-8.5-4.6-8.5 4.6 1.7-9.6-7-6.7 9.6-1.3z" fill="url(#g-star)" stroke="#ffd02e" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="${x - 3}" cy="${y - 7}" rx="2.4" ry="1.6" fill="#fff" opacity=".7"/>`,
+  rainbow: [[-15, 12, 30, '#ff5d5d'], [-7, 4, -40, '#ffd400'], [2, 9, 15, '#3fa7ff'], [10, 4, 60, '#4fc96b'], [16, 13, -20, '#b06bff'], [-3, 16, 75, '#ff8a2b'], [7, 18, -50, '#ff6fae'], [-12, 21, -10, '#3fa7ff'], [0, 1, 80, '#ff5d5d'], [17, 22, 40, '#ffd400']]
+    .map(([a, b, r, c]) => `<rect x="${x + a - 3.4}" y="${y + b - 1.4}" width="6.8" height="2.9" rx="1.45" fill="${c}" transform="rotate(${r} ${x + a} ${y + b})"/>`).join(''),
+}[id]);
+const coneG = '<path d="M25 97Q50 107 75 97L54 160Q50 167 46 160Z" fill="url(#g-cone)"/><g stroke="#b87528" stroke-width="1.5" opacity=".55" fill="none"><path d="M34 101L57 150M46 103L62 135M58 103L68 119M66 101L43 150M54 103L38 135M42 103L32 119"/></g>';
+const cupG = '<path d="M20 98H80L72 156Q71 161 66 161H34Q29 161 28 156Z" fill="url(#g-cup)"/><rect x="17" y="94" width="66" height="9" rx="4.5" fill="#fff"/><path d="M31 110L35 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>';
+// 아이스크림 전체: base 콘/컵, scoops 아래부터, top 위에 올린 것
+function iceSVG({ base, scoops = [], top }, tight) {
+  const ys = scoops.map((_, i) => 82 - i * 30), tip = (ys.length ? ys[ys.length - 1] : 100) - 25;
+  const s = scoops.map((f, i) => scoopG(f, 50, ys[i]));
+  const body = base === 'cup' ? (s[0] || '') + cupG + s.slice(1).join('') : (base ? coneG : '') + s.join('');
+  const y0 = tight ? tip - (top ? 24 : 4) : -26;
+  return `<svg viewBox="0 ${y0} 100 ${168 - y0}">${body}${top ? topG(top, 50, tip + 1) : ''}</svg>`;
+}
+const tubSVG = id => `<svg viewBox="0 0 100 86"><ellipse cx="50" cy="38" rx="38" ry="30" fill="url(#f-${id})"/><ellipse cx="36" cy="22" rx="10" ry="6" fill="#fff" opacity=".5" transform="rotate(-25 36 22)"/><path d="M6 42H94L88 78Q87 84 81 84H19Q13 84 12 78Z" fill="url(#g-tub)"/><rect x="3" y="37" width="94" height="9" rx="4.5" fill="#f7fbfc"/></svg>`;
+const topSVG = id => `<svg viewBox="${id === 'rainbow' ? '27 20 46 30' : id === 'cookie' ? '40 15 36 32' : '32 2 36 36'}">${topG(id, 50, 26)}</svg>`;
+const COIN = '<svg viewBox="0 0 100 100"><circle cx="50" cy="53" r="44" fill="#b87a00"/><circle cx="50" cy="48" r="44" fill="url(#g-coin)"/><circle cx="50" cy="48" r="33" fill="none" stroke="#d99200" stroke-width="4" opacity=".6"/><path d="M50 27l6.5 13.6 14.8 1.9-10.9 10.3 2.8 14.8L50 60.3l-13.2 7.3 2.8-14.8-10.9-10.3 14.8-1.9z" fill="#fff3b0"/></svg>';
+const picOf = it => FLAVORS.includes(it) ? tubSVG(it.id) : TOPS.includes(it) ? topSVG(it.id) : it.ic;
+
+/* ================= 저장 ================= */
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let coins = Math.max(0, +load('ice-coins', 0) || 0);
+const have = new Set([...ALL.filter(i => !i.price).map(i => i.id), ...[].concat(load('ice-items', [])).filter(i => ITEM[i])]);
+let fresh = null;   // 방금 산 맛이나 올릴 것: 다음 장사에서 주문에 자주 나오게 함
+function addCoins(n) { coins += n; save('ice-coins', coins); $('coins').textContent = coins; replay($('purse'), 'hop', 450); }
+
+/* ================= 난이도 =================
+   쉬움(만 4세)·어려움(만 5세) 안에서 2단계로 자동 조절. 어려움은 그림과 똑같이 아래부터 차례로 쌓아야 함 */
+const LEVEL = { easy1: { scoops: 1, top: .5 }, easy2: { scoops: 2, top: .7 }, hard1: { scoops: 2, top: 1, order: true }, hard2: { scoops: 3, top: 1, order: true } };
+let mode = load('ice-mode', 'easy') === 'hard' ? 'hard' : 'easy';
+const level = Object.assign({}, load('ice-level', {}));
+const sub = () => level[mode] === 2 ? 2 : 1;
+let good = 0, bad = 0;
+function grade(wrongs) {   // 손님 3명 연속 한 번에 맞히면 올리고, 2명 연속 두 번 이상 틀리면 내림
+  good = wrongs === 0 ? good + 1 : 0; bad = wrongs >= 2 ? bad + 1 : 0;
+  const to = good >= 3 && sub() === 1 ? 2 : bad >= 2 && sub() === 2 ? 1 : 0;
+  if (to) { level[mode] = to; save('ice-level', level); good = bad = 0; }
+}
+function renderMode() { $('modeBtn').textContent = mode === 'easy' ? '🌱 쉬움' : '🌳 어려움'; }
+$('modeBtn').onclick = () => { mode = mode === 'easy' ? 'hard' : 'easy'; save('ice-mode', mode); good = bad = 0; renderMode(); speak(mode === 'easy' ? '쉬운 놀이' : '어려운 놀이'); };
+
+/* ================= 공통 ================= */
+const PRAISE = ['잘했어요!', '맞았어요!', '최고예요!', '대단해요!'];
+const RETRY = '다시 해 볼까요?';
+let round = 0;   // 화면이나 문제가 바뀌면 예약된 일을 취소
+function later(f, ms) { const r = round; setTimeout(() => { if (r === round) f(); }, ms); }
+function celebrate(el, set = ['⭐', '✨', '🎉']) {
+  const r = el.getBoundingClientRect(), u = Math.min(innerWidth, innerHeight) / 100;
+  for (let i = 0; i < 8; i++) {
+    const f = document.createElement('div'); f.className = 'fx'; f.textContent = pick(set);
+    f.style.left = r.left + r.width / 2 - u * 2.8 + 'px'; f.style.top = r.top + r.height / 2 - u * 2.8 + 'px';
+    const a = Math.random() * Math.PI * 2, d = u * (12 + Math.random() * 12);
+    f.style.setProperty('--dx', Math.cos(a) * d + 'px'); f.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1200);
+  }
+}
+function replay(el, cls, ms) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
+const shake = el => replay(el, 'shake', 450);
+/* 아이 손가락용 누르기 (hangul.html의 onTap과 같음): 손가락이 조금 미끄러지거나 다른 손가락이 닿아 있어도 눌림 */
+function onTap(el, fn) {
+  let id = null;
+  el.addEventListener('pointerdown', e => { if (id === null) { id = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (err) {} } });
+  el.addEventListener('pointerup', e => {
+    if (e.pointerId !== id) return; id = null;
+    const r = el.getBoundingClientRect(), m = 30;
+    if (e.clientX >= r.left - m && e.clientX <= r.right + m && e.clientY >= r.top - m && e.clientY <= r.bottom + m) fn();
+  });
+  el.addEventListener('pointercancel', e => { if (e.pointerId === id) id = null; });
+}
+
+/* ================= 장사 ================= */
+const DAY = 5;   // 하루 손님 수
+let served = 0, earned = 0, guests = [], q = null;
+function renderDots() { $('dots').innerHTML = Array.from({ length: DAY }, (_, i) => `<i class="${i < served ? 'on' : ''}"></i>`).join(''); }
+function makeOrder() {
+  const L = LEVEL[mode + sub()], fl = shuffle(FLAVORS.filter(f => have.has(f.id)).map(f => f.id)), tp = TOPS.filter(t => have.has(t.id)).map(t => t.id);
+  const scoops = fl.slice(0, L.scoops); let top = Math.random() < L.top ? pick(tp) : null;
+  if (fresh && Math.random() < .6) { if (tp.includes(fresh)) top = fresh; else if (!scoops.includes(fresh)) scoops[rand(scoops.length)] = fresh; }
+  return { base: pick(BASES).id, scoops, top };
+}
+function newGuest() {
+  round++; clearIdle();
+  const face = pick(GUESTS.filter(g => !guests.includes(g))); guests.push(face);
+  q = { order: makeOrder(), made: { base: null, scoops: [], top: null }, step: '', wrongs: 0, misses: 0, rule: !!LEVEL[mode + sub()].order };
+  $('face').textContent = face; replay($('face'), 'come', 600);
+  $('bubble').innerHTML = iceSVG(q.order, true); $('bubble').style.visibility = 'hidden';
+  $('made').className = ''; $('made').style.transform = ''; $('made').innerHTML = ''; $('tray').innerHTML = '';
+  later(() => { $('bubble').style.visibility = ''; replay($('bubble'), 'hop', 450); nextStep(); }, 650);
+}
+// 지금 담아야 할 것들 (어려움은 아래부터 차례로 하나만)
+function wanted() {
+  const o = q.order, m = q.made;
+  if (q.step === 'base') return [o.base];
+  if (q.step === 'top') return [o.top];
+  if (q.step === 'flavor') return q.rule ? [o.scoops[m.scoops.length]] : o.scoops.filter(f => !m.scoops.includes(f));
+  return [];
+}
+const rang = w => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '이랑' : '랑');   // 딸기랑, 멜론이랑
+function ask() {   // 지금 단계의 손님 말. 걸리는 시간을 돌려줌
+  const o = q.order, n = i => ITEM[i].name;
+  const say = {
+    base: [`${n(o.base)}으로 만들어 주세요!`],
+    flavor: [...o.scoops.slice(0, -1).map(f => rang(n(f))), n(o.scoops[o.scoops.length - 1]) + ' 아이스크림 주세요!', q.rule && !q.told ? '아래부터 차례로 쌓아 보세요!' : ''].filter(Boolean),
+    top: [o.top && `${n(o.top)}도 올려 주세요!`], serve: ['손님에게 주세요!'], coins: ['동전을 눌러서 모아요!'],
+  }[q.step];
+  if (!say) return 0;
+  if (q.step === 'flavor') q.told = true;
+  speak(say); replay($('face'), 'hop', 450);
+  return say.length * 1900;
+}
+function nextStep() {
+  const o = q.order, m = q.made;
+  const step = !m.base ? 'base' : m.scoops.length < o.scoops.length ? 'flavor' : o.top && !m.top ? 'top' : 'serve';
+  if (step === q.step) { armIdle(); return; }
+  q.step = step; q.misses = 0; $('tray').innerHTML = '';
+  const list = step === 'base' ? BASES : step === 'flavor' ? FLAVORS.filter(f => have.has(f.id)) : step === 'top' ? TOPS.filter(t => have.has(t.id)) : [];
+  list.forEach(it => {
+    const b = document.createElement('button'); b.className = 'opt' + (step === 'base' ? ' wide' : ''); b.dataset.id = it.id;
+    b.innerHTML = (step === 'base' ? `<svg viewBox="0 88 100 82">${it.id === 'cone' ? coneG : cupG}</svg>` : picOf(it)) + it.name;
+    onTap(b, () => put(it.id, b)); $('tray').appendChild(b);
+  });
+  if (step === 'serve') $('made').classList.add('ready');
+  armIdle(ask());
+}
+function put(id, b) {
+  if (!['base', 'flavor', 'top'].includes(q.step) || q.busy) return;
+  $('tray').querySelectorAll('.glow').forEach(e => e.classList.remove('glow'));
+  if (!wanted().includes(id)) {
+    q.wrongs++; q.misses++; shake(b); badTone(); later(() => speak(RETRY), 350);
+    if (q.misses >= 2) later(glowRight, 700);
+    return;
+  }
+  const m = q.made; q.misses = 0;
+  if (q.step === 'base') m.base = id; else if (q.step === 'top') m.top = id; else m.scoops.push(id);
+  $('made').innerHTML = iceSVG(m); replay($('made'), 'pop', 350); tick(m.scoops.length + 1);
+  if (q.step !== 'base') speak(ITEM[id].name + '!');   // '콘', '컵'은 한 글자라 음성이 또렷하지 않아 읽지 않음
+  q.busy = true; later(() => { q.busy = false; nextStep(); }, 950);
+}
+const glowRight = () => { const w = wanted(); $('tray').querySelectorAll('.opt').forEach(e => { if (w.includes(e.dataset.id)) e.classList.add('glow'); }); };
+
+// 손님에게 주기: 아이스크림을 누르거나 손님 쪽으로 끌기
+(() => {
+  const m = $('made'); let id = null, x0 = 0, y0 = 0;
+  m.addEventListener('pointerdown', e => { if (id !== null || q.step !== 'serve') return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; try { m.setPointerCapture(id); } catch (err) {} });
+  m.addEventListener('pointermove', e => { if (e.pointerId !== id) return; m.classList.add('drag'); m.style.transform = `translate(${e.clientX - x0}px, ${e.clientY - y0}px)`; });
+  const end = (e, ok) => {
+    if (e.pointerId !== id) return; id = null; m.classList.remove('drag');
+    const g = $('guest').getBoundingClientRect(), moved = Math.hypot(e.clientX - x0, e.clientY - y0) > 20;
+    if (ok && (!moved || e.clientX < g.right + 40)) serve(); else m.style.transform = '';
+  };
+  m.addEventListener('pointerup', e => end(e, true)); m.addEventListener('pointercancel', e => end(e, false));
+})();
+function serve() {
+  if (q.step !== 'serve') return;
+  q.step = 'eat'; clearIdle();
+  const m = $('made'), a = $('desk').getBoundingClientRect(), f = $('face').getBoundingClientRect();
+  m.classList.remove('ready', 'glow'); $('bubble').style.visibility = 'hidden';
+  const to = k => `translate(${f.left + f.width / 2 - a.left - a.width / 2}px, ${f.top + f.height / 2 - a.top - a.height * .55}px) scale(${k})`;
+  m.style.transform = to(.55); goodTone(); grade(q.wrongs);
+  // 냠냠: 세 입에 나눠 작아짐
+  [.4, .24, 0].forEach((k, i) => later(() => { m.style.transform = to(k); replay($('face'), 'hop', 400); tick(i); }, 700 + i * 450));
+  later(() => speak('냠냠! 맛있어요!'), 500);
+  later(() => celebrate($('face'), ['💖', '⭐', '✨']), 1700);
+  later(pay, 2500);
+}
+function pay() {   // 받은 동전을 하나씩 누르며 셈: 스쿱 수 + 올린 것 + 1
+  q.step = 'coins'; const n = q.order.scoops.length + (q.order.top ? 1 : 0) + 1; let got = 0;
+  $('made').innerHTML = ''; $('tray').innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'); c.className = 'coin'; c.innerHTML = COIN;
+    onTap(c, () => {
+      if (c.classList.contains('got')) return;
+      c.classList.remove('glow'); c.classList.add('got'); got++; earned++; addCoins(1); tick(got + 2); speak(NATIVE[got], 1);
+      if (got < n) return;
+      served++; renderDots(); clearIdle(); q.step = 'end';
+      later(() => { speak(pick(PRAISE)); celebrate($('purse')); }, 750);
+      later(served >= DAY ? () => show('done') : newGuest, 2300);
+    });
+    $('tray').appendChild(c);
+  }
+  armIdle(ask());
+}
+const NATIVE = ['', '하나', '둘', '셋', '넷', '다섯'];
+onTap($('bubble'), () => { if (q && ['base', 'flavor', 'top'].includes(q.step) && !q.busy) armIdle(ask()); });   // 말풍선을 누르면 다시 말함
+
+/* ================= 물건 사기 ================= */
+const M_ASK = '무엇을 살까요?', M_POOR = '동전이 더 필요해요!', M_ALL = '다 샀어요! 정말 멋져요!';
+function renderMarket() {
+  const box = $('goods'); box.innerHTML = '';
+  ALL.filter(i => i.price).forEach(it => {
+    const has = have.has(it.id), b = document.createElement('button'); b.dataset.id = it.id;
+    b.className = 'good' + (has ? ' have' : coins < it.price ? ' poor' : '');
+    b.innerHTML = `<div class="pic">${picOf(it)}</div>${it.name}<div class="price">${has ? '✔' : COIN + it.price}</div>`;
+    b.onclick = () => buy(it, b); box.appendChild(b);
+  });
+}
+function buy(it, b) {
+  if (have.has(it.id)) { speak(it.name + '!'); return; }
+  if (coins < it.price) { shake(b); badTone(); speak(M_POOR); return; }
+  have.add(it.id); save('ice-items', [...have]); addCoins(-it.price);
+  if (!DECOS.includes(it)) fresh = it.id;
+  renderMarket(); renderStore(); goodTone();
+  celebrate($('goods').querySelector(`[data-id="${it.id}"]`));
+  speak(ALL.every(i => have.has(i.id)) ? M_ALL : [it.name + '!', '새 물건이 생겼어요!']);
+}
+function renderStore() {
+  $('shown').innerHTML = DECOS.filter(d => have.has(d.id)).map(d => `<span>${d.ic}</span>`).join('');
+  $('case').innerHTML = FLAVORS.filter(f => have.has(f.id)).map(f => tubSVG(f.id)).join('');
+}
+
+/* ================= 음성 문장 목록 ================= */
+// 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
+// speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
+function voiceLines() {
+  return ['쉬운 놀이', '어려운 놀이', '장사를 시작해요!', ...BASES.map(b => b.name + '으로 만들어 주세요!'),
+    ...FLAVORS.flatMap(f => [rang(f.name), f.name + ' 아이스크림 주세요!']), ...TOPS.map(t => t.name + '도 올려 주세요!'), ...ALL.map(i => i.name + '!'),
+    '아래부터 차례로 쌓아 보세요!', '손님에게 주세요!', '동전을 눌러서 모아요!', '냠냠! 맛있어요!', '오늘 장사 끝!', '참 잘했어요!',
+    M_ASK, M_POOR, M_ALL, '새 물건이 생겼어요!', RETRY, ...PRAISE, ...NATIVE.slice(1)];
+}
+
+/* ================= 반응이 없을 때 다시 안내 ================= */
+// 안내가 끝나고 8초 동안 아무것도 누르지 않으면 다시 말하고 누를 곳을 반짝이게 합니다. 그 뒤로는 12초마다 반복합니다.
+let idleT = null, curScreen = 'home', idleGlow = [];
+function clearIdle() { clearTimeout(idleT); idleGlow.forEach(e => e.classList.remove('glow')); idleGlow = []; }
+function armIdle(after = 0) {
+  clearIdle(); if (curScreen !== 'play' || !q || !['base', 'flavor', 'top', 'serve', 'coins'].includes(q.step)) return;
+  const fire = () => {
+    clearIdle(); const ms = ask(), w = wanted();
+    idleGlow = q.step === 'serve' ? [$('desk')] : q.step === 'coins' ? [document.querySelector('.coin:not(.got)')].filter(Boolean) : [...$('tray').children].filter(e => w.includes(e.dataset.id) && !e.classList.contains('glow'));
+    idleGlow.forEach(e => e.classList.add('glow')); idleT = setTimeout(fire, 12000 + ms);
+  };
+  idleT = setTimeout(fire, after + 8000);
+}
+document.addEventListener('pointerdown', () => { if (curScreen === 'play') armIdle(); }, true);
+
+/* ================= 화면 전환 ================= */
+const TITLES = { home: '아이스크림 가게', play: '아이스크림 가게', market: '물건 사기', done: '오늘 장사 끝!' };
+function show(id) {
+  round++; VOICE.stop(); clearIdle();
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  $('title').textContent = TITLES[id]; curScreen = id; $('dots').innerHTML = '';
+  if (id === 'home') renderStore();
+  if (id === 'market') { renderMarket(); speak(M_ASK); }
+  if (id === 'play') { served = earned = good = bad = 0; guests = []; renderDots(); $('face').textContent = ''; $('bubble').style.visibility = 'hidden'; $('made').innerHTML = $('tray').innerHTML = ''; q = null; speak('장사를 시작해요!'); later(newGuest, 1700); }
+  if (id === 'done') {
+    fresh = null; $('doneGuests').textContent = guests.join(''); $('today').innerHTML = COIN + '+' + earned;
+    goodTone(); later(() => celebrate($('today')), 300); later(() => speak(['오늘 장사 끝!', '참 잘했어요!']), 400);
+  }
+}
+['openBtn', 'openBtn2', 'again'].forEach(b => $(b).onclick = () => show('play'));
+['buyBtn', 'doneBuy'].forEach(b => $(b).onclick = () => show('market'));
+// 🏠: 놀이 안에서는 가게 첫 화면으로, 첫 화면에서는 놀이 선택 화면으로
+$('homeBtn').onclick = () => { if (curScreen === 'home') location.href = 'index.html'; else show('home'); };
+$('purseIc').innerHTML = COIN; $('coins').textContent = coins;
+renderMode(); renderStore();
+
+/* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
+   아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
+   한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+(() => {
+  const stop = e => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
+  // 손가락이 닿은 곳에서 위로 올라가며, 지금 스크롤할 수 있는 목록을 찾음
+  const scroller = el => {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      const oy = getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
+    }
+    return null;
+  };
+  let sc = null;
+  document.addEventListener('touchstart', e => { sc = e.touches.length === 1 ? scroller(e.target) : null; if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !sc) e.preventDefault(); }, { passive: false });
+  document.addEventListener('dblclick', stop, { passive: false });
+  document.addEventListener('contextmenu', stop);
+  // 컴퓨터에서 Ctrl+휠, Ctrl +/-/0 확대 막기
+  document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

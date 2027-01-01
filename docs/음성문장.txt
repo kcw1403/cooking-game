@@ -1,11 +1,12 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1443개, 글자 9657자
+# 문장 1481개, 글자 9986자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
 b977095e	숫자 놀이	index
 018bad28	색칠 놀이	index
 fd51dabf	생각 놀이터	index
+866a1af5	아이스크림 가게	index
 65bdd6be	만들고 싶은 요리를 눌러요!	cooking
 bf58fa9c	그만할까요?	cooking
 2305b23b	보글보글! 거품을 톡톡 터뜨려 볼까요?	cooking
@@ -19,11 +20,11 @@ b25662eb	다 올렸으면 초록 버튼을 눌러요!	cooking
 37963454	오븐에서 맛있게 익고 있어요!	cooking
 70acf494	계속 꾹 누르고 있어요!	cooking
 f607c3ef	이제 컵을 눌러서 쭉쭉 마셔요!	cooking
-bd08dee4	잘했어요!	cooking,hangul,numbers,coloring,think
-5320f3c4	최고예요!	cooking,hangul,numbers,coloring,think
+bd08dee4	잘했어요!	cooking,hangul,numbers,coloring,think,icecream
+5320f3c4	최고예요!	cooking,hangul,numbers,coloring,think,icecream
 a863bc61	우와, 멋져요!	cooking
-513d1984	참 잘했어요!	cooking,hangul
-6bbdfccc	대단해요!	cooking,hangul,numbers,think
+513d1984	참 잘했어요!	cooking,hangul,icecream
+6bbdfccc	대단해요!	cooking,hangul,numbers,think,icecream
 338e3e39	맛있는 샌드위치를 다 만들었어요!	cooking
 5cb57c9a	채소에 묻은 흙을 쓱쓱 문질러서 깨끗하게 씻어요!	cooking
 cfeee857	토마토를 잘라요. 하얀 점선을 위에서 아래로 쓱 내려요!	cooking
@@ -79,8 +80,8 @@ e1b5d388	김밥 완성! 김밥을 하나씩 눌러서 냠냠 먹어요!	cooking
 db3e36c2	빨간 버튼을 꾹 누르고 있으면 믹서가 돌아가요!	cooking
 0eded171	믹서 통을 꾹 잡고 컵으로 옮겨서 따라요!	cooking
 b8a21865	빨대를 눌러서 컵에 꽂아요!	cooking
-8366f1de	맞았어요!	hangul,numbers,think
-c3c83526	다시 해 볼까요?	hangul,think
+8366f1de	맞았어요!	hangul,numbers,think,icecream
+c3c83526	다시 해 볼까요?	hangul,think,icecream
 2ef6076f	아기 모드	hangul,coloring
 154b5ea6	언니 형 모드	hangul,coloring
 bd1704e6	기역	hangul
@@ -701,13 +702,13 @@ c6968d53	무당벌레는 어디 있을까요?	hangul
 99c651dc	사과!	hangul,think
 8e3b5800	사과는 어디 있을까요?	hangul
 6f4628db	바나나	hangul,think
-2572818e	바나나!	hangul,think
+2572818e	바나나!	hangul,think,icecream
 914cfd6a	바나나는 어디 있을까요?	hangul
 e940b75d	포도	hangul,think
-ace0d834	포도!	hangul,think
+ace0d834	포도!	hangul,think,icecream
 e259cbb8	포도는 어디 있을까요?	hangul
 6f7bb355	딸기	hangul
-f3bb7f9c	딸기!	hangul,think
+f3bb7f9c	딸기!	hangul,think,icecream
 a8919c40	딸기는 어디 있을까요?	hangul
 3c548647	딸	hangul
 1223b8f6	수박	hangul
@@ -723,7 +724,7 @@ fe495edc	복숭아는 어디 있을까요?	hangul
 a08d9340	레몬은 어디 있을까요?	hangul
 a8520a4b	몬	hangul
 48da735d	체리	hangul
-2be3cc34	체리!	hangul
+2be3cc34	체리!	hangul,icecream
 9ec2e7b8	체리는 어디 있을까요?	hangul
 b69b6fe5	파인애플	hangul
 3ab0f18c	파인애플!	hangul
@@ -741,7 +742,7 @@ fca2d787	인	hangul
 feced2f5	망고는 어디 있을까요?	hangul
 574cd1c8	망	hangul
 458c3d61	멜론	hangul
-bbc46bc0	멜론!	hangul
+bbc46bc0	멜론!	hangul,icecream
 e365aea0	멜론은 어디 있을까요?	hangul
 d85255db	멜	hangul
 e44f42bf	론	hangul
@@ -771,7 +772,7 @@ b069720f	버섯!	hangul,think
 0208d8cd	버섯은 어디 있을까요?	hangul
 29a6445e	섯	hangul
 6bfab19d	우유	hangul
-b7a5caf4	우유!	hangul
+b7a5caf4	우유!	hangul,icecream
 71ea6ff8	우유는 어디 있을까요?	hangul
 66187071	피자	hangul
 0878cdf0	피자!	hangul
@@ -889,7 +890,7 @@ b0a3f2e3	운	hangul
 830aa28d	안경!	hangul
 72b8da33	안경은 어디 있을까요?	hangul
 0085f560	곰인형	hangul
-13e11553	곰인형!	hangul
+13e11553	곰인형!	hangul,icecream
 28147ad9	곰인형은 어디 있을까요?	hangul
 0f8b5870	형	hangul
 bf944c80	책	hangul
@@ -915,7 +916,7 @@ e3463436	별!	hangul
 b98a9e18	나무!	hangul,think
 3b429b2c	나무는 어디 있을까요?	hangul
 c56388f2	꽃	hangul,think
-8eb06429	꽃!	hangul,think
+8eb06429	꽃!	hangul,think,icecream
 e95f2cd7	꽃은 어디 있을까요?	hangul
 5e57fa1d	구름	hangul
 c07eec74	구름!	hangul
@@ -929,7 +930,7 @@ f0e10622	눈사람은 어디 있을까요?	hangul
 0c5f3fb7	눈	hangul
 885690eb	람	hangul
 d140f15f	무지개	hangul,think
-e73c295a	무지개!	hangul,think
+e73c295a	무지개!	hangul,think,icecream
 7049ab06	무지개는 어디 있을까요?	hangul
 018683b1	번개	hangul
 f6c11bb0	번개!	hangul
@@ -975,18 +976,18 @@ b2bf8683	하나씩 눌러서 세어 봐요!	numbers
 324dd133	몇 개일까요? 그림을 하나씩 눌러서 세어 봐요!	numbers
 2fff375d	어느 쪽이 더 많을까요?	numbers
 c0829320	어느 쪽이 더 적을까요?	numbers
-e78499ad	하나	numbers,think
+e78499ad	하나	numbers,think,icecream
 1ba751e9	모두 하나! 숫자 일	numbers
 394c3346	하나! 숫자 일을 찾아요!	numbers
 824f2bee	일!	numbers
 14f3f8cd	한 개! 일!	numbers
 8861c2d2	한 개!	numbers,think
-dc558227	둘	numbers,think
+dc558227	둘	numbers,think,icecream
 fa79c3f3	모두 둘! 숫자 이	numbers
 c498edf0	둘! 숫자 이를 찾아요!	numbers
 b60a9119	두 개! 이!	numbers
 7485cbd6	두 개!	numbers,think
-cda5b38a	셋	numbers,think
+cda5b38a	셋	numbers,think,icecream
 d0e21342	모두 셋! 숫자 삼	numbers
 724e4d39	셋! 숫자 삼을 찾아요!	numbers
 091fccae	삼!	numbers
@@ -994,7 +995,7 @@ d0e21342	모두 셋! 숫자 삼	numbers
 b6dcf16e	세 개!	numbers,think
 ac6d4ed2	세 개가 한 개보다 많아요!	numbers
 b8af982d	한 개가 세 개보다 적어요!	numbers
-315ac0f6	넷	numbers,think
+315ac0f6	넷	numbers,think,icecream
 da27dd76	모두 넷! 숫자 사	numbers
 78b9c2a5	넷! 숫자 사를 찾아요!	numbers
 e8f88ade	사!	numbers
@@ -1004,7 +1005,7 @@ e8f88ade	사!	numbers
 b0323d09	한 개가 네 개보다 적어요!	numbers
 31eb9cfa	네 개가 두 개보다 많아요!	numbers
 74386fc5	두 개가 네 개보다 적어요!	numbers
-9176bd54	다섯	numbers,think
+9176bd54	다섯	numbers,think,icecream
 7f369de4	모두 다섯! 숫자 오	numbers
 576184cb	다섯! 숫자 오를 찾아요!	numbers
 752cb556	오!	numbers
@@ -1304,8 +1305,8 @@ fc7dc81e	판다를 칠해 볼까요?	coloring
 9409a842	하마를 칠해 볼까요?	coloring
 2b39246a	고슴도치를 칠해 볼까요?	coloring
 8d9d16bb	얼룩말을 칠해 볼까요?	coloring
-6f1ca4f3	쉬운 놀이	think
-c3e8641d	어려운 놀이	think
+6f1ca4f3	쉬운 놀이	think,icecream
+c3e8641d	어려운 놀이	think,icecream
 1ccea373	다음 그림은 무엇일까요?	think
 b28558af	그림자 찾기	think
 f1a7fe28	카드 짝 맞추기	think
@@ -1444,3 +1445,40 @@ d9986b42	토마토 네 개랑	think
 ea4fcacb	토마토 다섯 개 주세요!	think
 3e4cd1eb	토마토 다섯 개랑	think
 351f766f	강아지!	think
+e6d5c132	장사를 시작해요!	icecream
+5956257e	콘으로 만들어 주세요!	icecream
+8e39952f	컵으로 만들어 주세요!	icecream
+42a8808c	딸기랑	icecream
+5ddada40	딸기 아이스크림 주세요!	icecream
+cb93bbd8	초코랑	icecream
+bc8c1394	초코 아이스크림 주세요!	icecream
+069784e4	우유랑	icecream
+a41f9318	우유 아이스크림 주세요!	icecream
+762cc17e	바나나랑	icecream
+ba90ac0a	바나나 아이스크림 주세요!	icecream
+b3fcdee4	소다랑	icecream
+01a85d18	소다 아이스크림 주세요!	icecream
+563dc0ba	멜론이랑	icecream
+b831ac6c	멜론 아이스크림 주세요!	icecream
+fbc14124	포도랑	icecream
+ad261358	포도 아이스크림 주세요!	icecream
+c4ff0028	체리도 올려 주세요!	icecream
+71e8187c	쿠키도 올려 주세요!	icecream
+0c611417	별사탕도 올려 주세요!	icecream
+031a8378	무지개 가루도 올려 주세요!	icecream
+7c7780e8	초코!	icecream
+637e70f4	소다!	icecream
+a2d1ce60	쿠키!	icecream
+8a1d6beb	별사탕!	icecream
+75a131a4	무지개 가루!	icecream
+239a956b	풍선!	icecream
+f4de9a23	왕관!	icecream
+e0d1fccb	아래부터 차례로 쌓아 보세요!	icecream
+488c41c8	손님에게 주세요!	icecream
+48002623	동전을 눌러서 모아요!	icecream
+8263fb92	냠냠! 맛있어요!	icecream
+aefafc58	오늘 장사 끝!	icecream
+2ced71d1	무엇을 살까요?	icecream
+cd2d2dc3	동전이 더 필요해요!	icecream
+3202e325	다 샀어요! 정말 멋져요!	icecream
+36ad57e3	새 물건이 생겼어요!	icecream
