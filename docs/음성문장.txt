@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1317개, 글자 8447자
+# 문장 1319개, 글자 8469자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -706,11 +706,11 @@ c6968d53	무당벌레는 어디 있을까요?	hangul
 e940b75d	포도	hangul,think
 ace0d834	포도!	hangul,think
 e259cbb8	포도는 어디 있을까요?	hangul
-6f7bb355	딸기	hangul
+6f7bb355	딸기	hangul,think
 f3bb7f9c	딸기!	hangul,think
 a8919c40	딸기는 어디 있을까요?	hangul
 3c548647	딸	hangul
-1223b8f6	수박	hangul
+1223b8f6	수박	hangul,think
 653bfa75	수박!	hangul,think
 0a17729b	수박은 어디 있을까요?	hangul
 0f493a70	박	hangul
@@ -733,7 +733,7 @@ fca2d787	인	hangul
 7504b815	키위	hangul,think
 6a6df9dc	키위!	hangul,think
 9028a000	키위는 어디 있을까요?	hangul
-605fc3f3	귤	hangul
+605fc3f3	귤	hangul,think
 88c14396	귤!	hangul
 94de211e	귤은 어디 있을까요?	hangul
 956905f8	망고	hangul
@@ -757,7 +757,7 @@ e2ef2a08	감자는 어디 있을까요?	hangul
 ce835423	옥수수!	hangul
 23f27bdd	옥수수는 어디 있을까요?	hangul
 1fa4a1a0	옥	hangul
-6e42a56f	토마토	hangul
+6e42a56f	토마토	hangul,think
 e0ea39ca	토마토!	hangul
 63faa976	토마토는 어디 있을까요?	hangul
 a9c9dbc5	오이	hangul,think
@@ -779,10 +779,10 @@ b7a5caf4	우유!	hangul
 f15b5e7d	치즈	hangul,think
 4ed58ad4	치즈!	hangul,think
 83390258	치즈는 어디 있을까요?	hangul
-ef4c2e10	빵	hangul
+ef4c2e10	빵	hangul,think
 e5ecb723	빵!	hangul
 84066949	빵은 어디 있을까요?	hangul
-17df8291	달걀	hangul
+17df8291	달걀	hangul,think
 44dabb10	달걀!	hangul
 e4494210	달걀은 어디 있을까요?	hangul
 c461f45f	걀	hangul
@@ -791,14 +791,14 @@ ec10bdc8	주먹밥!	hangul
 74705f68	주먹밥은 어디 있을까요?	hangul
 3b52f1b4	먹	hangul
 1f4953a0	밥	hangul
-8a09a683	아이스크림	hangul
+8a09a683	아이스크림	hangul,think
 ef315106	아이스크림!	hangul
 7134edae	아이스크림은 어디 있을까요?	hangul
 b84d6a7b	림	hangul
 455138a7	케이크	hangul
 a4dbfaf2	케이크!	hangul
 5af3859e	케이크는 어디 있을까요?	hangul
-1e404cba	사탕	hangul
+1e404cba	사탕	hangul,think
 3a389801	사탕!	hangul
 230904af	사탕은 어디 있을까요?	hangul
 4f8d5030	탕	hangul
@@ -970,58 +970,58 @@ c33be1c6	혀는 어디 있을까요?	hangul
 603cc483	일부터 오까지	numbers
 65fbd110	일부터 십까지	numbers
 b2bf8683	하나씩 눌러서 세어 봐요!	numbers
-1518313f	몇 개일까요?	numbers
+1518313f	몇 개일까요?	numbers,think
 19eeb0db	그림을 하나씩 눌러서 세어 봐요!	numbers
 324dd133	몇 개일까요? 그림을 하나씩 눌러서 세어 봐요!	numbers
 2fff375d	어느 쪽이 더 많을까요?	numbers
 c0829320	어느 쪽이 더 적을까요?	numbers
-e78499ad	하나	numbers
+e78499ad	하나	numbers,think
 1ba751e9	모두 하나! 숫자 일	numbers
 394c3346	하나! 숫자 일을 찾아요!	numbers
 824f2bee	일!	numbers
 14f3f8cd	한 개! 일!	numbers
-8861c2d2	한 개!	numbers
-dc558227	둘	numbers
+8861c2d2	한 개!	numbers,think
+dc558227	둘	numbers,think
 fa79c3f3	모두 둘! 숫자 이	numbers
 c498edf0	둘! 숫자 이를 찾아요!	numbers
 b60a9119	두 개! 이!	numbers
-7485cbd6	두 개!	numbers
-cda5b38a	셋	numbers
+7485cbd6	두 개!	numbers,think
+cda5b38a	셋	numbers,think
 d0e21342	모두 셋! 숫자 삼	numbers
 724e4d39	셋! 숫자 삼을 찾아요!	numbers
 091fccae	삼!	numbers
 8be98559	세 개! 삼!	numbers
-b6dcf16e	세 개!	numbers
+b6dcf16e	세 개!	numbers,think
 ac6d4ed2	세 개가 한 개보다 많아요!	numbers
 b8af982d	한 개가 세 개보다 적어요!	numbers
-315ac0f6	넷	numbers
+315ac0f6	넷	numbers,think
 da27dd76	모두 넷! 숫자 사	numbers
 78b9c2a5	넷! 숫자 사를 찾아요!	numbers
 e8f88ade	사!	numbers
 34ff69b5	네 개! 사!	numbers
-2307ed8a	네 개!	numbers
+2307ed8a	네 개!	numbers,think
 0b43163e	네 개가 한 개보다 많아요!	numbers
 b0323d09	한 개가 네 개보다 적어요!	numbers
 31eb9cfa	네 개가 두 개보다 많아요!	numbers
 74386fc5	두 개가 네 개보다 적어요!	numbers
-9176bd54	다섯	numbers
+9176bd54	다섯	numbers,think
 7f369de4	모두 다섯! 숫자 오	numbers
 576184cb	다섯! 숫자 오를 찾아요!	numbers
 752cb556	오!	numbers
 da1662e2	다섯 개! 오!	numbers
-bb5ee173	다섯 개!	numbers
+bb5ee173	다섯 개!	numbers,think
 d0c953c9	다섯 개가 한 개보다 많아요!	numbers
 4df51128	한 개가 다섯 개보다 적어요!	numbers
 ba753e8d	다섯 개가 두 개보다 많아요!	numbers
 efac9074	두 개가 다섯 개보다 적어요!	numbers
 a3901df5	다섯 개가 세 개보다 많아요!	numbers
 2cfb948c	세 개가 다섯 개보다 적어요!	numbers
-54c92d2c	여섯	numbers
+54c92d2c	여섯	numbers,think
 cc49f503	모두 여섯! 숫자 육	numbers
 88b8f768	여섯! 숫자 육을 찾아요!	numbers
 e6b9beb7	육!	numbers
 06f38923	여섯 개! 육!	numbers
-24fdb1eb	여섯 개!	numbers
+24fdb1eb	여섯 개!	numbers,think
 6b372641	여섯 개가 한 개보다 많아요!	numbers
 6ef71930	한 개가 여섯 개보다 적어요!	numbers
 daf4f435	여섯 개가 두 개보다 많아요!	numbers
@@ -1030,12 +1030,12 @@ df42374d	여섯 개가 세 개보다 많아요!	numbers
 4e3a70e4	세 개가 여섯 개보다 적어요!	numbers
 5e5bce59	여섯 개가 네 개보다 많아요!	numbers
 d85a83f8	네 개가 여섯 개보다 적어요!	numbers
-31cc04fe	일곱	numbers
+31cc04fe	일곱	numbers,think
 89da571a	모두 일곱! 숫자 칠	numbers
 4282faa9	일곱! 숫자 칠을 찾아요!	numbers
 78c4bcba	칠!	numbers
 56ec6e30	일곱 개! 칠!	numbers
-f40406c9	일곱 개!	numbers
+f40406c9	일곱 개!	numbers,think
 f4d5a3d7	일곱 개가 한 개보다 많아요!	numbers
 86530dd2	한 개가 일곱 개보다 적어요!	numbers
 40d6f95b	일곱 개가 두 개보다 많아요!	numbers
@@ -1046,12 +1046,12 @@ a60cd93f	일곱 개가 네 개보다 많아요!	numbers
 6009124a	네 개가 일곱 개보다 적어요!	numbers
 0b6efd34	일곱 개가 다섯 개보다 많아요!	numbers
 90faffb3	다섯 개가 일곱 개보다 적어요!	numbers
-857ceebc	여덟	numbers
+857ceebc	여덟	numbers,think
 e8ded73c	모두 여덟! 숫자 팔	numbers
 0fd068fb	여덟! 숫자 팔을 찾아요!	numbers
 34ce1e86	팔!	numbers
 21d7d86a	여덟 개! 팔!	numbers
-ebd726bb	여덟 개!	numbers
+ebd726bb	여덟 개!	numbers,think
 6f2fceb1	여덟 개가 한 개보다 많아요!	numbers
 fda46160	한 개가 여덟 개보다 적어요!	numbers
 3c003765	여덟 개가 두 개보다 많아요!	numbers
@@ -1064,12 +1064,12 @@ ecdf1c69	여덟 개가 네 개보다 많아요!	numbers
 74640929	다섯 개가 여덟 개보다 적어요!	numbers
 8216da96	여덟 개가 여섯 개보다 많아요!	numbers
 a0758611	여섯 개가 여덟 개보다 적어요!	numbers
-951eecae	아홉	numbers
+951eecae	아홉	numbers,think
 2f537b16	모두 아홉! 숫자 구	numbers
 7394dcfd	아홉! 숫자 구를 찾아요!	numbers
 fa12b01e	구!	numbers
 9e50b1dc	아홉 개! 구!	numbers
-efcc6fb9	아홉 개!	numbers
+efcc6fb9	아홉 개!	numbers,think
 e8f76b67	아홉 개가 한 개보다 많아요!	numbers
 bd8704b2	한 개가 아홉 개보다 적어요!	numbers
 adac82ab	아홉 개가 두 개보다 많아요!	numbers
@@ -1084,12 +1084,12 @@ c924026c	아홉 개가 여섯 개보다 많아요!	numbers
 4271ba2b	여섯 개가 아홉 개보다 적어요!	numbers
 a76198de	아홉 개가 일곱 개보다 많아요!	numbers
 c79e35a9	일곱 개가 아홉 개보다 적어요!	numbers
-709ed523	열	numbers
+709ed523	열	numbers,think
 8abeea3c	모두 열! 숫자 십	numbers
 6ed0466b	열! 숫자 십을 찾아요!	numbers
 094be69b	십!	numbers
 bb7637c8	열 개! 십!	numbers
-b93848ba	열 개!	numbers
+b93848ba	열 개!	numbers,think
 50400d8e	열 개가 한 개보다 많아요!	numbers
 12f07239	한 개가 열 개보다 적어요!	numbers
 0b27c80a	열 개가 두 개보다 많아요!	numbers
@@ -1309,11 +1309,13 @@ c3e8641d	어려운 놀이	think
 f3a696fc	규칙 찾기	think
 ed62673a	그림자 짝 찾기	think
 f1a7fe28	카드 짝 맞추기	think
+6be467df	가게 놀이	think
 abd96fff	다음에는 무엇이 올까요?	think
 050b1683	빈칸에는 무엇이 들어갈까요?	think
 e75fa0cf	그림을 그림자에 놓아 보세요!	think
 9945d0f1	같은 그림을 찾아보세요!	think
 a3f34d6b	그림과 이름을 짝지어 보세요!	think
+d42abcf4	손님이 말한 만큼 담아 주세요!	think
 948fac91	짝을 찾았어요!	think
 34c0c39b	스티커를 받았어요!	think
 92382050	한 번 더 할까요?	think

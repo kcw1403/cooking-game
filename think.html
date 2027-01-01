@@ -11,7 +11,7 @@
   :root {
     --u: min(1vw, 1vh);
     --bg: #fff5fa; --ink: #4a2d42; --card: #fff;
-    --c1: #ff7fb0; --c2: #7a8cf0; --c3: #ff9f4a;
+    --c1: #ff7fb0; --c2: #7a8cf0; --c3: #ff9f4a; --c4: #2fb98a;
     --head: calc(var(--u) * 10);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,13 +38,13 @@
 
   /* ---------- 첫 화면 ---------- */
   .pill { font-size: calc(var(--u) * 3.2); font-weight: 800; padding: calc(var(--u) * 1.6) calc(var(--u) * 4); border-radius: calc(var(--u) * 5); background: var(--card); box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.1); }
-  .menu { display: flex; justify-content: center; gap: calc(var(--u) * 3.5); }
+  .menu { display: grid; grid-template-columns: auto auto; justify-content: center; gap: calc(var(--u) * 3.5); }
   .menu button {
-    width: calc(var(--u) * 36); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 5); color: #fff;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 3);
+    width: calc(var(--u) * 58); height: calc(var(--u) * 24); border-radius: calc(var(--u) * 5); color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3);
     font-size: calc(var(--u) * 4.4); font-weight: 800; white-space: nowrap; box-shadow: 0 calc(var(--u) * 1.1) 0 rgba(0,0,0,.15);
   }
-  .menu .ic { height: calc(var(--u) * 15); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 9); line-height: 1; }
+  .menu .ic { height: calc(var(--u) * 15); display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 7.6); line-height: 1; }
   .menu .ic svg { height: 100%; }
   .menu .ic svg + svg { margin-left: calc(var(--u) * -5); }
   .menu .mini { font-style: normal; font-size: calc(var(--u) * 7); padding: calc(var(--u) * 2.4) calc(var(--u) * 1); background: #fff; border-radius: calc(var(--u) * 2); transform: rotate(-7deg); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.12); }
@@ -100,6 +100,30 @@
   .cardm .f.word { font-size: calc(var(--s) * .29); font-weight: 900; white-space: nowrap; }
   .cardm.done .f { background: #d4f5e4; }
 
+  /* ---------- 가게 놀이 ---------- */
+  #shop { gap: calc(var(--u) * 3); }
+  #guest { display: flex; align-items: center; gap: calc(var(--u) * 3); }
+  #guestFace { font-size: calc(var(--u) * 17); line-height: 1; }
+  #guestFace.hop { animation: hop .45s; }
+  #order { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 4); min-height: calc(var(--u) * 14); padding: calc(var(--u) * 1.5) calc(var(--u) * 4); border-radius: calc(var(--u) * 5); background: #fff; box-shadow: 0 calc(var(--u) * .7) 0 rgba(0,0,0,.08); touch-action: none; }
+  #order::before { content: ""; position: absolute; left: calc(var(--u) * -2.4); top: 50%; margin-top: calc(var(--u) * -1.8); border: calc(var(--u) * 1.8) solid transparent; border-right-color: #fff; border-left: 0; border-right-width: calc(var(--u) * 2.6); }
+  #order .want { display: flex; align-items: center; gap: calc(var(--u) * 1); font-size: calc(var(--u) * 8); line-height: 1; }
+  #order .want b { font-size: calc(var(--u) * 9); color: var(--c4); }
+  #order .want.hop { animation: hop .45s; }
+  #counter { display: flex; align-items: center; gap: calc(var(--u) * 3); }
+  #basket { width: calc(var(--u) * 62); height: calc(var(--u) * 25); padding: calc(var(--u) * 1.5); border-radius: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 7) calc(var(--u) * 7); background: linear-gradient(#f3d9ad, #e0b878); box-shadow: inset 0 calc(var(--u) * 1) 0 rgba(140,90,30,.18), 0 calc(var(--u) * .8) 0 rgba(0,0,0,.1);
+    display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; }
+  #basket .got { position: relative; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 8.4); line-height: 1; border-radius: calc(var(--u) * 2.5); touch-action: none; animation: popin .3s; }
+  #basket .got.on { background: #fff3c4; }
+  #basket .got i { position: absolute; right: 0; top: 0; min-width: calc(var(--u) * 4.2); height: calc(var(--u) * 4.2); border-radius: calc(var(--u) * 2.1); background: var(--c4); color: #fff; font-style: normal; font-weight: 900; font-size: calc(var(--u) * 3); display: flex; align-items: center; justify-content: center; }
+  #giveBtn { width: calc(var(--u) * 19); height: calc(var(--u) * 19); border-radius: 50%; background: var(--c4); color: #fff; font-size: calc(var(--u) * 10); line-height: 1; box-shadow: 0 calc(var(--u) * 1) 0 rgba(0,0,0,.15); touch-action: none; }
+  #giveBtn svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+  #giveBtn:active { transform: translateY(calc(var(--u) * .6)); }
+  #giveBtn.off { visibility: hidden; }
+  #goods { display: flex; justify-content: center; gap: calc(var(--u) * 3); }
+  #goods .opt { --s: calc(var(--u) * 20); }
+  #goods .opt.num { font-weight: 900; }
+
   /* ---------- 한 판 끝 ---------- */
   #gift { font-size: calc(var(--u) * 34); line-height: 1; animation: popin .6s; }
   #done .btns { display: flex; gap: calc(var(--u) * 3); }
@@ -115,8 +139,10 @@
   @keyframes fly { 0% { transform: translate(0,0) scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; } }
 
   @media (orientation: portrait) {
-    .menu { flex-direction: column; }
-    .menu button { width: calc(var(--u) * 74); height: calc(var(--u) * 26); flex-direction: row; gap: calc(var(--u) * 5); font-size: calc(var(--u) * 5.4); }
+    .menu { grid-template-columns: auto; }
+    .menu button { width: calc(var(--u) * 74); height: calc(var(--u) * 21); gap: calc(var(--u) * 5); font-size: calc(var(--u) * 5.4); }
+    #home { gap: calc(var(--u) * 3); }
+    #shop { gap: calc(var(--u) * 9); }
     #pattern, #shadow { gap: calc(var(--u) * 12); }
     #board { --c: var(--cp); --r: var(--rp); }
   }
@@ -143,6 +169,7 @@ img { -webkit-user-drag: none; }
       <button data-go="pattern" style="background:var(--c1)"><span class="ic">🍎🍌🍎</span>규칙 찾기</button>
       <button data-go="shadow" style="background:var(--c2)"><span class="ic" id="shadowIc"></span>그림자 짝 찾기</button>
       <button data-go="memory" style="background:var(--c3)"><span class="ic"><i class="mini">🍎</i><i class="mini">🍎</i></span>카드 짝 맞추기</button>
+      <button data-go="shop" style="background:var(--c4)"><span class="ic">🧺🍓</span>가게 놀이</button>
     </div>
     <div id="shelf"></div>
   </section>
@@ -163,6 +190,13 @@ img { -webkit-user-drag: none; }
   <section class="screen" id="memory">
     <div id="tabs"><button class="pill" data-tab="pic">🍎 🍎</button><button class="pill" data-tab="word">🍎 사과</button></div>
     <div id="board"></div>
+  </section>
+
+  <!-- 가게 놀이 -->
+  <section class="screen" id="shop">
+    <div id="guest"><div id="guestFace"></div><div id="order"></div></div>
+    <div id="counter"><div id="basket"></div><button id="giveBtn" aria-label="다 담았어요"><svg viewBox="0 0 100 100"><path d="M24 53L43 72L77 31" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div id="goods"></div>
   </section>
 
   <!-- 한 판 끝: 스티커 -->
@@ -410,7 +444,7 @@ function onTap(el, fn) {
   el.addEventListener('pointercancel', e => { if (e.pointerId === id) id = null; });
 }
 
-/* 한 판: 규칙 찾기·그림자는 5문제, 카드 짝은 판 하나 */
+/* 한 판: 규칙 찾기·그림자·가게 놀이는 5문제, 카드 짝은 판 하나 */
 const ROUND = 5;
 let solved = 0, game = 'pattern';
 function renderDots(n = ROUND) { $('dots').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < solved ? 'on' : ''}"></i>`).join(''); }
@@ -626,6 +660,104 @@ function newMemory(delay = 200) {
   later(() => speak(mAsk()), delay); armIdle(delay);
 }
 
+/* ================= 가게 놀이 ================= */
+// kinds: 주문하는 물건 가짓수, min~max: 가지마다 개수, goods: 진열대 물건 수, pics: 주문을 숫자 대신 그림으로 보여 줌, total: 다 담은 뒤 모두 몇 개인지 물음
+const GLEVEL = {
+  easy1: { kinds: 1, min: 1, max: 3, goods: 2, pics: true },
+  easy2: { kinds: 1, min: 2, max: 5, goods: 3 },
+  hard1: { kinds: 2, min: 1, max: 3, goods: 3, total: true },
+  hard2: { kinds: 2, min: 2, max: 5, goods: 4, total: true },   // 합은 9까지
+};
+const GOODS = [['🍎','사과'],['🍊','귤'],['🍓','딸기'],['🍌','바나나'],['🍉','수박'],['🥕','당근'],['🍞','빵'],['🧀','치즈'],['🥚','달걀'],['🍭','사탕'],['🍦','아이스크림'],['🍅','토마토']];
+const GUESTS = ['🐻', '🐰', '🐱', '🐶', '🐷', '🐼', '🦊', '🐯', '🐸', '🐵'];
+const NATIVE = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+const COUNTER = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];
+const G_ASK = '손님이 말한 만큼 담아 주세요!', G_TOTAL = '몇 개일까요?', BASKET = 10;
+let gq = null, gGuest = '';
+function makeOrder(cfg) {
+  for (;;) {
+    const goods = shuffle(GOODS).slice(0, cfg.goods);
+    const want = goods.slice(0, cfg.kinds).map(g => [g, cfg.min + rand(cfg.max - cfg.min + 1)]);
+    const sum = want.reduce((n, w) => n + w[1], 0);
+    if (sum <= 9) return { goods: shuffle(goods), want, sum, cfg, phase: 'pack' };
+  }
+}
+// 주문을 물건마다 "사과" "세 개!" 차례로 읽으며 말풍선 그림을 튀게 함. 걸리는 시간을 돌려줌
+function sayOrder(delay = 0) {
+  const my = ++seqToken, els = $('order').children;
+  const at = (f, ms) => later(() => { if (my === seqToken) f(); }, delay + ms);
+  gq.want.forEach(([g, n], i) => {
+    at(() => { replay($('guestFace'), 'hop', 450); replay(els[i], 'hop', 450); speak(g[1], 1); }, i * 2100);
+    at(() => speak(COUNTER[n] + ' 개!'), i * 2100 + STEP);
+  });
+  return delay + gq.want.length * 2100;
+}
+const inBasket = w => [...document.querySelectorAll('#basket .got')].filter(e => e.dataset.w === w);
+function newShop(delay = 200) {
+  round++;
+  const q = gq = makeOrder(GLEVEL[mode + sub('shop')]), cfg = q.cfg; let wrongs = 0, misses = 0;
+  const basket = $('basket'), goods = $('goods'), give = $('giveBtn');
+  gGuest = pick(GUESTS.filter(g => g !== gGuest)); $('guestFace').textContent = gGuest;
+  $('order').innerHTML = q.want.map(([g, n]) => `<div class="want">${cfg.pics ? `<span>${g[0].repeat(n)}</span>` : `<span>${g[0]}</span><b>${n}</b>`}</div>`).join('');
+  basket.innerHTML = ''; goods.innerHTML = ''; give.className = '';
+  const unglow = () => $('shop').querySelectorAll('.glow').forEach(e => e.classList.remove('glow'));
+  q.goods.forEach(g => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = g[0]; b.dataset.w = g[1];
+    onTap(b, () => {
+      if (q.phase !== 'pack') return;
+      seqToken++; unglow();
+      if (basket.children.length >= BASKET) { shake(basket); badTone(); return; }
+      const e = document.createElement('div'); e.className = 'got'; e.textContent = g[0]; e.dataset.w = g[1];
+      // 담은 물건을 누르면 도로 꺼냄. 모두 세는 단계에서는 하나씩 셈
+      onTap(e, () => {
+        if (q.phase === 'pack') { seqToken++; unglow(); e.remove(); tick(0); }
+        else if (q.phase === 'total' && !e.classList.contains('on')) {
+          const c = basket.querySelectorAll('.on').length + 1;
+          e.classList.add('on'); e.insertAdjacentHTML('beforeend', `<i>${c}</i>`); tick(c); speak(NATIVE[c], 1);
+        }
+      });
+      basket.appendChild(e);
+      const c = inBasket(g[1]).length; tick(c); speak(NATIVE[c], 1);   // 같은 물건끼리 셈
+    });
+    goods.appendChild(b);
+  });
+  give.onclick = () => {
+    if (q.phase !== 'pack') return;
+    seqToken++; unglow();
+    const diff = q.goods.map(g => [g[1], inBasket(g[1]).length - ((q.want.find(w => w[0] === g) || [0, 0])[1])]).filter(d => d[1]);
+    if (diff.length) {
+      wrongs++; misses++; shake(basket); badTone(); later(() => speak(RETRY), 350);
+      later(() => { if (q.phase === 'pack') armIdle(sayOrder()); }, 1900);
+      // 두 번 틀리면 더 담을 물건이나 뺄 물건을 반짝임
+      if (misses >= 2) later(() => diff.forEach(([w, d]) => d < 0 ? goods.querySelector(`[data-w="${w}"]`).classList.add('glow') : inBasket(w).slice(-d).forEach(e => e.classList.add('glow'))), 700);
+      return;
+    }
+    goodTone(); celebrate($('guestFace')); replay($('guestFace'), 'hop', 450);
+    if (cfg.total) { q.phase = 'wait'; give.className = 'off'; speak(pick(PRAISE)); later(askTotal, 1700); }
+    else finish([]);
+  };
+  function askTotal() {   // 모두 몇 개일까?
+    q.phase = 'total'; misses = 0; goods.innerHTML = '';
+    const near = shuffle([q.sum - 2, q.sum - 1, q.sum + 1, q.sum + 2].filter(n => n > 0 && n <= 10)).slice(0, 2);
+    [q.sum, ...near].sort((a, b) => a - b).forEach(n => {
+      const b = document.createElement('button'); b.className = 'opt num'; b.textContent = n; b.dataset.n = n;
+      onTap(b, () => {
+        if (q.phase !== 'total' || b.classList.contains('wrong')) return;
+        if (n === q.sum) { b.classList.add('right'); goodTone(); celebrate(b); finish([COUNTER[n] + ' 개!']); return; }
+        wrongs++; misses++; b.classList.add('wrong'); shake(b); badTone(); later(() => speak(RETRY), 350);
+        if (misses >= 2) later(() => goods.querySelector(`[data-n="${q.sum}"]`).classList.add('glow'), 700);
+      });
+      goods.appendChild(b);
+    });
+    speak(G_TOTAL); armIdle(1500);
+  }
+  function finish(say) { q.phase = 'end'; later(() => speak([...say, pick(PRAISE)]), 250); grade('shop', wrongs); solvedOne(newShop, 3200); }
+  // 한 판의 첫 손님 때만 놀이 방법을 읽음
+  if (solved === 0) { later(() => speak(G_ASK), delay); delay += 3200; }
+  armIdle(sayOrder(delay));
+}
+onTap($('order'), () => { if (gq.phase === 'pack') armIdle(sayOrder()); });   // 말풍선을 누르면 주문을 다시 읽음
+
 /* ================= 한 판 끝: 스티커 ================= */
 const stickers = [].concat(load('think-stickers', [])).filter(s => STICKERS.includes(s));
 function renderShelf() {
@@ -647,7 +779,8 @@ $('doneHome').onclick = () => show('home');
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
   return ['쉬운 놀이', '어려운 놀이', ...Object.values(SAY), '다음에는 무엇이 올까요?', '빈칸에는 무엇이 들어갈까요?', S_ASK,
-    '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
+    '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', G_ASK, G_TOTAL, '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
+    ...NATIVE.slice(1), ...COUNTER.slice(1).map(c => c + ' 개!'), ...GOODS.map(([, w]) => w),
     ...PSETS.flat().flatMap(([, w]) => [w, w + '!']), ...MEM.map(([, w]) => w + '!'), ...PICS.map(p => p.name + '!')];
 }
 
@@ -656,6 +789,12 @@ function voiceLines() {
 const IDLE = {
   pattern: () => { const ms = playSeq(); return [[...document.querySelectorAll('.opt:not(.wrong)')], ms]; },
   shadow: () => { speak(S_ASK); return [document.querySelector('.piece:not(.gone)'), 0]; },
+  shop: () => {
+    if (gq.phase === 'total') { speak(G_TOTAL); return [document.querySelector('#basket .got:not(.on)') || [...document.querySelectorAll('#goods .opt:not(.wrong)')], 0]; }
+    if (gq.phase !== 'pack') return [null, 0];
+    const need = gq.want.find(([g, n]) => inBasket(g[1]).length < n);   // 덜 담은 물건, 다 담았으면 ✔ 버튼
+    return [need ? document.querySelector(`#goods [data-w="${need[0][1]}"]`) : $('giveBtn'), sayOrder()];
+  },
   memory: () => { speak(mAsk()); return [document.querySelector('.cardm:not(.open)'), 0]; },
 };
 let idleT = null, curScreen = 'home', idleGlow = [];
@@ -672,9 +811,9 @@ function armIdle(after = 0) {   // after: 안내를 읽는 시간
 document.addEventListener('pointerdown', () => { if (IDLE[curScreen] && solved < ROUND) armIdle(); }, true);
 
 /* ================= 화면 전환 ================= */
-const TITLES = { home: '생각 놀이터', pattern: '규칙 찾기', shadow: '그림자 짝 찾기', memory: '카드 짝 맞추기', done: '참 잘했어요!' };
-const SAY = { pattern: TITLES.pattern, shadow: TITLES.shadow, memory: TITLES.memory };   // 첫 화면에서 누르면 읽는 이름
-const START = { pattern: newPattern, shadow: newShadow, memory: newMemory };
+const TITLES = { home: '생각 놀이터', pattern: '규칙 찾기', shadow: '그림자 짝 찾기', memory: '카드 짝 맞추기', shop: '가게 놀이', done: '참 잘했어요!' };
+const SAY = { pattern: TITLES.pattern, shadow: TITLES.shadow, memory: TITLES.memory, shop: TITLES.shop };   // 첫 화면에서 누르면 읽는 이름
+const START = { pattern: newPattern, shadow: newShadow, memory: newMemory, shop: newShop };
 function show(id, intro) {
   round++; seqToken++; VOICE.stop(); clearIdle();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
