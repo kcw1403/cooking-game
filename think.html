@@ -174,7 +174,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=23ae2a06"></script>
+<script src="voice/list.js?v=67eb7225"></script>
 </head>
 <body>
 <header>
@@ -367,9 +367,19 @@ const VOICE = (() => {
   const get = (h, left = 1) => fetch(`voice/${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
       .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .catch(e => { if (!left) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(h, left - 1)); });
+  // 음성마다 녹음 크기가 달라서(가장 큰 것과 작은 것의 차이 11.5dB), 말하는 부분의 크기를 재서 같은 크기로 들리게 할 배율을 구함
+  // 0.05초씩 나눠 가장 큰 곳의 3%(-15dB)보다 작은 조각(무음)은 빼고 평균을 냄. 소리가 찢어지지 않게 가장 높은 곳이 0.95를 넘지 않게 함
+  const LEVEL_TO = .126;     // 맞출 크기 (-18dB)
+  function gainOf(buf) {
+    const x = buf.getChannelData(0), w = Math.round(buf.sampleRate * .05), e = []; let peak = 0;
+    for (let i = 0; i + w <= x.length; i += w) { let s = 0; for (let k = i; k < i + w; k++) { const v = x[k]; s += v * v; if (v > peak) peak = v; else if (-v > peak) peak = -v; } e.push(s / w); }
+    const top = Math.max(...e, 0), on = e.filter(v => v > top * .03); if (!on.length) return 1;
+    return Math.min(LEVEL_TO / Math.sqrt(on.reduce((a, b) => a + b) / on.length), .95 / peak, 3);
+  }
   function load(h) {
     return bufs[h] = bufs[h] || get(h)
       .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
+      .then(buf => ({ buf, gain: gainOf(buf) }))
       .catch(e => { delete bufs[h]; throw e; });
   }
   function stop() {
@@ -391,13 +401,14 @@ const VOICE = (() => {
       const next = () => {
         if (my !== token) return;
         if (i >= bs.length) { src = null; onend(); return; }
-        src = ctx.createBufferSource(); src.buffer = bs[i++]; src.connect(ctx.destination);
+        const { buf, gain } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
+        src = ctx.createBufferSource(); src.buffer = buf; src.connect(g);
         src.onended = next; src.start();
       };
       next();
     }).catch(() => { if (my === token) onend(); });
   }
-  return { play, stop, heard, hash, norm };
+  return { play, stop, heard, hash, norm, gainOf };
 })();
 
 /* ---------- 소리 ---------- */

@@ -335,7 +335,7 @@ img { -webkit-user-drag: none; }
 
 <div id="banner"></div>
 
-<script src="voice/list.js?v=23ae2a06"></script>
+<script src="voice/list.js?v=67eb7225"></script>
 <script>
 /* ================= 한글 데이터 ================= */
 const CHO  = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -588,9 +588,19 @@ const VOICE = (() => {
   const get = (h, left = 1) => fetch(`voice/${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
       .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .catch(e => { if (!left) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(h, left - 1)); });
+  // 음성마다 녹음 크기가 달라서(가장 큰 것과 작은 것의 차이 11.5dB), 말하는 부분의 크기를 재서 같은 크기로 들리게 할 배율을 구함
+  // 0.05초씩 나눠 가장 큰 곳의 3%(-15dB)보다 작은 조각(무음)은 빼고 평균을 냄. 소리가 찢어지지 않게 가장 높은 곳이 0.95를 넘지 않게 함
+  const LEVEL_TO = .126;     // 맞출 크기 (-18dB)
+  function gainOf(buf) {
+    const x = buf.getChannelData(0), w = Math.round(buf.sampleRate * .05), e = []; let peak = 0;
+    for (let i = 0; i + w <= x.length; i += w) { let s = 0; for (let k = i; k < i + w; k++) { const v = x[k]; s += v * v; if (v > peak) peak = v; else if (-v > peak) peak = -v; } e.push(s / w); }
+    const top = Math.max(...e, 0), on = e.filter(v => v > top * .03); if (!on.length) return 1;
+    return Math.min(LEVEL_TO / Math.sqrt(on.reduce((a, b) => a + b) / on.length), .95 / peak, 3);
+  }
   function load(h) {
     return bufs[h] = bufs[h] || get(h)
       .then(ab => new Promise((ok, no) => ctx.decodeAudioData(ab, ok, no)))
+      .then(buf => ({ buf, gain: gainOf(buf) }))
       .catch(e => { delete bufs[h]; throw e; });
   }
   function stop() {
@@ -612,13 +622,14 @@ const VOICE = (() => {
       const next = () => {
         if (my !== token) return;
         if (i >= bs.length) { src = null; onend(); return; }
-        src = ctx.createBufferSource(); src.buffer = bs[i++]; src.connect(ctx.destination);
+        const { buf, gain } = bs[i++], g = ctx.createGain(); g.gain.value = gain; g.connect(ctx.destination);
+        src = ctx.createBufferSource(); src.buffer = buf; src.connect(g);
         src.onended = next; src.start();
       };
       next();
     }).catch(() => { if (my === token) onend(); });
   }
-  return { play, stop, heard, hash, norm };
+  return { play, stop, heard, hash, norm, gainOf };
 })();
 
 // text: 문장 하나 또는 이어 읽을 문장 배열 (예: [낱말, 칭찬])
@@ -778,7 +789,7 @@ function updateFree(silent) {
     big.textContent = s;
     f.innerHTML = freeMsg || `<span class="c">${c}</span> + <span class="v">${v}</span>` +
       (j ? ` + <span class="b">${j}</span>` : '') + ` = ${s}` + (j ? '' : ' · 자음을 또 누르면 받침');
-    say = freeMsg || s;
+    say = freeMsg || sylSay(c, v, j || '');
   } else if (c) {
     big.innerHTML = `<span class="c">${c}</span>`; f.textContent = CONS_NAME[c] + ' · 이제 모음을 눌러요';
     say = CONS_NAME[c];
@@ -1425,13 +1436,16 @@ function applyMode() {
 /* ================= 음성 문장 목록 ================= */
 // 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
-// 글자 만들기(마음대로)의 받침 있는 글자는 만 개가 넘어서 넣지 않습니다. mp3가 없는 글자는 sylSay()가 '가, 니은'처럼 나눠 읽습니다.
+// 글자 만들기(마음대로)의 받침 있는 글자는 만 개가 넘어서 자주 쓰는 글자(BATCHIM)만 넣습니다. mp3가 없는 글자는 sylSay()가 '가, 니은'처럼 나눠 읽습니다.
+// BATCHIM: 낱말 빈도로 고른 글자 가운데 MeloTTS 발음이 또렷한 것만. 한 글자 음성은 흐린 것이 많아, 늘릴 때는 발음을 꼭 확인합니다.
+const BATCHIM = '각간갈갔강건걸것겠결겸곤곧골곳관광국군굴궁권균글금긴김깊깐꼭꿀꿈꿍끌끔끝난날남납낸냈냥널넘넣년논놀놈농높놓는늘능늦닉닌님단담던됐된됨득든듣들등딱땅떡떤떨뜻란랜램략량런럴럼렉렌롯률른를링막만많맘맞맥맨먼멀멋면명몇목몸못묻뭘민밀및반밤백뱀범법벤벽변병본볼봉봤분불붙빈빛뿐살삶삼색생설섬성센션속솔솜송순술숨쉽습슷승식신실심십싱싶쌀쓸씀씩악않알암앙앞액앤약언엄업없엇엔엘염영온올완왔왕욕용울웃월웹육윤율윷은음응일잃있작잔잘잠잡잼적절점접정젠졌존졸좀종좋준줄중즉즐진질짐집짓짝짱쪽착찬참창찾천철첫청쳤촌총춘출춤충측친칠침칭칼캠컨컬컴콘콜콩쿵큰클큼킹탁탄탈탐탑턴털텐텔템통특튼틀틴팀팅팔팬편평폭폰퐁풀품풍핀핑한할함합항핵했향헌혁현혈혼홀홈홍확환황훈흔흙흥힘';
 function voiceLines() {
   const L = [...PRAISE, '다시 해 볼까요?', '아기 모드', '언니 형 모드'];
   const consKeys = Object.keys(CONS_NAME);                       // 기본 자음 + 쌍자음
   const names = [...consKeys.map(c => CONS_NAME[c]), ...JUNG.map(jamoSay)];
   names.forEach(n => L.push(n, `${n}${josa(n)} 찾아 볼까요?`));   // 자모 이름, 낱말 만들기 도움말
   consKeys.filter(c => !JONG.includes(c)).forEach(c => L.push(`${c}${josa(CONS_NAME[c]) === '을' ? '은' : '는'} 받침이 될 수 없어요`));
+  L.push(...BATCHIM);                                            // 자주 쓰는 받침 글자 (마음대로 만들기)
   CHO.forEach(c => JUNG.forEach(v => L.push(syl(c, v))));        // 받침 없는 글자 (듣고 고르기, 따라 쓰기, 마음대로 만들기)
   WORDS.forEach(([, w]) => L.push(w, `${w}!`, `${eunNeun(w)} 어디 있을까요?`, ...w));   // 낱말, 칭찬 앞 낱말, 듣고 그림 찾기, 낱말의 글자
   return L;
