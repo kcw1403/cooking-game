@@ -32,7 +32,7 @@
 |---|---|
 | `index.html` | 놀이 선택 화면 |
 | `cooking.html` | 요리 놀이 7종 (`RECIPES` 객체에 요리별 단계 정의). 마지막 단계에 오는 동물 손님 그림(`ANIMAL` 안의 `CHAR`, `guestSVG`)은 `icecream.html`에서 복사한 것이라, 한쪽을 고치면 다른 쪽도 함께 고친다 |
-| `hangul.html` | 한글 놀이터 (아기 모드 / 언니·형 모드) |
+| `hangul.html` | 한글 놀이터 (아기 모드 / 언니·형 모드). 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
 | `numbers.html` | 숫자 놀이터 (1~5 / 1~10) |
 | `coloring.html` | 색칠 놀이 (아기 모드 12색 톡 채우기 / 언니·형 모드 24색 문질러 칠하기, 내 그림책). 그림 144장(18개 카테고리 × 8장, 한 장에 5칸 이상)은 `PICS` 배열(칸 `regions`, 눈·입 `details`, 카테고리 `cat`), 카테고리는 `CATS`, 색은 `COLORS`(크레용을 누르면 `tintsOf`로 연한 색~진한 색 7칸 바) |
 | `think.html` | 생각 놀이터 (규칙 찾기, 그림자 짝 찾기, 카드 짝 맞추기, 가게 놀이, 분류하기). 난이도는 `mode`(easy/hard)와 자동 단계 `sub()`, 단계별 설정은 `PLEVEL`·`SLEVEL`·`MLEVEL`·`GLEVEL`·`CLEVEL`. 그림자 그림 24장은 `coloring.html`의 `PICS`를 복사한 것이라, 원본 그림을 고치면 여기도 함께 고친다 |
