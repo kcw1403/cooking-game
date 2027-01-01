@@ -104,6 +104,9 @@ let options = {};
   const all = fs.readdirSync(RAW).filter(f => /\.(png|jpe?g|webp)$/i.test(f)).sort(), good = all.filter(f => /^(char|item|icon|bg)-[a-z0-9]+(-[a-z0-9]+)*$/.test(path.parse(f).name));
   all.filter(f => !good.includes(f)).forEach(f => console.log(`✘ ${f}: 이름을 <종류>-<영어 이름>으로 바꿔 주세요 (예: char-rabbit.png, item-strawberry.png)`));
   const names = good.map(f => path.parse(f).name), twice = names.filter((n, i) => names.indexOf(n) !== i); if (twice.length) throw new Error('같은 이름의 원본이 둘 있습니다: ' + twice.join(', '));
+  // 출처: SOURCES.md의 표에 이름과 라이선스가 있는지 확인
+  const sf = path.join(RAW, 'SOURCES.md'), rows = (fs.existsSync(sf) ? fs.readFileSync(sf, 'utf8') : '').split('\n').filter(l => l.startsWith('|')).map(l => l.split('|').slice(1, -1).map(c => c.trim().replace(/`/g, '')));
+  const noSource = names.filter(n => !rows.some(r => r[0] === n && r[1] && r[3]));
   let bad = all.length - good.length, did = 0, skipped = 0;
   for (const f of good) {
     const name = path.parse(f).name, dst = path.join(OUT, name + '.webp'), newest = Math.max(fs.statSync(path.join(RAW, f)).mtimeMs, fs.existsSync(of) ? fs.statSync(of).mtimeMs : 0);
@@ -116,5 +119,6 @@ let options = {};
   for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.webp')).sort()) { const n = path.parse(f).name, m = await sharp(path.join(OUT, f)).metadata(); list[n] = { type: n.split('-')[0], w: m.width, h: m.height, alt: n.startsWith('bg-') ? 'jpg' : 'png' }; }
   fs.writeFileSync(path.join(OUT, 'manifest.js'), `// scripts/process-assets.js가 만듭니다. 직접 고치지 않습니다.\nwindow.ASSETS = ${JSON.stringify(list, null, 2)};\n`);
   console.log(all.length ? `끝: 만듦 ${did}, 그대로 ${skipped}, 문제 ${bad} / 목록 ${Object.keys(list).length}개` : `assets/raw/에 그림이 없습니다. 이미지 AI로 만든 그림을 char-rabbit.png 같은 이름으로 넣고 다시 실행합니다.`);
-  if (bad) process.exitCode = 1;
+  if (noSource.length) console.log(`⚠ 출처나 라이선스가 없습니다: ${noSource.join(', ')}\n  assets/raw/SOURCES.md에 적기 전에는 커밋하지 않습니다.`);
+  if (bad || noSource.length) process.exitCode = 1;
 })().catch(e => { console.error('✘ ' + e.message); process.exit(1); });
