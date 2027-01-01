@@ -14,6 +14,7 @@
     --c1: #ff7f6e; --c2: #3dbb93; --c3: #5b9dff; --c4: #ffb340;
     --cons: #ffe2dc; --vow: #dcecff; --card: #ffffff;
     --k: min(11vw, 10vh, 110px);
+    --tap: clamp(48px, calc(min(1vw, 1vh) * 10.5), 92px); --head: calc(var(--tap) + 16px);   /* 누르는 것의 가장 작은 크기: 아이패드에서 80px */
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
@@ -26,16 +27,16 @@
   button { font-family: inherit; color: var(--ink); cursor: pointer; }
 
   header {
-    height: 72px; display: flex; align-items: center; gap: 12px;
+    height: calc(var(--head) + env(safe-area-inset-top)); display: flex; align-items: center; gap: 12px;
     padding: 0 18px; padding-top: env(safe-area-inset-top);
   }
   #homeBtn {
-    font-size: 30px; width: 56px; height: 56px; border: none; border-radius: 16px;
+    font-size: calc(var(--tap) * .52); width: var(--tap); height: var(--tap); flex: none; border: none; border-radius: 22px;
     background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1);
   }  #title { font-size: 30px; font-weight: 800; flex: 1; }
   #starBox { font-size: 26px; font-weight: 800; background: var(--card); padding: 8px 16px; border-radius: 30px; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
 
-  main { height: calc(100% - 72px - env(safe-area-inset-top)); }
+  main { height: calc(100% - var(--head) - env(safe-area-inset-top)); }
   .screen {
     display: none; height: 100%; padding: 8px 20px 20px;
     flex-direction: column; align-items: center; gap: 14px; overflow-y: auto;
@@ -50,19 +51,20 @@
     font-size: clamp(22px, 3.6vw, 36px); font-weight: 800; color: #fff;
     box-shadow: 0 8px 0 rgba(0,0,0,.15);
   }
+  .menu button { word-break: keep-all; }   /* '듣고 그림 찾/기'처럼 낱말 가운데서 줄이 바뀌지 않게 */
   .menu button span { font-size: clamp(50px, 9vw, 96px); }
   .menu button:active, .key:active, .opt:active, .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
 
   /* ---------- 공통 ---------- */
   .tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .tab {
-    border: none; border-radius: 30px; padding: 10px 22px; font-size: 22px; font-weight: 800;
+    border: none; border-radius: 30px; padding: 6px 22px; min-height: var(--tap); min-width: var(--tap); font-size: 22px; font-weight: 800;
     background: #efe3d3; color: var(--muted);
   }
   .tab.on { background: var(--ink); color: #fff; }
   .btn {
     border: none; border-radius: 20px; padding: 12px 22px; font-size: 24px; font-weight: 800;
-    background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.12); min-width: 72px;
+    background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.12); min-width: var(--tap); min-height: var(--tap);
   }
   .btn.big { font-size: 40px; padding: 10px 28px; }
   .row { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
@@ -88,21 +90,28 @@
   .key.sel { outline: 5px solid var(--c1); outline-offset: -5px; }
   .key.vow.sel { outline-color: var(--c3); }
   .b { color: var(--c2); }
-  #compose { --k: min(calc((100vw - 120px) / 11), 9vh, 88px); gap: 10px; }
-  #compose .display { height: min(26vh, 220px); }
-  #compose .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: calc(var(--k) * 10 + 72px); }
-  #compose .keys.vow { max-width: none; flex-wrap: nowrap; }
-  @media (orientation: portrait) {   /* 세로 화면: 줄을 늘리고 버튼을 크게 */
-    #compose { --k: min(calc((100vw - 88px) / 7), 8.5vh, 88px); }
-    #compose .keys { max-width: calc(var(--k) * 7 + 48px); }
-    #compose .keys.vow { flex-wrap: wrap; max-width: calc(var(--k) * 6 + 40px); }
+  /* 글자 만들기: 가로 화면은 왼쪽에 낱말·버튼, 오른쪽에 글자판. 세로 화면은 위에서 아래로 */
+  #compose { --side: clamp(230px, 33vw, 380px); --k: min(calc((100vw - var(--side) - 128px) / 7), calc((100vh - var(--head) - var(--tap) - 96px) / 5), 110px); flex-direction: row; justify-content: center; align-items: center; gap: 24px; }
+  .cmpL, .cmpR { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .cmpL { width: var(--side); flex: none; }
+  .cmpL .tabs { flex-wrap: nowrap; width: 100%; } .cmpL .tab { flex: 1; padding: 4px 8px; font-size: clamp(15px, 2vw, 20px); word-break: keep-all; }
+  .cmpL .display { width: 100%; height: min(38vh, 320px); text-align: center; }
+  .cmpL .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; } .cmpL .ctl .btn { padding: 4px 8px; font-size: clamp(16px, 2.1vw, 22px); }
+  #compose .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: calc(var(--k) * 7 + 50px); }
+  @media (orientation: portrait) {
+    #compose { --k: min(calc((100vw - 92px) / 7), 8vh, 100px); flex-direction: column; justify-content: flex-start; gap: 10px; }
+    .cmpL, .cmpR { display: contents; }
+    .cmpL .tabs, .cmpL .display, .cmpL .ctl { width: min(92vw, 700px); } .cmpL .display { height: min(18vh, 210px); } #compose #mPic { font-size: min(8.5vh, 100px); } #compose #bigChar { font-size: min(10vh, 120px); }
+    .cmpR > * { order: 1; } .cmpL .ctl { order: 2; grid-template-columns: repeat(4, 1fr); } #compose #freeCtl { grid-template-columns: 1fr 1fr; }
+    #compose .keys.vow { max-width: calc(var(--k) * 6 + 42px); }
   }
   .key.dbl { background: #ffc9bd; }
-  .key.hint { animation: glow .7s infinite alternate; }
+  .key.hint, .glow { animation: glow .7s infinite alternate; } .keys.glow { border-radius: 24px; }
   @keyframes glow { from { box-shadow: 0 0 0 0 #ffd54a; } to { box-shadow: 0 0 0 8px #ffd54a; } }
-  .vtabs .tab { font-size: 18px; padding: 6px 16px; }
+  .vtabs .tab { font-size: 20px; padding: 4px 20px; }
   #missionBox { gap: 6px; padding: 8px 14px; }
   #mTop { display: flex; align-items: center; gap: 18px; }
+  @media (orientation: landscape) { #mTop { flex-direction: column; gap: 4px; } }
   #mPic { font-size: min(12vh, 100px); line-height: 1.05; }
   #mWord { font-weight: 800; letter-spacing: 2px; color: #cbbba8; white-space: nowrap; }
   #mWord .done { color: var(--c2); }
@@ -119,6 +128,8 @@
   .stars { font-size: 30px; min-height: 40px; letter-spacing: 2px; }
   .ask { font-size: 24px; font-weight: 700; color: var(--muted); }
   .opts { display: grid; grid-template-columns: repeat(2, auto); gap: 18px; }
+  /* 가로 화면: 보기를 한 줄로 */
+  @media (orientation: landscape) { #quizOpts { grid-template-columns: none; grid-auto-flow: column; } #quizOpts .opt { --s: min(21vw, 34vh, 240px); } }
   .opts.three { grid-template-columns: repeat(3, auto); }
   .opt {
     --s: min(28vw, 25vh, 210px);
@@ -133,14 +144,20 @@
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-12px)} 75%{transform:translateX(12px)} }
   #pic { font-size: min(22vh, 180px); line-height: 1.1; }
   .dpic { width: 1.45em; height: 1em; vertical-align: middle; }
-  .cats .tab { font-size: 18px; padding: 8px 14px; }
+  .cats { gap: 8px; } .cats .tab { font-size: 18px; padding: 4px 12px; }
   #noBatchim.on, #mNoB.on { background: var(--c2); }
 
   /* ---------- 따라 쓰기 ---------- */
   #traceWrap { position: relative; background: var(--card); border-radius: 28px; box-shadow: 0 6px 0 rgba(0,0,0,.08); flex-shrink: 0; }
   #traceWrap canvas { position: absolute; left: 0; top: 0; border-radius: 28px; }
   #drawLayer { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-  .color { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  /* 가로 화면은 글자판 오른쪽에, 세로 화면은 아래에 버튼을 모음 */
+  #trace { flex-direction: row; justify-content: center; align-items: center; gap: 24px; }
+  #traceSide { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
+  #traceSide .btn { padding: 4px 16px; font-size: clamp(16px, 2.2vw, 22px); } #traceSide .row { gap: 12px; }
+  #colors { display: grid; grid-template-columns: repeat(3, auto); gap: 12px; }
+  @media (orientation: portrait) { #trace { flex-direction: column; } #traceSide { flex-flow: row wrap; justify-content: center; width: min(94vw, 760px); } #colors { grid-template-columns: repeat(6, auto); gap: 8px; } }
+  .color { width: var(--tap); height: var(--tap); border-radius: 50%; border: 7px solid #fff; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
   .color.on { border-color: var(--ink); }
 
   /* ---------- 단어 카드 ---------- */
@@ -178,7 +195,7 @@
   @media (orientation: portrait) { .menu { grid-template-columns: repeat(2, 1fr); } }
 
   /* ---------- 아기 모드: 놀이 2가지, 보기 2개, 탭·칩 숨김, 버튼 크게 ---------- */
-  #modeBtn { font-size: 22px; padding: 10px 22px; border-radius: 30px; }
+  #modeBtn { font-size: 24px; padding: 6px 26px; border-radius: 30px; }
   body.baby .menu [data-go="compose"], body.baby .menu [data-go="trace"] { display: none; }
   body.baby .menu button { min-height: min(52vh, 420px); font-size: clamp(28px, 4.4vw, 44px); }
   body.baby .menu button span { font-size: clamp(80px, 13vw, 140px); }
@@ -188,6 +205,15 @@
   body.baby #quiz { justify-content: center; gap: 24px; }
   body.baby #words { justify-content: center; }
   body.baby #cardPrev, body.baby #cardNext { font-size: 40px; padding: 14px 34px; }
+
+  /* 그림 단어(언니·형 모드) 가로 화면: 왼쪽에 고르는 버튼, 오른쪽에 카드 */
+  @media (orientation: landscape) {
+    body:not(.baby) #words.active { display: grid; grid-template-columns: min(34vw, 380px) 1fr; grid-template-rows: auto 1fr auto; gap: 12px 20px; }
+    body:not(.baby) #wordTabs { grid-area: 1 / 1; align-self: start; } body:not(.baby) #catTabs { grid-area: 2 / 1 / 4 / 2; align-content: start; display: grid; grid-template-columns: 1fr 1fr; }
+    #words #wordTabs .tab { padding: 4px 14px; font-size: clamp(15px, 2vw, 20px); } #words #wordTabs { gap: 8px; }
+    body:not(.baby) #wordCard { grid-area: 1 / 2 / 3 / 3; align-self: center; justify-self: center; width: min(100%, 520px); } body:not(.baby) #cardMode .row { grid-area: 3 / 2; }
+    body:not(.baby) #matchMode { grid-area: 1 / 2 / 4 / 3; justify-content: center; } body:not(.baby) #matchOpts .opt { --s: min(18vw, 30vh, 210px); }
+  }
 
   /* ---------- 칭찬 효과 ---------- */
   .fx { position: fixed; pointer-events: none; font-size: 44px; animation: pop 1.2s ease-out forwards; z-index: 50; }
@@ -229,6 +255,7 @@ img { -webkit-user-drag: none; }
 
   <!-- 글자 만들기 -->
   <section class="screen" id="compose">
+    <div class="cmpL">
     <div class="tabs" id="cmpModes">
       <button class="tab on" data-m="mission">🎯 낱말 만들기</button>
       <button class="tab" data-m="free">🧩 마음대로 만들기</button>
@@ -241,21 +268,24 @@ img { -webkit-user-drag: none; }
       <div id="bigChar">?</div>
       <div id="formula">자음과 모음을 눌러 보세요</div>
     </div>
+    <div class="ctl" id="missionCtl">
+      <button class="btn" id="mCat">📚 전체 ▸</button>
+      <button class="tab" id="mNoB">받침 없는 낱말만</button>
+      <button class="btn" id="mSay">🔊</button>
+      <button class="btn" id="mSkip">⏭️</button>
+    </div>
+    <div class="ctl" id="freeCtl" style="display:none">
+      <button class="btn" id="composeBack">⬅️ 지우기</button>
+      <button class="btn" id="composeClear">🔄 다시</button>
+    </div>
+    </div>
+    <div class="cmpR">
     <div class="keys cons" id="consKeys"></div>
     <div class="tabs vtabs" id="vowTabs">
       <button class="tab on" data-g="0">기본 모음</button>
       <button class="tab" data-g="1">더 많은 모음</button>
     </div>
     <div class="keys vow" id="vowKeys"></div>
-    <div class="row" id="missionCtl">
-      <button class="btn" id="mCat">📚 전체 ▸</button>
-      <button class="tab" id="mNoB">받침 없는 낱말만</button>
-      <button class="btn" id="mSay">🔊</button>
-      <button class="btn" id="mSkip">⏭️</button>
-    </div>
-    <div class="row" id="freeCtl" style="display:none">
-      <button class="btn" id="composeBack">⬅️ 지우기</button>
-      <button class="btn" id="composeClear">🔄 다시</button>
     </div>
   </section>
 
@@ -274,26 +304,30 @@ img { -webkit-user-drag: none; }
 
   <!-- 따라 쓰기 -->
   <section class="screen" id="trace">
+    <div id="traceWrap">
+      <canvas id="guideLayer"></canvas>
+      <canvas id="drawLayer"></canvas>
+    </div>
+    <div id="traceSide">
     <div class="tabs" id="traceTabs">
       <button class="tab on" data-set="cons">자음</button>
       <button class="tab" data-set="vow">모음</button>
       <button class="tab" data-set="syl">글자</button>
     </div>
-    <div id="traceWrap">
-      <canvas id="guideLayer"></canvas>
-      <canvas id="drawLayer"></canvas>
-    </div>
     <div class="row">
       <button class="btn" id="tracePrev">◀</button>
       <button class="btn" id="traceSay">🔊</button>
+      <button class="btn" id="traceNext">▶</button>
+    </div>
+    <div class="row">
       <button class="btn" id="traceClear">🔄 처음부터</button>
       <button class="btn" id="traceDone">⏭️ 건너뛰기</button>
-      <button class="btn" id="traceNext">▶</button>
     </div>
     <div class="row">
       <button class="btn" id="traceShow">✋ 순서 보기</button>
       <button class="btn" id="traceHint">🔢 번호 끄기</button>
-      <div class="row" id="colors"></div>
+    </div>
+    <div id="colors"></div>
     </div>
   </section>
 
@@ -696,6 +730,7 @@ function show(id) {
   if (id === 'trace') { resizeTrace(); startLetter(); }
   if (id === 'words') { wordMode === 'card' ? showCard() : newMatch(); }
   if (id === 'listenpic') newListenPic();
+  resetIdle();
 }
 /* 🏠: 놀이 화면에서는 한글 놀이터 첫 화면으로, 첫 화면에서는 놀이 선택 화면으로 */
 $('homeBtn').onclick = () => {
@@ -761,9 +796,9 @@ function setCmpMode(m) {
   setTabs($('cmpModes'), $('cmpModes').querySelector(`[data-m="${m}"]`));
   const mis = m === 'mission';
   $('missionBox').style.display = mis ? 'flex' : 'none';
-  $('missionCtl').style.display = mis ? 'flex' : 'none';
+  $('missionCtl').style.display = mis ? 'grid' : 'none';
   $('composeDisplay').style.display = mis ? 'none' : 'flex';
-  $('freeCtl').style.display = mis ? 'none' : 'flex';
+  $('freeCtl').style.display = mis ? 'none' : 'grid';
   clearHint();
   if (mis) newMission(); else updateFree(true);
 }
@@ -833,13 +868,13 @@ function syncVGroup() {          // 찾아야 할 모음이 있는 모음 탭을
   if (n && isVow(n)) { const g = VOWS.includes(n) ? 0 : 1; if (g !== vGroup) setVGroup(g); }
 }
 function renderMission() {
-  const n = ms.syls.length, wbox = Math.min(innerWidth * .9, 620) - 30;
-  const picW = Math.min(innerHeight * .12, 100) * 1.5;
+  const n = ms.syls.length, land = innerWidth > innerHeight, wbox = ($('missionBox').clientWidth || 300) - 30;   // 가로 화면은 그림 아래에 낱말
+  const picW = land ? 0 : Math.min(innerHeight * .12, 100) * 1.5;
   $('mPic').innerHTML = picHTML(ms.pic);
   const wEl = $('mWord');
   wEl.style.fontSize = Math.min(56, innerHeight * .07, (wbox - picW - 20) / n) + 'px';
   wEl.innerHTML = ms.syls.map((s, i) => `<span class="${i < ms.si ? 'done' : i === ms.si ? 'cur' : ''}">${s}</span>`).join('');
-  const sl = Math.min(90, innerHeight * .1, (wbox - (n - 1) * 8) / n);
+  const sl = Math.min(90, innerHeight * (land ? .1 : .065), (wbox - (n - 1) * 8) / n);
   $('mSlots').innerHTML = ms.syls.map((s, i) =>
     `<div class="slot ${i < ms.si ? 'done' : i === ms.si ? 'cur' : ''}" style="width:${sl}px;height:${sl}px;font-size:${sl * .7}px">${partialSyl(ms.built[i])}</div>`).join('');
 }
@@ -881,6 +916,31 @@ $('mNoB').onclick = () => { ms.noB = !ms.noB; $('mNoB').classList.toggle('on', m
 $('mSay').onclick = () => speak(ms.word);
 $('mSkip').onclick = newMission;
 setVGroup(0);
+
+/* ================= 반응이 없을 때 안내 =================
+   8초 동안 아무것도 누르지 않으면 다시 말하고 누를 곳을 반짝이게 합니다. 그 뒤 12초마다 반복 (듣고 그림 찾기는 lpResetIdle) */
+const IDLE = {
+  compose: () => {
+    if (cmpMode === 'free') return free.c ? (free.v ? [] : [$('vowKeys')]) : [$('consKeys')];
+    if (ms.lock) return [];
+    speak(ms.word); syncVGroup(); return [document.querySelector(`#compose .key[data-j="${needNow()}"]`)];
+  },
+  quiz: () => { if (!quizQ || quizState.locked) return []; speak(quizQ.say); return [$('quizSay')]; },
+  trace: () => { speak(jamoOrSyl(TRACE_SETS[traceSet][traceIdx])); return [$('traceShow')]; },
+  words: () => {
+    if (wordMode !== 'card') return matchState.locked ? [] : [...document.querySelectorAll('#matchOpts .opt:not(.wrong)')];
+    speak(wordOrder[wordIdx][1]); return [$('cardNext')];
+  },
+};
+let idleT = null;
+function clearGlow() { document.querySelectorAll('.glow').forEach(e => e.classList.remove('glow')); }
+function resetIdle() {
+  clearTimeout(idleT); clearGlow();
+  const scr = document.querySelector('.screen.active'); if (!scr || !IDLE[scr.id]) return;
+  const fire = () => { clearGlow(); IDLE[scr.id]().filter(Boolean).forEach(e => e.classList.add('glow')); idleT = setTimeout(fire, 12000); };
+  idleT = setTimeout(fire, 8000);
+}
+document.addEventListener('pointerdown', resetIdle, true);
 
 /* ================= 공통: 고르기 문제 ================= */
 // q = { answer, options[], say(optional), wordStyle }
@@ -973,8 +1033,9 @@ const gctx = guide.getContext('2d'), dctx = draw.getContext('2d');
 
 function resizeTrace() {
   const scr = $('trace');
-  const availW = scr.clientWidth - 40;
-  const availH = scr.clientHeight - 245;
+  const side = $('traceSide'), land = innerWidth > innerHeight;   // 가로: 버튼이 오른쪽, 세로: 아래
+  const availW = scr.clientWidth - 40 - (land ? side.offsetWidth + 24 : 0);
+  const availH = scr.clientHeight - 30 - (land ? 0 : side.offsetHeight + 24);
   traceSize = Math.max(200, Math.min(availW, availH, 620));
   const dpr = window.devicePixelRatio || 1;
   $('traceWrap').style.width = $('traceWrap').style.height = traceSize + 'px';

@@ -13,7 +13,7 @@
     --u: min(1vw, 1vh);
     --bg: #fff5fa; --ink: #4a2d42; --card: #fff;
     --c1: #ff7fb0; --c2: #7a8cf0; --c3: #ff9f4a; --c4: #2fb98a; --c5: #a06be0;
-    --head: calc(var(--u) * 10);
+    --head: calc(var(--u) * 11.8);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
@@ -25,7 +25,7 @@
   button { font-family: inherit; color: var(--ink); cursor: pointer; border: none; padding: 0; }
 
   header { height: calc(var(--head) + env(safe-area-inset-top)); display: flex; align-items: center; gap: calc(var(--u) * 1.6); padding: env(safe-area-inset-top) calc(var(--u) * 2.4) 0; }
-  #homeBtn { font-size: calc(var(--u) * 4); width: calc(var(--u) * 7.6); height: calc(var(--u) * 7.6); border-radius: calc(var(--u) * 2.2); background: var(--card); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.1); }
+  #homeBtn { flex: none; font-size: calc(var(--u) * 5.4); width: calc(var(--u) * 10.5); height: calc(var(--u) * 10.5); border-radius: calc(var(--u) * 2.2); background: var(--card); box-shadow: 0 calc(var(--u) * .5) 0 rgba(0,0,0,.1); }
   #homeBtn:active { transform: translateY(calc(var(--u) * .4)); box-shadow: none; }
   #title { font-size: calc(var(--u) * 4); font-weight: 800; flex: 1; }
   /* 한 판에서 몇 문제를 풀었는지 보여 주는 점 */
@@ -38,7 +38,7 @@
   .screen.active { display: flex; }
 
   /* ---------- 첫 화면 ---------- */
-  .pill { font-size: calc(var(--u) * 3.2); font-weight: 800; padding: calc(var(--u) * 1.6) calc(var(--u) * 4); border-radius: calc(var(--u) * 5); background: var(--card); box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.1); }
+  .pill { min-height: calc(var(--u) * 10.5); font-size: calc(var(--u) * 3.4); font-weight: 800; padding: calc(var(--u) * 1.6) calc(var(--u) * 4); border-radius: calc(var(--u) * 5); background: var(--card); box-shadow: 0 calc(var(--u) * .6) 0 rgba(0,0,0,.1); }
   .menu { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 3.5); width: min(calc(var(--u) * 127), 98vw); }
   .menu button {
     width: min(calc(var(--u) * 40), 29vw); height: calc(var(--u) * 26); border-radius: calc(var(--u) * 5); color: #fff;

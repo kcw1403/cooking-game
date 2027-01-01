@@ -19,14 +19,14 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-ac
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
 
 /* 상단 진행 표시 */
-#topbar{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--u)*1.5);padding:calc(var(--u)*1.4) calc(var(--u)*2);min-height:calc(var(--u)*10);}
+#topbar{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--u)*1.5);padding:calc(var(--u)*.6) calc(var(--u)*2);min-height:calc(var(--u)*10);}
 #progress{flex:1;display:flex;justify-content:center;gap:calc(var(--u)*1);}
 .pdot{width:calc(var(--u)*6.5);height:calc(var(--u)*6.5);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
   font-size:calc(var(--u)*3.6);opacity:.4;border:calc(var(--u)*.5) solid transparent;transition:.3s;}
 .pdot.cur{opacity:1;border-color:var(--accent);transform:scale(1.15);}
 .pdot.done{opacity:1;background:#d4f3cf;}
-#home{position:relative;flex:0 0 auto;width:calc(var(--u)*7.5);height:calc(var(--u)*7.5);border-radius:50%;background:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*4);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) rgba(0,0,0,.12);}
+#home{position:relative;flex:0 0 auto;width:calc(var(--u)*10.5);height:calc(var(--u)*10.5);border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*5.4);box-shadow:0 calc(var(--u)*.4) calc(var(--u)*1) rgba(0,0,0,.12);}
 #home:active{transform:translateY(calc(var(--u)*.4));box-shadow:none;}
 
 /* 무대 */
@@ -120,6 +120,7 @@ img.fe{width:1em;height:1em;display:inline-block;vertical-align:-.12em;pointer-e
 .cutline.gone{display:none;}
 @keyframes blink{50%{opacity:.35}}
 .drag{z-index:10;}
+.hitpad{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}   /* 가늘거나 얇은 것의 눌리는 범위만 넓힘 (보이지 않음) */
 .drag.dragging{z-index:30;filter:drop-shadow(0 calc(var(--u)*1.5) calc(var(--u)*1) rgba(0,0,0,.25));}
 .locked{opacity:.35;filter:grayscale(.6);}
 .paintcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
@@ -679,7 +680,13 @@ function squeezeBottle(bt,targetPt,color,then){
   later(()=>{bt.busy=false;},1320);
 }
 // 끌어다 놓기 (목표 근처에만 놓아도 성공)
+// 가늘거나 얇은 그림도 손가락으로 잡기 쉽게, 눌리는 범위를 가로·세로 10.5u(아이패드 80px) 이상으로 넓힘. 그림 크기는 그대로
+function hitpad(elm){
+  const t=U()*10.5,w=elm.offsetWidth,h=elm.offsetHeight;if(!w||Math.min(w,h)>=t)return;
+  const p=el('i','hitpad',elm);p.style.width=Math.max(w,t)+'px';p.style.height=Math.max(h,t)+'px';
+}
 function draggable(elm,getTarget,onDrop){
+  hitpad(elm);
   let sx=0,sy=0,pid=null;
   elm.addEventListener('pointerdown',e=>{
     if(elm.dataset.locked){SFX.lock();retrigger(elm,'shake');return;}
@@ -709,6 +716,7 @@ function showHint(h){
   hintEl.style.left=a.x+'px';hintEl.style.top=a.y+'px';
   let kf,dur=1000;
   if(h.type==='tap')kf=[{transform:'translateY(0) scale(1)'},{transform:'translateY(-18px) scale(1.1)'},{transform:'translateY(0) scale(.9)'}];
+  else if(h.type==='hold'){dur=2400;kf=[{transform:'translateY(-18px) scale(1.1)'},{transform:'translateY(0) scale(.85)',offset:.2},{transform:'translateY(0) scale(.85)',offset:.9},{transform:'translateY(-18px) scale(1.1)'}];}   // 꾹 누르고 있기
   else if(h.type==='rub')kf=[{transform:'translateX(-45px)'},{transform:'translateX(45px)'},{transform:'translateX(-45px)'}];
   else{const b=res(h.to);if(!b)return hideHint();const dx=b.x-a.x,dy=b.y-a.y;dur=1700;
     kf=[{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:1,offset:.75},{transform:`translate(${dx}px,${dy}px)`,opacity:0}];}
@@ -1418,7 +1426,7 @@ function smBlend(done){
   b.btn.addEventListener('pointerup',stop);b.btn.addEventListener('pointercancel',stop);
   every(()=>{if(!run)return;pr=Math.min(1,pr+.1/3);SFX.blend();b.fr.style.opacity=1-pr;b.milk.style.opacity=1-pr;b.pink.style.height=(50*pr)+'%';ring.set(pr);
     if(pr>=1){stop();S.blended=1;done();}},100);
-  hintFn=()=>({type:'tap',at:b.btn});
+  hintFn=()=>({type:'hold',at:b.btn});
 }
 function smPour(done){
   const b=makeBlender(70,50,true);
@@ -1434,7 +1442,7 @@ function smPour(done){
 }
 function smDrink(done){
   const cup=box(stage,'cup',50,58,26,36);const fill=el('div','cupfill',cup);fill.style.transition='none';fill.style.height='80%';
-  const straw=box(stage,'straw',80,40,3.4,34);straw.style.transform='rotate(25deg)';straw.classList.add('wiggle');
+  const straw=box(stage,'straw',80,40,3.4,34);straw.style.transform='rotate(25deg)';straw.classList.add('wiggle');hitpad(straw);
   let phase=1,sips=0;
   onTap(straw,()=>{if(phase!==1)return;phase=2;straw.classList.remove('wiggle');
     straw.style.left=`calc(50% + var(--u)*2)`;straw.style.top=`calc(58% - var(--u)*30)`;straw.style.transform='rotate(8deg)';SFX.pop();

@@ -54,7 +54,7 @@
 - 다크 모드에서도 밝은 색 그대로 보이게, 모든 화면에 `<meta name="color-scheme" content="only light">`와 `:root { color-scheme: only light; }`("화면 고정" CSS 블록 안)를 둔다. 새 화면에도 넣는다.
 - 크기는 `--u: min(1vw, 1vh)` 단위로 정해 가로·세로 화면 모두에 맞춘다.
 - 터치는 Pointer Events를 쓰고, iOS 확대·스크롤·길게 누르기 메뉴를 막는다. 막는 코드는 "화면 고정" CSS·JS 블록으로 일곱 화면에 똑같이 들어 있다(두 손가락 확대, 두 번 눌러 확대, 화면 끌기·튕김, 길게 누르기 메뉴, Ctrl+휠). 한 손가락 끌기는 실제로 스크롤할 내용이 있는 `overflow-y: auto` 목록 안에서만 허용한다. 새 화면을 만들면 이 블록을 그대로 넣는다.
-- 요리 놀이의 각 단계는 `hintFn`으로 다음에 할 동작(tap / rub / drag)을 알려 줘야 한다. 힌트 손가락과 자동 테스트가 이 값을 쓴다.
+- 요리 놀이의 각 단계는 `hintFn`으로 다음에 할 동작(tap / hold / rub / drag)을 알려 줘야 한다. 힌트 손가락과 자동 테스트가 이 값을 쓴다.
 - 음성은 `speak()`(요리 놀이는 `say()`)로만 읽는다. `speak()`는 `VOICE.play()`를 거쳐, `voice/list.js`에 있는 문장은 `voice/<문장 해시>.mp3`를 재생한다. **기기 음성(Web Speech API)은 쓰지 않는다.** mp3가 없는 문장은 소리가 나지 않으므로, 새 문장은 MeloTTS(`tools/make-voice-melo.py`)로 꼭 mp3를 만든다. 소리 크기는 `VOICE`의 `gainOf()`가 재생할 때 같게 맞춘다. 문장 배열을 주면 조각을 이어서 읽는다 (예: `speak([낱말 + '!', 칭찬])`).
 - `VOICE` 코드는 `index.html`, `cooking.html`, `hangul.html`, `numbers.html`, `coloring.html`, `think.html`, `icecream.html`에 똑같이 들어 있다. 고칠 때는 일곱 파일을 함께 고친다.
 - 읽는 문장을 새로 넣거나 바꾸면 그 파일의 `voiceLines()`에도 반영하고, `tools/voice-lines.html`로 `docs/음성문장.txt`를 다시 만든다. 숫자·낱말·칭찬을 이어 붙이는 문장은 한 문장으로 합치지 말고 배열로 나눠서 문장 수를 줄인다.

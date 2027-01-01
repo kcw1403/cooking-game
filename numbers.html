@@ -12,6 +12,7 @@
   :root {
     --bg: #f3fbff; --ink: #2d3a4a; --muted: #8696a7; --card: #fff;
     --c1: #ff8a5c; --c2: #3dbb93; --c3: #5b9dff; --c4: #b07cff;
+    --tap: clamp(48px, calc(min(1vw, 1vh) * 10.5), 92px); --head: calc(var(--tap) + 16px);   /* 누르는 것의 가장 작은 크기: 아이패드에서 80px */
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; }
@@ -22,18 +23,18 @@
   }
   button { font-family: inherit; color: var(--ink); cursor: pointer; border: none; }
 
-  header { height: 72px; display: flex; align-items: center; gap: 12px; padding: 0 18px; padding-top: env(safe-area-inset-top); }
-  #homeBtn { font-size: 30px; width: 56px; height: 56px; border-radius: 16px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); }
+  header { height: calc(var(--head) + env(safe-area-inset-top)); display: flex; align-items: center; gap: 12px; padding: 0 18px; padding-top: env(safe-area-inset-top); }
+  #homeBtn { flex: none; font-size: calc(var(--tap) * .52); width: var(--tap); height: var(--tap); border-radius: 22px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); }
   #homeBtn:active { transform: translateY(3px); box-shadow: none; }
   #title { font-size: 30px; font-weight: 800; flex: 1; }
   #starBox { font-size: 26px; font-weight: 800; background: var(--card); padding: 8px 16px; border-radius: 30px; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
 
-  main { height: calc(100% - 72px - env(safe-area-inset-top)); }
+  main { height: calc(100% - var(--head) - env(safe-area-inset-top)); }
   .screen { display: none; height: 100%; padding: 8px 20px 20px; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
   .screen.active { display: flex; }
 
   /* ---------- 첫 화면 ---------- */
-  #rangeBtn { font-size: 22px; font-weight: 800; padding: 10px 24px; border-radius: 30px; background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+  #rangeBtn { min-height: var(--tap); font-size: 24px; font-weight: 800; padding: 6px 28px; border-radius: 30px; background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.1); }
   .menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; width: min(92vw, 820px); }
   .menu button {
     border-radius: 32px; min-height: min(30vh, 250px); color: #fff;
@@ -44,7 +45,7 @@
   .menu button:active, .opt:active, .plate:active, .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.15); }
 
   /* ---------- 공통 ---------- */
-  .btn { font-size: 26px; font-weight: 800; padding: 12px 26px; border-radius: 22px; background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.12); }
+  .btn { min-height: var(--tap); font-size: 26px; font-weight: 800; padding: 12px 26px; border-radius: 22px; background: var(--card); box-shadow: 0 5px 0 rgba(0,0,0,.12); }
   .ask { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; text-align: center; min-height: 1.3em; }
   .items { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px; width: min(94vw, 900px); }
   .item {
@@ -76,7 +77,7 @@
   /* ---------- 많다·적다 ---------- */
   .plates { display: flex; gap: min(5vw, 40px); }
   .plate {
-    width: min(42vw, 52vh, 400px); height: min(42vw, 52vh, 400px); border-radius: 50%;
+    width: min(42vw, 50vh, 400px); height: min(42vw, 50vh, 400px); border-radius: 50%;
     background: radial-gradient(circle, #fff 0 60%, #e8eef3 62% 68%, #fff 70%); box-shadow: 0 8px 0 rgba(0,0,0,.1);
     display: flex; align-items: center; justify-content: center; padding: 15%;
     transition: opacity .2s, background .2s;
@@ -103,7 +104,7 @@
     .menu button { min-height: min(26vh, 260px); }
     .opt { --s: min(27vw, 20vh, 200px); }
     .plates { flex-direction: column; }
-    .plate { width: min(30vh, 80vw, 340px); height: min(30vh, 80vw, 340px); }
+    .plate { width: min(27vh, 80vw, 340px); height: min(27vh, 80vw, 340px); }
     .plate span { font-size: min(4vh, 8vw, 44px); }
     .plateCol { gap: 8px; }
     .cntBtn { font-size: 22px; padding: 8px 20px; }
