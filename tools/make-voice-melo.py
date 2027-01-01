@@ -78,6 +78,10 @@ def main():
     esc = lambda t: t.replace('\\', '\\\\').replace("'", "\\'")
     lines = [f"  '{h}': '{esc(t)}'," for h, t in rows if (VOICE / f'{h}.mp3').exists()]
     f.write_text(head + 'window.VOICE_FILES = {\n' + '\n'.join(lines) + '\n};\n', encoding='utf-8')
+    # 같은 이름의 mp3를 다시 만들었으면, 기기에 받아 둔 예전 mp3를 버리게 sw.js의 VOICE_VER를 올림
+    if redo:
+        w = ROOT / 'sw.js'
+        w.write_text(re.sub(r'VOICE_VER = (\d+)', lambda m: f'VOICE_VER = {int(m[1]) + 1}', w.read_text(encoding='utf-8')), encoding='utf-8')
     # 배포한 뒤 브라우저가 예전 목록을 쓰지 않게, 일곱 화면의 목록 주소에 목록 내용으로 만든 버전을 붙임
     ver = hashlib.md5(f.read_text(encoding='utf-8').encode()).hexdigest()[:8]
     for g in ['index', 'cooking', 'hangul', 'numbers', 'coloring', 'think', 'icecream']:
