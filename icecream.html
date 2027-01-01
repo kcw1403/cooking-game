@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -87,12 +88,12 @@
   /* ---------- 물건 사기 ---------- */
   #market { gap: calc(var(--u) * 3); }
   #goods { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) * 2); width: min(96vw, calc(var(--u) * 124)); }
-  .good { position: relative; width: calc(var(--u) * 18.5); height: calc(var(--u) * 27); border-radius: calc(var(--u) * 3.5); background: var(--card); box-shadow: 0 calc(var(--u) * .8) 0 rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .7); font-size: calc(var(--u) * 2.9); font-weight: 800; white-space: nowrap; }
+  .good { position: relative; width: min(calc(var(--u) * 18.5), 14.2vw); height: calc(var(--u) * 27); border-radius: calc(var(--u) * 3.5); background: var(--card); box-shadow: 0 calc(var(--u) * .8) 0 rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * .7); font-size: calc(var(--u) * 2.9); font-weight: 800; white-space: nowrap; }
   .good .pic { height: calc(var(--u) * 13); display: flex; align-items: center; font-size: calc(var(--u) * 10); line-height: 1; }
   .good .pic svg { width: calc(var(--u) * 14); height: 100%; }
   .good .price { display: flex; align-items: center; gap: calc(var(--u) * .6); font-size: calc(var(--u) * 3.6); font-weight: 900; color: #b87800; }
   .good .price svg { width: calc(var(--u) * 3.8); height: calc(var(--u) * 3.8); }
-  .good.poor .pic, .good.poor .price { opacity: .4; }
+  .good.poor .pic, .good.poor .price { opacity: .6; }
   .good.have { background: #dcf6e6; box-shadow: none; }
   .good.have .price { color: #2b9a62; }
 
@@ -120,6 +121,7 @@
     #done .row { flex-direction: column; align-items: center; }
   }
 /* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
+:root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
 html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 * { overscroll-behavior: contain; }
