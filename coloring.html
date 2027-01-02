@@ -95,14 +95,14 @@
   .tint.on { transform: scale(1.22); box-shadow: 0 0 0 4px var(--ink), 0 4px 8px rgba(0,0,0,.25), inset -5px -6px 0 rgba(0,0,0,.14), inset 5px 5px 0 rgba(255,255,255,.35); z-index: 1; }
   .tint.on::after { content: '✔'; position: absolute; right: -8px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: #3fb02b; color: #fff;
     font-size: 13px; font-weight: 900; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px #fff; }
-  #paint.land #tools { max-width: calc(var(--tap) * 4 + 30px); } #paint.land #doneBtn { width: calc(var(--tap) * 2 + 10px); padding: 0 6px; font-size: clamp(14px, 1.9vw, 20px); }
+  #paint.land #tools { max-width: calc(var(--tap) * 4 + 44px); }   /* 첫 줄 네 개, 둘째 줄 ↩️ 🔄 완성 버튼 */
   #tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
   .tbtn { font-size: 30px; min-width: var(--tap); height: var(--tap); padding: 0 12px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); font-weight: 900; }
   .tbtn.on { background: #ffe9b0; } #eraser { padding: 0; } #eraser svg { display: block; margin: auto; } #eraser.on { box-shadow: 0 0 0 4px var(--ink); } #undoBtn.off { opacity: .35; }
   .tbtn.size i { display: inline-block; border-radius: 50%; background: var(--ink); vertical-align: middle; }
   #doneBtn { background: linear-gradient(#7ed957, #3fb02b); color: #fff; font-size: 22px; padding: 0 18px; visibility: hidden; }   /* 자리는 늘 비워 둠: 나타날 때 그림이 밀리지 않게 */
   #doneBtn.show { visibility: visible; animation: wig 1.2s ease-in-out infinite; }
-  @keyframes wig { 50% { transform: rotate(-1.5deg) scale(1.03); } }
+  @keyframes wig { 50% { transform: rotate(-4deg) scale(1.05); } }
 
   /* ---------- 완성 ---------- */
   #finish { position: fixed; inset: 0; background: rgba(255,248,239,.9); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 60; }
@@ -2093,7 +2093,7 @@ function drawLines() {
   pic.details.forEach(dt => { const p = new Path2D(dt.d); if (dt.fill) { ctx.fillStyle = dt.fill; ctx.fill(p); } else { ctx.lineWidth = 3.4; ctx.stroke(p); } });
 }
 function openPic(p, fresh) {   // fresh: 칠하던 것을 되살리지 않고 새로
-  pic = p; paths = p.regions.map(d => new Path2D(d));
+  pic = p; paths = p.regions.map(d => new Path2D(d)); buildAreas();
   session++; stroked = false; drawing.clear(); strokes = []; pend = []; baseBlob = null; packing = false;
   const box = $('pic'); box.innerHTML = '';
   cvPaint = makeCanvas('paint'); cvBase = makeCanvas('base'); cvLines = makeCanvas('lines');
@@ -2108,33 +2108,110 @@ function openPic(p, fresh) {   // fresh: 칠하던 것을 되살리지 않고 �
    같은 점을 차례로 넣으면 늘 똑같이 그려지므로, 되돌리기와 저장은 점들만 가지고 다시 그림. run: 그리는 중의 상태 */
 const RAINBOW = ['#ff5d5d', '#ff9f3f', '#ffd93b', '#57cc6a', '#3fb2ff', '#5b6bff', '#b56bff'], HUE_PER = 1.1;   // HUE_PER: 1칸 지날 때 바뀌는 색
 const hueColor = h => `hsl(${((h % 360) + 360) % 360} 92% 62%)`;
-function paintTo(ctx, st, run, v) {
-  const a = run.last || v, line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 + .01, y2); ctx.stroke(); };
-  ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = st.w;
-  if (st.erase || st.pen === 'color') {
-    if (st.erase) ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = st.color; line(a.x, a.y, v.x, v.y); run.last = v;
-  } else if (st.pen === 'magic') {   // 지나간 길이만큼 색이 조금씩 바뀜. 길게 이어진 선은 잘게 나눔
+// 점 하나를 더했을 때 그릴 것들: 선 [색, 굵기, x1, y1, x2, y2] 또는 동그라미 [색, 반지름, x, y]
+function geom(st, run, v) {
+  const a = run.last || v, out = [];
+  if (st.erase || st.pen === 'color') { out.push([st.color, st.w, a.x, a.y, v.x, v.y]); run.last = v; }
+  else if (st.pen === 'magic') {   // 지나간 길이만큼 색이 조금씩 바뀜. 길게 이어진 선은 잘게 나눔
     const L = Math.hypot(v.x - a.x, v.y - a.y), n = Math.max(1, Math.ceil(L / 5)); run.d = run.d || 0;
-    for (let k = 0; k < n; k++) { ctx.strokeStyle = hueColor(st.h + run.d * HUE_PER); line(a.x + (v.x - a.x) * k / n, a.y + (v.y - a.y) * k / n, a.x + (v.x - a.x) * (k + 1) / n, a.y + (v.y - a.y) * (k + 1) / n); run.d += L / n; }
+    for (let k = 0; k < n; k++) { out.push([hueColor(st.h + run.d * HUE_PER), st.w, a.x + (v.x - a.x) * k / n, a.y + (v.y - a.y) * k / n, a.x + (v.x - a.x) * (k + 1) / n, a.y + (v.y - a.y) * (k + 1) / n]); run.d += L / n; }
     run.last = v;
   } else {                           // 무지개: 가는 방향과 나란히 일곱 줄
     const N = RAINBOW.length, sw = st.w / N;
-    if (!run.last) { RAINBOW.forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(v.x, v.y, st.w / 2 * (1 - k / N), 0, Math.PI * 2); ctx.fill(); }); run.last = v; }   // 톡 찍으면 동그란 무지개
+    if (!run.last) { RAINBOW.forEach((c, k) => out.push([c, st.w / 2 * (1 - k / N), v.x, v.y])); run.last = v; }   // 톡 찍으면 동그란 무지개
     else {
       const L = Math.hypot(v.x - a.x, v.y - a.y);
       if (L >= 2.5) {
         let nx = -(v.y - a.y) / L, ny = (v.x - a.x) / L; const o = run.n;
         if (o) { if (nx * o[0] + ny * o[1] < 0) { nx = -nx; ny = -ny; } const t = Math.min(1, .25 + L / 40); nx = o[0] + (nx - o[0]) * t; ny = o[1] + (ny - o[1]) * t; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m; }   // 되돌아가도 줄이 뒤집히지 않고, 돌 때 부드럽게
         else if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }   // 빨간 줄이 위에 오게 시작
-        const q = o || [nx, ny]; ctx.lineWidth = sw + .7;
-        RAINBOW.forEach((c, k) => { const f = st.w / 2 - sw * (k + .5); ctx.strokeStyle = c; line(a.x + q[0] * f, a.y + q[1] * f, v.x + nx * f, v.y + ny * f); });
+        const q = o || [nx, ny];
+        RAINBOW.forEach((c, k) => { const f = st.w / 2 - sw * (k + .5); out.push([c, sw + .7, a.x + q[0] * f, a.y + q[1] * f, v.x + nx * f, v.y + ny * f]); });
         run.n = [nx, ny]; run.last = v;
       }
     }
   }
-  ctx.restore();
+  return out;
 }
-function replayStroke(ctx, st) { const run = {}; st.pts.forEach(v => paintTo(ctx, st, run, v)); }
+// areas: 이 칸들 안에만 그림. null이면 어디든
+function drawGeom(ctx, st, list, areas) {
+  if (!list.length) return;
+  const bb = areas && boundsOf(list);
+  for (const area of areas || [null]) {
+    ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); if (area !== null && !(areas.length === 1 && deepInside(list, area))) clipArea(ctx, area, bb);
+    if (st.erase) ctx.globalCompositeOperation = 'destination-out'; ctx.lineCap = ctx.lineJoin = 'round';
+    for (const g of list) {
+      ctx.beginPath();
+      if (g.length === 4) { ctx.fillStyle = g[0]; ctx.arc(g[2], g[3], g[1], 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.strokeStyle = g[0]; ctx.lineWidth = g[1]; ctx.moveTo(g[2], g[3]); ctx.lineTo(g[4] + .01, g[5]); ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+}
+
+/* ---------- 선 지켜 주기 ----------
+   손가락이 지금 칠하는 칸(run.home)에서 선을 조금 넘은 동안은 그 칸 안에만 칠함. 많이 넘어가면 넘은 길까지 마저 칠하고, 들어간 칸을 새 home으로 삼음.
+   st.snap: 얼마나 넘으면 많이 넘은 것으로 볼지(그림 너비 400 기준). 없으면 지켜 주지 않음(지우개, 예전에 저장한 획).
+   labels: 1칸마다 맨 위에 보이는 칸 번호(0은 바탕), depth: 가장 가까운 선까지의 거리, deep: 칸마다 가장 깊은 곳의 depth */
+const SNAP = 18;
+let labels = null, depth = null, deep = [], clips = [];
+const maskCtx = (() => { const c = document.createElement('canvas'); c.width = VW; c.height = VH; return c.getContext('2d', { willReadFrequently: true }); })();
+function buildAreas() {
+  labels = new Uint8Array(VW * VH); depth = new Float32Array(VW * VH).fill(999); deep = new Array(paths.length + 1).fill(0);
+  const box = paths.map((p, i) => {
+    maskCtx.clearRect(0, 0, VW, VH); maskCtx.fill(p); const d = maskCtx.getImageData(0, 0, VW, VH).data, b = [VW, VH, -1, -1];
+    for (let k = 0, q = 3; k < labels.length; k++, q += 4) if (d[q]) { const x = k % VW, y = k / VW | 0; if (x < b[0]) b[0] = x; if (x > b[2]) b[2] = x; if (y < b[1]) b[1] = y; if (y > b[3]) b[3] = y; if (d[q] > 127) labels[k] = i + 1; }
+    return b;
+  });
+  const R = 1.4142, near = (k, n, w) => { const t = labels[n] !== labels[k] ? .5 : depth[n] + w; if (t < depth[k]) depth[k] = t; };
+  for (let y = 0, k = 0; y < VH; y++) for (let x = 0; x < VW; x++, k++) { if (x) near(k, k - 1, 1); if (y) { near(k, k - VW, 1); if (x) near(k, k - VW - 1, R); if (x < VW - 1) near(k, k - VW + 1, R); } }
+  for (let y = VH - 1, k = VW * VH - 1; y >= 0; y--) for (let x = VW - 1; x >= 0; x--, k--) { if (x < VW - 1) near(k, k + 1, 1); if (y < VH - 1) { near(k, k + VW, 1); if (x < VW - 1) near(k, k + VW + 1, R); if (x) near(k, k + VW - 1, R); } if (depth[k] > deep[labels[k]]) deep[labels[k]] = depth[k]; }
+  // 칸마다 자를 모양: 그 칸 안쪽이면서 위에 겹친 칸들의 바깥
+  const minus = paths.map(p => { const m = new Path2D(); m.rect(-500, -500, VW + 1000, VH + 1000); m.addPath(p); return m; });
+  const hit = (a, b) => a[0] <= b[2] + 1 && b[0] <= a[2] + 1 && a[1] <= b[3] + 1 && b[1] <= a[3] + 1;
+  const over = minus.map((m, k) => ({ m, b: box[k], k }));
+  clips = [[null, over], ...paths.map((p, i) => [p, over.filter(o => o.k > i && hit(box[i], o.b))])];
+}
+const boundsOf = list => list.reduce((b, g) => {   // 그릴 것들을 감싸는 네모(1칸 단위)
+  const r = g.length === 4 ? g[1] : g[1] / 2, x2 = g.length === 4 ? g[2] : g[4], y2 = g.length === 4 ? g[3] : g[5];
+  return [Math.min(b[0], Math.floor(Math.min(g[2], x2) - r) - 1), Math.min(b[1], Math.floor(Math.min(g[3], y2) - r) - 1), Math.max(b[2], Math.ceil(Math.max(g[2], x2) + r) + 1), Math.max(b[3], Math.ceil(Math.max(g[3], y2) + r) + 1)];
+}, [1e9, 1e9, -1e9, -1e9]);
+function deepInside(list, n) {   // 모두 n번 칸 안이고 선에서 멀어 자를 필요가 없음
+  return list.every(g => {
+    const line = g.length > 4, r = line ? g[1] / 2 : g[1], x2 = line ? g[4] : g[2], y2 = line ? g[5] : g[3], m = Math.ceil(Math.hypot(x2 - g[2], y2 - g[3]) / 4);
+    for (let i = 0; i <= m; i++) { const t = m ? i / m : 0, k = cellAt(g[2] + (x2 - g[2]) * t, g[3] + (y2 - g[3]) * t); if (k < 0 || labels[k] !== n || depth[k] < r + 3) return false; }
+    return true;
+  });
+}
+function clipArea(ctx, n, b) {   // 그릴 범위(b)만큼만 먼저 자르고, 그 안에 걸치는 칸만 따짐: 화면 전체를 자르면 아주 느림
+  const [p, over] = clips[n]; ctx.beginPath(); ctx.rect(b[0], b[1], b[2] - b[0], b[3] - b[1]); ctx.clip();
+  if (p) ctx.clip(p); for (const o of over) if (o.b[0] <= b[2] && b[0] <= o.b[2] + 1 && o.b[1] <= b[3] && b[1] <= o.b[3] + 1) ctx.clip(o.m, 'evenodd');
+}
+const cellAt = (x, y) => x < 0 || y < 0 || x >= VW || y >= VH ? -1 : (y | 0) * VW + (x | 0);   // 종이 바깥은 -1
+function farFrom(n, x, y, r) {   // (x, y)에서 r 안에 n번 칸이 없음
+  for (let dy = -r; dy <= r; dy += 2) for (let dx = -r; dx <= r; dx += 2) if (dx * dx + dy * dy <= r * r) { const k = cellAt(x + dx, y + dy); if (k >= 0 && labels[k] === n) return false; }
+  return true;
+}
+// 점 하나를 더하고, 지금 그릴 것과 그릴 칸을 emit(그릴 것들, 칸들)으로 알림
+function step(st, run, v, emit) {
+  const g = geom(st, run, v); if (!st.snap) { emit(g, null); return; }
+  run.wait = run.wait || []; run.over = run.over || new Set();   // wait: 선을 조금 넘은 동안 그린 것, over: 그동안 지나간 칸
+  const from = run.pos || v, L = Math.hypot(v.x - from.x, v.y - from.y), n = Math.max(1, Math.ceil(L / 3)); run.pos = v; let moved = false;
+  for (let i = 1; i <= n; i++) {
+    const x = from.x + (v.x - from.x) * i / n, y = from.y + (v.y - from.y) * i / n, k = cellAt(x, y); if (k < 0) continue;
+    const here = labels[k];
+    if (run.home === undefined) { run.home = here; run.over.add(here); moved = true; continue; }   // 처음 닿은 칸
+    if (here === run.home) { if (!moved) run.over.clear(); continue; }
+    run.over.add(here);
+    if (depth[k] >= Math.min(st.snap, deep[here] * .8) || farFrom(run.home, x, y, st.snap)) { run.over.add(run.home); run.home = here; moved = true; }   // 많이 넘어감. 좁은 칸은 가운데쯤 오면 넘어간 것으로 봄
+  }
+  if (run.home === undefined) { run.wait.push(...g); return; }
+  if (moved) { emit([...run.wait, ...g], [...run.over]); run.wait = []; run.over = new Set(); return; }
+  emit(g, [run.home]);
+  if (run.over.size) run.wait.push(...g); else run.wait = [];
+}
+function paintTo(ctx, st, run, v) { step(st, run, v, (g, areas) => drawGeom(ctx, st, g, areas)); }
+function replayStroke(ctx, st, run = {}) { st.pts.forEach(v => paintTo(ctx, st, run, v)); }   // 처음 칠할 때와 똑같이 한 점씩(모아 그리면 가장자리가 미세하게 달라지고, 자를 범위가 넓어져 느림)
 
 /* ---------- 되돌리기, 칠하던 그림 자동 저장 ----------
    strokes: 되돌릴 수 있는 최근 획(30개까지). 그보다 오래된 획은 밑바탕(cvBase)에 합치고 pend로 옮김.
@@ -2144,8 +2221,8 @@ function replayStroke(ctx, st) { const run = {}; st.pts.forEach(v => paintTo(ctx
 const UNDO_MAX = 30, PEND_MAX = 60, DRAFT_MAX = 20, drafts = new Map();
 let cvBase = null, strokes = [], pend = [], baseBlob = null, packing = false, session = 0;
 let dirty = false, draftT = null, draftDB = null;   // dirty: 저장하지 않은 칠이 있음
-const pack = st => st.pk = st.pk || { pen: st.pen, color: st.color, w: st.w, erase: st.erase, h: st.h, p: Int16Array.from(st.pts.flatMap(v => [Math.round(v.x * 20), Math.round(v.y * 20)])) };   // 점은 1/20칸까지
-const unpack = k => ({ pen: k.pen, color: k.color, w: k.w, erase: k.erase, h: k.h, hit: true, pk: k, pts: Array.from({ length: k.p.length / 2 }, (_, i) => ({ x: k.p[i * 2] / 20, y: k.p[i * 2 + 1] / 20 })) });
+const pack = st => st.pk = st.pk || { pen: st.pen, color: st.color, w: st.w, erase: st.erase, h: st.h, snap: st.snap, p: Int16Array.from(st.pts.flatMap(v => [Math.round(v.x * 20), Math.round(v.y * 20)])) };   // 점은 1/20칸까지
+const unpack = k => ({ pen: k.pen, color: k.color, w: k.w, erase: k.erase, h: k.h, snap: k.snap, hit: true, pk: k, pts: Array.from({ length: k.p.length / 2 }, (_, i) => ({ x: k.p[i * 2] / 20, y: k.p[i * 2 + 1] / 20 })) });
 const dbDo = f => { try { if (draftDB) f(draftDB.transaction('drafts', 'readwrite').objectStore('drafts')); } catch (e) { /* 저장 공간이 없으면 화면을 닫기 전까지만 기억 */ } };
 try {
   const rq = indexedDB.open('color-drafts', 1);
@@ -2168,7 +2245,7 @@ function saveDraft() {
 }
 function touchDraft() { dirty = true; clearTimeout(draftT); draftT = setTimeout(saveDraft, 250); }
 function dropDraft(id) { drafts.delete(id); dbDo(o => o.delete(id)); }
-function redraw() { const x = pctx(); x.clearRect(0, 0, VW * K, VH * K); x.drawImage(cvBase, 0, 0); strokes.forEach(q => { if (q.live) { q.run = {}; q.pts.forEach(v => paintTo(x, q, q.run, v)); } else replayStroke(x, q); }); }
+function redraw() { const x = pctx(); x.clearRect(0, 0, VW * K, VH * K); x.drawImage(cvBase, 0, 0); strokes.forEach(q => { if (q.live) { q.run = {}; replayStroke(x, q, q.run); } else replayStroke(x, q); }); }
 function restoreDraft() {   // openPic 뒤에 부름: 칠하던 것이 있으면 되살림. 그사이 새로 칠한 획은 그 위에 남김
   const d = drafts.get(pic.id), my = session; if (!d) return;
   const put = im => {
@@ -2201,18 +2278,19 @@ function setPen(p, hex) { pen = p; if (hex) curBase = curColor = hex; setEraser(
 function setEraser(on) { erasing = on; $('eraser').classList.toggle('on', on); document.querySelectorAll('.crayon').forEach(b => b.classList.toggle('on', !on && (pen === 'color' ? b.dataset.hex === curBase : b.dataset.pen === pen))); }
 $('eraser').onclick = () => { closeBar(); setEraser(!erasing); tone([erasing ? 520 : 700]); if (erasing) speak('지우개로 지워요!'); };
 
-/* ---------- 칠하기: 어디서 시작하든 선을 넘어 자유롭게 ----------
+/* ---------- 칠하기: 어디서 시작하든 자유롭게, 선 근처에서는 선을 지켜 줌 ----------
    선은 늘 칠한 것 위에 보임. 손가락을 여러 개 대면 모두 칠해짐. 종이 바깥에서 시작해 안으로 들어와도 됨 */
 const drawing = new Map();   // 누르고 있는 손가락: 번호 → 지금 긋는 획
 const toV = e => { const r = $('pic').getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; };
 function addPoint(st, v) {
+  v = { x: Math.round(v.x * 20) / 20, y: Math.round(v.y * 20) / 20 };   // 저장하는 자리와 같게(다시 그려도 똑같게)
   const a = st.pts[st.pts.length - 1] || v, h = st.w / 2; st.pts.push(v); paintTo(pctx(), st, st.run, v);
   if (!st.hit && Math.max(a.x, v.x) > -h && Math.min(a.x, v.x) < VW + h && Math.max(a.y, v.y) > -h && Math.min(a.y, v.y) < VH + h) { st.hit = true; if (!st.erase) setStroked(true); }   // 종이에 닿았을 때만 칠한 것으로 봄
 }
 function onDown(e) {
   if (!pic) return;
   closeBar();   // 그림을 만지면 색 바를 닫음
-  const st = { pen, color: curColor, w: erasing ? brush * 1.4 : pen === 'rainbow' ? brush * 1.5 : brush, erase: erasing, h: hue, pts: [], run: {}, live: true };
+  const st = { pen, color: curColor, w: erasing ? brush * 1.4 : pen === 'rainbow' ? brush * 1.5 : brush, erase: erasing, h: hue, snap: erasing ? 0 : SNAP, pts: [], run: {}, live: true };
   strokes.push(st); drawing.set(e.pointerId, st); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
   addPoint(st, toV(e));
 }
