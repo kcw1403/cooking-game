@@ -42,7 +42,8 @@
 | `tools/make-voice.ps1` | 예전에 쓴 음성 mp3 만들기 (Azure TTS, 지금은 쓰지 않음). 키는 사용자 환경 변수 `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`에서 읽는다 |
 | `tools/make-voice-melo.py` | 음성 mp3 만들기 (MeloTTS 한국어, 무료). 새 문장은 이 도구로 만든다. 아직 mp3가 없는 문장만 만들고, 일곱 화면의 `voice/list.js?v=` 버전도 바꾼다. 만든 뒤에는 발음을 꼭 확인한다 (문장 첫 낱말과 "~기"가 흐려질 때가 있음) |
 | `voice/list.js` | 음성 mp3 목록 (`VOICE_FILES`: mp3 이름 → 문장). mp3도 `voice/`에 둔다 |
-| `sw.js`, `manifest.webmanifest`, `public/icons/` | 인터넷 없이 놀기와 홈 화면 아이콘. 새 화면이나 그림을 추가하면 `sw.js`의 `PAGES`·`FILES`에도 적는다. 각 화면 끝의 "인터넷 없이도 놀기" 코드는 일곱 파일에 똑같이 둔다 |
+| `sw.js`, `manifest.webmanifest`, `public/icons/` | 인터넷 없이 놀기와 홈 화면 아이콘. `settings.html`에서 받기를 마친 기기에서만 켜진다(`localStorage`의 `offline`이 `on`). 새 화면이나 그림을 추가하면 `sw.js`의 `PAGES`·`FILES`에도 적는다. 각 화면 끝의 "인터넷 없이도 놀기" 코드는 `settings.html`까지 여덟 파일에 똑같이 둔다 |
+| `settings.html` | 설정 화면(어른용, 음성 없음). 인터넷 없이 하기 받기·지우기 |
 | `tools/make-icons.js` | 홈 화면 아이콘 만들기 (Playwright 필요) |
 | `tools/voice-lines.html` | 개발용 도구. 일곱 화면의 `voiceLines()`를 모아 음성 문장표를 만든다 |
 | `docs/음성문장.txt` | 음성 문장표 (mp3 이름, 문장, 쓰는 놀이). `tools/voice-lines.html` 결과를 저장한 것 |

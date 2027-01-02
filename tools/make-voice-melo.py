@@ -82,9 +82,12 @@ def main():
     if redo:
         w = ROOT / 'sw.js'
         w.write_text(re.sub(r'VOICE_VER = (\d+)', lambda m: f'VOICE_VER = {int(m[1]) + 1}', w.read_text(encoding='utf-8')), encoding='utf-8')
+        ver = re.search(r'VOICE_VER = (\d+)', w.read_text(encoding='utf-8'))[1]
+        w = ROOT / 'settings.html'
+        w.write_bytes(re.sub(rb"VOICE_CACHE = 'voice-\d+'", f"VOICE_CACHE = 'voice-{ver}'".encode(), w.read_bytes()))
     # 배포한 뒤 브라우저가 예전 목록을 쓰지 않게, 일곱 화면의 목록 주소에 목록 내용으로 만든 버전을 붙임
     ver = hashlib.md5(f.read_text(encoding='utf-8').encode()).hexdigest()[:8]
-    for g in ['index', 'cooking', 'hangul', 'numbers', 'coloring', 'think', 'icecream']:
+    for g in ['index', 'cooking', 'hangul', 'numbers', 'coloring', 'think', 'icecream', 'settings']:
         h = ROOT / f'{g}.html'
         h.write_bytes(re.sub(rb'voice/list\.js(\?v=\w+)?"', f'voice/list.js?v={ver}"'.encode(), h.read_bytes()))
     print(f'끝: 새로 만듦 {len(todo)}, 목록 {len(lines)} / 문장 {len(rows)}')

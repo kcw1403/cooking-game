@@ -675,21 +675,22 @@ document.querySelectorAll('#home .pal').forEach(drawPal);
 })();
 </script>
 <script>
-/* ================= 인터넷 없이도 놀기 (일곱 파일 공통) =================
-   sw.js가 화면과 그림을 기기에 받아 두고, 이 코드가 지금 연 놀이의 음성을 뒤에서 조금씩 받아 둡니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+/* ================= 인터넷 없이도 놀기 (여덟 파일 공통) =================
+   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
 (async () => {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   try {
+    const st = localStorage.getItem('offline');
+    if (!st) {   // 켜지 않은 기기: 전에 자동으로 받아 둔 것이 있으면 지움
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+      for (const k of await caches.keys()) if (/^(core|voice)-/.test(k)) await caches.delete(k);
+    }
+    if (st !== 'on') return;
     await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // 기기가 저장한 것을 마음대로 지우지 않게 부탁
-    if (navigator.connection && navigator.connection.saveData) return;                                  // 데이터 절약을 켠 기기에서는 미리 받지 않음
-    const wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(5000);
+    const wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(5000);   // 그 뒤에 새로 생긴 음성이 있으면 뒤에서 받아 둠
     const have = new Set(); for (const k of await caches.keys()) if (k.startsWith('voice-')) for (const r of await (await caches.open(k)).keys()) have.add(r.url.slice(-12, -4));
-    const todo = [...new Set(voiceLines().map(VOICE.norm).filter(Boolean).map(VOICE.hash))].filter(h => (window.VOICE_FILES || {})[h] && !have.has(h));
-    let bad = 0;
-    const one = async () => { while (todo.length && bad < 5) { if (document.hidden || VOICE.talking() || !navigator.onLine) { await wait(1000); continue; } const h = todo.shift(); try { const r = await fetch(`voice/${h}.mp3`, { priority: 'low' }); await r.arrayBuffer(); if (!r.ok) bad++; } catch (e) { bad++; await wait(3000); } await wait(40); } };
-    await Promise.all([one(), one(), one()]);
-  } catch (e) { /* 지원하지 않는 기기에서는 예전처럼 인터넷으로 */ }
+    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`voice/${h}.mp3`)).arrayBuffer(); await wait(60); }
+  } catch (e) { /* 지원하지 않는 기기에서는 인터넷으로만 */ }
 })();
 </script>
 </body>

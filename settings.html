@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="놀이터">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="public/icons/apple-180.png">
+<link rel="icon" type="image/png" href="public/icons/icon-192.png">
+<title>설정</title>
+<style>
+  /* 어른이 보는 화면이라 글자로 설명합니다 */
+  :root { --tap: clamp(48px, calc(min(1vw, 1vh) * 10.5), 92px); --ink: #4a3426; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { background: linear-gradient(#fff3d6, #ffe0b8); color: var(--ink); font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  button { font-family: inherit; color: var(--ink); border: 0; cursor: pointer; }
+  header { display: flex; align-items: center; gap: 14px; padding: calc(8px + env(safe-area-inset-top)) 18px 8px; }
+  #homeBtn { flex: none; width: var(--tap); height: var(--tap); border-radius: 22px; background: #fff; font-size: calc(var(--tap) * .52); box-shadow: 0 4px 0 rgba(0,0,0,.1); }
+  h1 { margin: 0; font-size: clamp(22px, 4vw, 32px); }
+  main { height: calc(100% - var(--tap) - 16px - env(safe-area-inset-top)); overflow-y: auto; padding: 10px 18px calc(24px + env(safe-area-inset-bottom)); }
+  .box { word-break: keep-all; width: min(100%, 680px); margin: 0 auto 16px; padding: 24px 26px; border-radius: 28px; background: #fff; box-shadow: 0 6px 0 rgba(120,80,40,.12); font-size: clamp(16px, 2.2vw, 19px); line-height: 1.6; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: clamp(20px, 3.2vw, 27px); }
+  #badge { margin-left: auto; padding: 4px 16px; border-radius: 20px; background: #eee5da; font-size: clamp(14px, 2vw, 17px); font-weight: 800; white-space: nowrap; }
+  #badge.on { background: #c9f2df; color: #1d7a52; }
+  p { margin: 0 0 14px; } .small { color: #85705f; font-size: .88em; }
+  .big { width: 100%; min-height: var(--tap); padding: 10px 20px; border-radius: 24px; background: linear-gradient(#ffa54f, #ff7a1a); color: #fff; font-size: clamp(19px, 2.8vw, 25px); font-weight: 900; box-shadow: 0 6px 0 rgba(0,0,0,.16); }
+  .big:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.16); } .big.gray { background: #efe6db; color: var(--ink); } .big + .big { margin-top: 14px; }
+  #bar { display: none; height: 26px; margin: 4px 0 8px; border-radius: 13px; background: #f1e7da; overflow: hidden; } #bar.on { display: block; } #bar i { display: block; width: 0; height: 100%; border-radius: 13px; background: linear-gradient(#7ed957, #3fb02b); transition: width .2s; }
+  #msg { min-height: 1.6em; margin: 0 0 12px; font-weight: 700; } #msg.bad { color: #c2452d; }
+  #ask { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(60,35,10,.5); } #ask.on { display: flex; }
+  #ask .box { width: min(100%, 480px); margin: 0; text-align: center; } #askText { margin-bottom: 20px; font-size: 1.15em; font-weight: 800; white-space: pre-line; }
+/* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
+:root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+* { overscroll-behavior: contain; }
+img { -webkit-user-drag: none; }
+</style>
+<script src="voice/list.js?v=3c0b169b"></script>
+</head>
+<body>
+<header><button id="homeBtn" aria-label="처음으로">🏠</button><h1>설정</h1></header>
+<main>
+  <section class="box">
+    <h2>✈️ 인터넷 없이 하기 <span id="badge"></span></h2>
+    <p id="desc"></p>
+    <div id="bar"><i></i></div>
+    <p id="msg" role="status"></p>
+    <button class="big" id="go"></button>
+    <button class="big gray" id="del">🗑️ 받은 것 지우기</button>
+  </section>
+  <section class="box small" id="tip">
+    받은 것은 이 기기의 지금 쓰는 브라우저(또는 홈 화면 앱)에만 저장됩니다. 지워도 동전, 스티커, 칠하던 그림, 그림책은 그대로 남습니다.
+  </section>
+</main>
+<div id="ask"><div class="box"><div id="askText"></div><button class="big" id="yes"></button><button class="big gray" id="no">아니요</button></div></div>
+<script>
+'use strict';
+/* ================= 인터넷 없이 하기 =================
+   기기에 기억하는 값 localStorage 'offline': 'on' 다 받음(sw.js가 켜짐), 'part' 받다가 멈춤, 없음 = 인터넷이 될 때만 (처음 상태)
+   음성을 먼저 다 받은 뒤 sw.js를 켭니다. 그래서 받다가 멈추면 놀이는 원래처럼 인터넷으로 됩니다. */
+const $ = id => document.getElementById(id), TOTAL = '약 25MB', VOICE_CACHE = 'voice-1';   // sw.js의 VOICE와 같게 (make-voice-melo.py --redo가 함께 바꿈)
+const CAN = 'serviceWorker' in navigator && 'caches' in window && /^https?:$/.test(location.protocol);
+const state = () => { try { return localStorage.getItem('offline') || ''; } catch (e) { return ''; } };
+const setState = v => { try { v ? localStorage.setItem('offline', v) : localStorage.removeItem('offline'); } catch (e) {} };
+const files = () => Object.keys(window.VOICE_FILES || {});
+let run = 0;   // 0이면 받는 중이 아님
+function msg(t, bad) { $('msg').textContent = t; $('msg').className = bad ? 'bad' : ''; }
+function draw() {
+  const s = state(), busy = !!run;
+  $('badge').textContent = s === 'on' ? '켜짐 ✔' : busy ? '받는 중' : s === 'part' ? '받다가 멈춤' : '꺼짐'; $('badge').className = s === 'on' ? 'on' : '';
+  $('desc').textContent = s === 'on' ? '모든 놀이를 받아 두었습니다. 비행기 모드나 차 안에서도 소리까지 나옵니다.' : `지금은 인터넷이 될 때만 놀이가 열립니다. 아래 버튼을 누르면 모든 놀이와 음성(${TOTAL})을 이 기기에 받아, 인터넷이 없어도 할 수 있습니다.`;
+  $('go').textContent = busy ? '⏸️ 멈추기' : s === 'part' ? '⬇️ 이어받기' : '⬇️ 받기'; $('go').style.display = s === 'on' ? 'none' : ''; $('go').classList.toggle('gray', busy);
+  $('del').style.display = !busy && s ? '' : 'none'; $('bar').classList.toggle('on', busy || s === 'part');
+  if (!CAN) { $('go').style.display = $('del').style.display = 'none'; msg('이 브라우저에서는 쓸 수 없습니다. 사파리나 크롬으로 열어 주세요.', true); }
+}
+const progress = (n, all) => { const k = Math.floor(n / all * 100); $('bar').firstElementChild.style.width = k + '%'; return k; };
+const haveVoices = async () => new Set((await (await caches.open(VOICE_CACHE)).keys()).map(r => r.url.slice(-12, -4)));
+async function download() {
+  const my = run = Date.now(); setState('part'); draw(); msg('준비하고 있습니다…'); let lock = null;
+  try { lock = await navigator.wakeLock.request('screen'); } catch (e) { /* 화면이 꺼질 수 있음: 꺼지면 이어받기 */ }
+  try {
+    const c = await caches.open(VOICE_CACHE), have = await haveVoices(), all = files(), todo = all.filter(h => !have.has(h)), total = all.length + 60; let done = all.length - todo.length;   // 60: 화면과 그림 몫
+    if (!all.length) throw new Error('목록 없음');
+    const show = () => { if (run === my) msg(`받고 있습니다… ${progress(done, total)}%  (이 화면을 켜 두세요)`); }; show();
+    const one = async () => {
+      while (todo.length && run === my) {
+        const h = todo.shift();
+        for (let t = 0; ; t++) { try { const r = await fetch(`voice/${h}.mp3`); if (!r.ok) throw new Error(r.status); await c.put(new URL(`voice/${h}.mp3`, location.href).href, r); break; } catch (e) { if (t >= 2 || e.name === 'QuotaExceededError') throw e; await new Promise(ok => setTimeout(ok, 800)); } }
+        done++; show();
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, one)); if (run !== my) return;
+    msg('화면과 그림을 받고 있습니다… (거의 다 됐습니다)');
+    const reg = await navigator.serviceWorker.register('sw.js'), sw = reg.installing || reg.waiting || reg.active;
+    await new Promise((ok, no) => { const f = () => sw.state === 'activated' ? ok() : sw.state === 'redundant' ? no(new Error('설치 실패')) : 0; sw.addEventListener('statechange', f); f(); });
+    if (run !== my) { await reg.unregister(); return; }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // 기기가 마음대로 지우지 않게 부탁
+    progress(1, 1); setState('on'); run = 0; draw(); msg('다 받았습니다! 이제 인터넷 없이도 할 수 있습니다.');
+  } catch (e) {
+    if (run === my) { run = 0; draw(); msg(e.name === 'QuotaExceededError' ? '기기의 저장 공간이 모자랍니다. 공간을 비운 뒤 이어받기를 눌러 주세요.' : '인터넷이 끊겼습니다. 연결을 확인하고 이어받기를 눌러 주세요.', true); }
+  } finally { if (lock) lock.release().catch(() => {}); }
+}
+function pause() { run = 0; draw(); msg('멈췄습니다. 이어받기를 누르면 남은 것만 받습니다.'); }
+async function removeAll() {
+  setState(''); run = 0;
+  for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+  for (const k of await caches.keys()) if (/^(core|voice)-/.test(k)) await caches.delete(k);
+  progress(0, 1); draw(); msg('지웠습니다. 이제 인터넷이 될 때만 놀이가 열립니다.');
+}
+let onYes = null;
+function ask(text, yes, f) { $('askText').textContent = text; $('yes').textContent = yes; onYes = f; $('ask').classList.add('on'); }
+$('yes').onclick = () => { $('ask').classList.remove('on'); onYes(); }; $('no').onclick = () => $('ask').classList.remove('on');
+$('go').onclick = () => { if (run) { pause(); return; } if (state() === 'part') { download(); return; } ask(`모든 놀이를 받을까요?\n크기는 ${TOTAL}입니다.\n와이파이에서 받는 것이 좋습니다.`, '⬇️ 받기', download); };
+$('del').onclick = () => ask('받은 것을 지울까요?\n인터넷이 없으면 놀이가 열리지 않게 됩니다.', '🗑️ 지우기', removeAll);
+$('homeBtn').onclick = () => { location.href = 'index.html'; };
+draw();
+if (CAN && state() === 'part') haveVoices().then(h => { const a = files(); if (!run) msg(`${progress(a.filter(x => h.has(x)).length, a.length + 60)}%까지 받았습니다. 이어받을 수 있습니다.`); });
+
+/* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
+   아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
+   한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+(() => {
+  const stop = e => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
+  // 손가락이 닿은 곳에서 위로 올라가며, 지금 스크롤할 수 있는 목록을 찾음
+  const scroller = el => {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      const oy = getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
+    }
+    return null;
+  };
+  let sc = null;
+  document.addEventListener('touchstart', e => { sc = e.touches.length === 1 ? scroller(e.target) : null; if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !sc) e.preventDefault(); }, { passive: false });
+  document.addEventListener('dblclick', stop, { passive: false });
+  document.addEventListener('contextmenu', stop);
+  // 컴퓨터에서 Ctrl+휠, Ctrl +/-/0 확대 막기
+  document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
+})();
+</script>
+<script>
+/* ================= 인터넷 없이도 놀기 (여덟 파일 공통) =================
+   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
+(async () => {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const st = localStorage.getItem('offline');
+    if (!st) {   // 켜지 않은 기기: 전에 자동으로 받아 둔 것이 있으면 지움
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+      for (const k of await caches.keys()) if (/^(core|voice)-/.test(k)) await caches.delete(k);
+    }
+    if (st !== 'on') return;
+    await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(5000);   // 그 뒤에 새로 생긴 음성이 있으면 뒤에서 받아 둠
+    const have = new Set(); for (const k of await caches.keys()) if (k.startsWith('voice-')) for (const r of await (await caches.open(k)).keys()) have.add(r.url.slice(-12, -4));
+    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`voice/${h}.mp3`)).arrayBuffer(); await wait(60); }
+  } catch (e) { /* 지원하지 않는 기기에서는 인터넷으로만 */ }
+})();
+</script>
+</body>
+</html>
