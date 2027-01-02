@@ -32,8 +32,8 @@
 |---|---|
 | `index.html` | 놀이 선택 화면 (동물 마을: 놀이마다 가게 하나). 동물 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
 | `cooking.html` | 요리 놀이 7종 (`RECIPES` 객체에 요리별 단계 정의). 마지막 단계에 오는 동물 손님 그림(`ANIMAL` 안의 `CHAR`, `guestSVG`)은 `icecream.html`에서 복사한 것이라, 한쪽을 고치면 다른 쪽도 함께 고친다 |
-| `hangul.html` | 한글 놀이터 (아기 모드 / 언니·형 모드). 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
-| `numbers.html` | 숫자 놀이터 (1~5 / 1~10). 배경에 셀 수 있는 것을 넣지 않는다. 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
+| `hangul.html` | 한글 놀이터 (아기 모드 / 언니·형 모드). 별 5개(언니·형 모드 10개)를 모으면 마무리 화면과 스티커(`roundOver`, `giveSticker`). 이 코드는 `numbers.html`과 똑같으니 함께 고친다. 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
+| `numbers.html` | 숫자 놀이터 (1~5 / 1~10). 별 5개(1~10은 10개)마다 마무리 화면과 스티커. 배경에 셀 수 있는 것을 넣지 않는다. 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
 | `coloring.html` | 색칠 놀이 (24색 크레용으로 문질러 칠하기. 모드 없음. 어디서 시작하든 칠해짐. 선을 조금 넘으면 칸 안에만 칠하고(`SNAP`), 많이 넘으면 그대로 칠함. 색이 바뀌는 크레용·무지개 크레용(`PENS`), 지우개, 최근 30획 되돌리기. 넓게 닿은 손바닥은 무시(`PALM`). 내 그림책은 IndexedDB `color-book`에 100장까지). 그림 144장(18개 카테고리 × 8장, 한 장에 5칸 이상)은 `PICS` 배열(칸 `regions`, 눈·입 `details`, 카테고리 `cat`), 카테고리는 `CATS`, 색은 `COLORS`(24색, 누르면 바로 골라짐), 붓 굵기는 `SIZES`(5단계) |
 | `think.html` | 생각 놀이터. 배경은 장난감 놀이방, 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것. (규칙 찾기, 그림자 짝 찾기, 카드 짝 맞추기, 가게 놀이, 분류하기). 난이도는 `mode`(easy/hard)와 자동 단계 `sub()`, 단계별 설정은 `PLEVEL`·`SLEVEL`·`GLEVEL`·`CLEVEL`. 카드 짝은 단계 없이 늘 4×4이고 처음에 3초(`PEEK`) 보여 준다. 그림자 그림 24장은 `coloring.html`의 `PICS`를 복사한 것이라, 원본 그림을 고치면 여기도 함께 고친다 |
 | `icecream.html` | 아이스크림 가게. 물건은 `FLAVORS`·`TOPS`·`BASES`·`DECOS`(`price` 0은 처음부터 있음), 난이도는 `LEVEL`, 아이스크림 그림은 `iceSVG`, 손님은 `CHAR`·`guestSVG`, 오늘의 날은 `THEMES`·`sceneSVG`, 톡톡 뿌리는 것은 `POUR`. 물건을 늘리면 이름이 들어간 음성 문장도 새로 만든다 |

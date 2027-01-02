@@ -39,7 +39,6 @@
     font-size: calc(var(--tap) * .52); width: var(--tap); height: var(--tap); flex: none; border: none; border-radius: 22px;
     background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1);
   }  #title { font-size: clamp(19px, 5vw, 30px); font-weight: 800; flex: 1; white-space: nowrap; }
-  #starBox { font-size: 26px; font-weight: 800; background: var(--card); padding: 8px 16px; border-radius: 30px; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
 
   main { height: calc(100% - var(--head) - env(safe-area-inset-top)); }
   .screen {
@@ -130,7 +129,6 @@
   .slot.done { border: 3px solid var(--c2); background: #c9f2df; }
 
   /* ---------- 퀴즈 ---------- */
-  .stars { font-size: 30px; min-height: 40px; letter-spacing: 2px; }
   .ask { font-size: 24px; font-weight: 700; color: var(--muted); }
   .opts { display: grid; grid-template-columns: repeat(2, auto); gap: 18px; }
   /* 가로 화면: 보기를 한 줄로 */
@@ -235,7 +233,6 @@
   .asker .pal { width: min(17vh, 21vw); height: min(26vh, 32vw); }
   .asker .btn { position: relative; margin-bottom: min(8vh, 80px); border-radius: 34px; }
   .asker .btn::before { content: ""; position: absolute; left: -17px; bottom: 24px; border: 11px solid transparent; border-right: 18px solid var(--card); border-left: 0; }
-  #quizStars, #lpStars { min-height: 34px; line-height: 34px; font-size: 26px; }
   /* 그림 단어: 카드 양옆 */
   #words { position: relative; }
   .palSide { position: absolute; bottom: 3vh; width: min(20vh, 21vw); height: min(30.6vh, 32vw); } .palSide.l { left: 2vw; } .palSide.r { right: 2vw; }
@@ -254,7 +251,7 @@
   @media (orientation: landscape) and (max-height: 480px) {   /* 휴대폰을 눕혔을 때: 첫 화면 친구를 빼고 카드를 줄여 덜 넘치게 */
     .peek { display: none; } body .menu button, body.baby .menu button, body:not(.baby) .menu button { min-height: 27vh; font-size: 18px; } body .menu button span, body.baby .menu button span { font-size: 40px; }
     body.baby .menu button { min-height: 44vh; } .lpcard, body.baby .lpcard { --s: 33vh; } #quizOpts .opt, body.baby #quizOpts .opt { --s: 29vh; }
-    #lpStars, #quizStars { display: none; } .screen { gap: 8px; } .asker .btn { margin-bottom: 4vh; }
+    .screen { gap: 8px; } .asker .btn { margin-bottom: 4vh; }
   }
   /* 글자를 완성하면 잠깐 올라와 축하 */
   #cheer { position: fixed; z-index: 45; left: 50%; bottom: 0; margin-left: -15vh; width: 30vh; height: 34vh; overflow: hidden; pointer-events: none; display: none; }
@@ -275,10 +272,23 @@
     0% { transform: translate(0,0) scale(.4); opacity: 1; }
     100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; }
   }
-  #banner {
-    position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
-    background: rgba(255,248,236,.85); font-size: min(9vw, 64px); font-weight: 800; z-index: 40; text-align: center;
-  }
+  /* ---------- 마무리 화면과 스티커 모음 (hangul.html, numbers.html 공통) ---------- */
+  #starBox { flex: none; display: flex; align-items: center; gap: 3px; min-height: 46px; padding: 6px 14px; border-radius: 30px; background: var(--card); color: var(--ink, inherit); font-family: inherit; font-size: 26px; font-weight: 800; border: none; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
+  #starBox i { font-style: normal; line-height: 1; font-size: min(25px, 3.4vw); filter: grayscale(1); opacity: .28; }
+  #starBox i.on { filter: none; opacity: 1; } #starBox i.new { animation: starIn .5s; } @keyframes starIn { 0% { transform: scale(0) rotate(-90deg); } 65% { transform: scale(1.5); } }
+  #starBox.book { min-height: var(--tap); padding: 0 20px; gap: 8px; cursor: pointer; } #starBox.book:active { transform: translateY(3px); box-shadow: none; }
+  @media (max-width: 500px) { #starBox:not(.book) { gap: 1px; padding: 6px 8px; } #starBox i { font-size: 2.9vw; } }   /* 휴대폰: 별 열 개도 한 줄에 */
+  #done, #album { position: relative; }
+  #gift { font-size: min(34vh, 42vw); line-height: 1.1; animation: giftIn .7s; } @keyframes giftIn { 0% { transform: scale(0) rotate(-20deg); } 65% { transform: scale(1.18) rotate(6deg); } }
+  #done .btns { display: flex; gap: 20px; } #done .btns button { min-height: calc(var(--tap) * 1.1); padding: 0 30px; border: none; border-radius: 40px; background: var(--card); color: inherit; font-family: inherit; font-size: min(32px, 5.4vw); font-weight: 900; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.14); }
+  #done .btns #again { background: #ff8a3d; color: #fff; } #done .btns button:active { transform: translateY(4px); box-shadow: none; }
+  .endPal { position: absolute; bottom: 3vh; width: min(20vh, 22vw); height: min(30.6vh, 33.6vw); } .endPal.l { left: 2.5vw; } .endPal.r { right: 2.5vw; }
+  #albumGrid { --n: 5; --s: min(calc((100vw - 60px) / var(--n) - 14px), calc((100vh - var(--head) - 40px) / (20 / var(--n)) - 14px), 150px); display: grid; grid-template-columns: repeat(var(--n), var(--s)); gap: 14px; }
+  @media (orientation: portrait) { #albumGrid { --n: 4; } #done { padding-bottom: 34vw; } }
+  .stk { position: relative; width: var(--s); height: var(--s); border-radius: 22%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: calc(var(--s) * .62); line-height: 1; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
+  .stk.no { background: rgba(255,255,255,.55); box-shadow: none; } .stk.no span { filter: brightness(0); opacity: .13; }
+  .stk.hop span { animation: starIn .45s; } .stk b { position: absolute; right: 6%; bottom: 5%; font-size: max(13px, calc(var(--s) * .17)); background: #ff8a3d; color: #fff; border-radius: 20px; padding: 2px 8px; }
+
 /* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
 :root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
 html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -292,7 +302,7 @@ img { -webkit-user-drag: none; }
 <header>
   <button id="homeBtn" aria-label="처음으로">🏠</button>
   <div id="title">한글 놀이터</div>
-  <div id="starBox">⭐ <span id="starCount">0</span></div>
+  <button id="starBox"></button>
 </header>
 
 <main>
@@ -352,7 +362,6 @@ img { -webkit-user-drag: none; }
       <button class="tab" data-lv="vow">모음</button>
       <button class="tab" data-lv="syl">글자</button>
     </div>
-    <div class="stars" id="quizStars"></div>
     <div class="asker"><div class="pal"></div><button class="btn big" id="quizSay">🔊 듣기</button></div>
     <div class="ask">소리를 듣고 맞는 글자를 눌러요</div>
     <div class="opts" id="quizOpts"></div>
@@ -389,7 +398,6 @@ img { -webkit-user-drag: none; }
 
   <!-- 듣고 그림 찾기: 낱말을 듣고 그림 카드를 고름 -->
   <section class="screen" id="listenpic">
-    <div class="stars" id="lpStars"></div>
     <div class="asker"><div class="pal"></div><button class="btn big" id="lpSay">🔊 듣기</button></div>
     <div class="lpcards" id="lpCards"></div>
   </section>
@@ -415,19 +423,26 @@ img { -webkit-user-drag: none; }
       </div>
     </div>
     <div id="matchMode" style="display:none; flex-direction:column; align-items:center; gap:14px">
-      <div class="stars" id="matchStars"></div>
       <div id="pic"></div>
       <div class="ask">그림에 맞는 낱말을 골라요</div>
       <div class="opts three" id="matchOpts"></div>
     </div>
     <div class="pal palSide l"></div><div class="pal palSide r"></div>
   </section>
+  <!-- 마무리: 별을 다 모으면 스티커 -->
+  <section class="screen" id="done">
+    <div class="pal endPal l"></div><div class="pal endPal r"></div>
+    <div id="gift"></div>
+    <div class="btns"><button id="again">🔄 한 번 더</button><button id="doneHome">🏠 그만</button></div>
+  </section>
+
+  <!-- 스티커 모음 -->
+  <section class="screen" id="album"><div id="albumGrid"></div></section>
 </main>
 
-<div id="banner"></div>
 <div id="cheer"><div class="pal"></div></div>
 
-<script src="voice/list.js?v=72b3b671"></script>
+<script src="voice/list.js?v=39ca37e4"></script>
 <script>
 /* ================= 한글 데이터 ================= */
 const CHO  = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -754,14 +769,6 @@ const goodTone = () => tone([660, 880, 1320]);
 const badTone = () => { tone([300, 220]); palBad(); };
 
 /* ================= 별 / 칭찬 ================= */
-let totalStars = 0;
-try { totalStars = +localStorage.getItem('hangulStars') || 0; } catch (e) {}
-$('starCount').textContent = totalStars;
-function addStar() {
-  palGood();
-  totalStars++; $('starCount').textContent = totalStars;
-  try { localStorage.setItem('hangulStars', totalStars); } catch (e) {}
-}
 function celebrate(el) {
   const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -775,10 +782,6 @@ function celebrate(el) {
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 1300);
   }
-}
-function banner(text, ms = 1800) {
-  const b = $('banner'); b.textContent = text; b.style.display = 'flex';
-  setTimeout(() => b.style.display = 'none', ms);
 }
 const PRAISE = ['잘했어요!', '맞았어요!', '최고예요!', '대단해요!', '참 잘했어요!'];
 
@@ -895,8 +898,54 @@ function palGood() {   // 맞혔을 때. 친구가 없는 화면(글자 만들�
 }
 const palBad = () => palsNow().forEach(e => palAct(e, 'think', 900));
 
+/* ================= 마무리 화면과 스티커 모음 =================
+   문제를 맞히면 머리줄의 별이 하나씩 차고, 다 차면 새 문제 대신 마무리 화면에서 스티커를 하나 받음. 첫 화면의 📒로 모은 스티커를 봄.
+   별 수는 goal(). 놀이를 나갔다 오면 별은 처음부터. 이 아래는 hangul.html과 numbers.html이 같으므로 함께 고침 (STICKERS, goal, scored, 저장 이름만 다름) */
+const STICKERS = ['🐶', '🐱', '🐼', '🦁', '🐸', '🦉', '🐢', '🐙', '🦀', '🐠', '🍎', '🍓', '🍉', '🥕', '🧁', '⛵', '🚁', '🎸', '⚽', '🌟'];
+const STICKER_KEY = 'hangul-stickers', OLD_STAR_KEY = 'hangulStars', goal = () => babyMode ? 5 : 10;
+const scored = () => lastGame === 'words' ? wordMode === 'match' : lastGame === 'compose' ? cmpMode !== 'free' : true;   // 낱말 카드와 마음대로 만들기는 별이 없음
+let stickers = null, wins = 0, lastGame = null;   // wins: 이번 판에서 맞힌 수
+try { stickers = JSON.parse(localStorage.getItem(STICKER_KEY)); } catch (e) {}
+if (!Array.isArray(stickers)) {   // 처음 한 번: 예전에 모은 별 10개마다 스티커 하나로 바꿔 줌 (10장까지)
+  let old = 0; try { old = +localStorage.getItem(OLD_STAR_KEY) || 0; } catch (e) {}
+  stickers = STICKERS.slice(0, Math.min(10, Math.floor(old / 10))); saveStickers();
+}
+function saveStickers() { try { localStorage.setItem(STICKER_KEY, JSON.stringify(stickers)); } catch (e) {} }
+function renderStars(pop) {
+  const b = $('starBox'), play = !!lastGame && $(lastGame).classList.contains('active'); b.style.visibility = play && scored() || $('home').classList.contains('active') ? '' : 'hidden';
+  b.classList.toggle('book', !play); b.setAttribute('aria-label', play ? `별 ${wins}개` : '스티커 모음');
+  b.innerHTML = play ? Array.from({ length: goal() }, (_, i) => `<i class="${i < wins ? 'on' : ''}${pop && i === wins - 1 ? ' new' : ''}">⭐</i>`).join('') : `📒 <span>${new Set(stickers).size}</span>`;
+}
+function winStar() { wins++; renderStars(true); }
+// 새 문제를 내기 전에 부름. 별이 다 찼으면 하던 말을 마친 뒤 마무리 화면으로 가고 true
+function roundOver() {
+  if (!lastGame || wins < goal()) return false;
+  const g = lastGame, w = wins, t = performance.now() + 3000, go = () => { if (lastGame !== g || wins !== w || !$(g).classList.contains('active')) return; if (VOICE.talking() && performance.now() < t) setTimeout(go, 120); else show('done'); };
+  go(); return true;
+}
+function startRound(id) { if (!['home', 'done', 'album'].includes(id)) { lastGame = id; wins = 0; } renderStars(); if (id === 'done') giveSticker(); if (id === 'album') renderAlbum(); }
+function giveSticker() {   // 아직 없는 것부터. 다 모았으면 가장 적은 것
+  const n = s => stickers.filter(x => x === s).length, min = Math.min(...STICKERS.map(n)), s = pick(STICKERS.filter(x => n(x) === min));
+  stickers.push(s); saveStickers(); wins = 0;
+  const g = $('gift'); g.textContent = s; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+  tone([523, 659, 784, 1047]); palGood(); setTimeout(() => { if ($('done').classList.contains('active')) { celebrate(g); speak(['스티커를 받았어요!', '한 번 더 할까요?']); } }, 400);
+}
+function renderAlbum() {
+  const g = $('albumGrid'); g.innerHTML = '';
+  STICKERS.forEach(s => {
+    const n = stickers.filter(x => x === s).length, d = document.createElement('div'); d.className = 'stk' + (n ? '' : ' no'); d.innerHTML = `<span>${s}</span>` + (n > 1 ? `<b>${n}</b>` : '');
+    if (n) d.onclick = () => { tone([660, 990]); d.classList.remove('hop'); void d.offsetWidth; d.classList.add('hop'); };
+    g.appendChild(d);
+  });
+  speak('스티커를 모아 봐요!');
+}
+$('starBox').onclick = () => { if ($('home').classList.contains('active')) show('album'); };
+$('again').onclick = () => show(lastGame || 'home');
+$('doneHome').onclick = () => show('home');
+renderStars();
+
 /* ================= 화면 전환 ================= */
-const TITLES = { home: '한글 놀이터', compose: '글자 만들기', quiz: '듣고 고르기', trace: '따라 쓰기', words: '그림 단어', listenpic: '듣고 그림 찾기' };
+const TITLES = { home: '한글 놀이터', compose: '글자 만들기', quiz: '듣고 고르기', trace: '따라 쓰기', words: '그림 단어', listenpic: '듣고 그림 찾기', done: '참 잘했어요!', album: '스티커 모음' };
 function show(id) {
   shownAt = performance.now();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
@@ -906,6 +955,7 @@ function show(id) {
   clearTimeout(lpIdleT);
   VOICE.stop();
   ms.round++;
+  startRound(id);
   if (id === 'compose') setCmpMode(cmpMode);
   if (id === 'quiz') newQuiz();
   if (id === 'trace') { resizeTrace(); startLetter(); }
@@ -975,6 +1025,7 @@ function clearHint() { document.querySelectorAll('#compose .key.hint').forEach(k
 
 function setCmpMode(m) {
   cmpMode = m;
+  renderStars();
   setTabs($('cmpModes'), $('cmpModes').querySelector(`[data-m="${m}"]`));
   const mis = m === 'mission';
   $('missionBox').style.display = mis ? 'flex' : 'none';
@@ -1084,10 +1135,10 @@ function missionTap(j, btn) {
   ms.si++;
   renderMission();
   if (ms.si < ms.syls.length) { tone([660, 880]); speak(ms.syls[ms.si - 1]); syncVGroup(); return; }
-  ms.lock = true; goodTone(); addStar(); celebrate($('mSlots'));
+  ms.lock = true; goodTone(); winStar(); celebrate($('mSlots'));
   setTimeout(() => speak([ms.word + '!', pick(PRAISE)]), 300);
   const r = ms.round;
-  setTimeout(() => { if (r === ms.round) newMission(); }, 2800);
+  setTimeout(() => { if (r === ms.round && !roundOver()) newMission(); }, 2800);
 }
 $('mCat').onclick = () => {
   ms.cat = catOrder[(catOrder.indexOf(ms.cat) + 1) % catOrder.length];
@@ -1102,6 +1153,7 @@ setVGroup(0);
 /* ================= 반응이 없을 때 안내 =================
    8초 동안 아무것도 누르지 않으면 다시 말하고 누를 곳을 반짝이게 합니다. 그 뒤 12초마다 반복 (듣고 그림 찾기는 lpResetIdle) */
 const IDLE = {
+  done: () => { speak('한 번 더 할까요?'); return [$('again')]; },
   home: () => { if (document.hidden) return []; speak('무엇을 하고 놀까요?'); return [...document.querySelectorAll('#home [data-go]')].filter(e => e.offsetWidth); },
   compose: () => {
     if (cmpMode === 'free') return free.c ? (free.v ? [] : [$('vowKeys')]) : [$('consKeys')];
@@ -1127,7 +1179,7 @@ document.addEventListener('pointerdown', resetIdle, true); resetIdle();
 
 /* ================= 공통: 고르기 문제 ================= */
 // q = { answer, options[], say(optional), wordStyle }
-function runChoice(box, starBox, q, state, onNext) {
+function runChoice(box, q, state, onNext) {
   box.innerHTML = '';
   state.locked = false;
   const round = state.round = (state.round || 0) + 1;   // 탭/화면이 바뀌면 이전 타이머 무시
@@ -1140,12 +1192,9 @@ function runChoice(box, starBox, q, state, onNext) {
       if (state.locked || b.classList.contains('wrong')) return;
       if (o === q.answer) {
         state.locked = true; b.classList.add('right');
-        goodTone(); celebrate(b); addStar();
-        state.streak++;
-        starBox.textContent = '⭐'.repeat(state.streak % 10 || (state.streak ? 10 : 0));
+        goodTone(); celebrate(b); winStar();
         setTimeout(() => speak(q.praiseSay ? [q.praiseSay + '!', pick(PRAISE)] : pick(PRAISE)), 350);
-        if (state.streak % 10 === 0) setTimeout(() => banner('🎉 별 10개 모았어요! 🎉'), 900);
-        setTimeout(next, state.streak % 10 === 0 ? 2800 : 1700);
+        setTimeout(next, 1700);
       } else {
         b.classList.add('wrong', 'shake'); badTone();
         setTimeout(() => b.classList.remove('shake'), 450);
@@ -1158,7 +1207,7 @@ function runChoice(box, starBox, q, state, onNext) {
 
 /* ================= 듣고 고르기 ================= */
 let quizLv = 'cons', lastQ = null;
-const quizState = { streak: 0, locked: false, round: 0 };
+const quizState = { locked: false, round: 0 };
 let quizQ = null;
 function makeQuiz(lv) {
   let answer, options, say;
@@ -1187,19 +1236,20 @@ function makeQuiz(lv) {
   return { answer, options, say };
 }
 function newQuiz() {
+  if (roundOver()) return;
   quizQ = makeQuiz(quizLv);
   if (babyMode) {   // 아기 모드: 보기 2개만
     const other = pick(quizQ.options.filter(o => o !== quizQ.answer));
     quizQ.options = shuffle([quizQ.answer, other]);
   }
-  runChoice($('quizOpts'), $('quizStars'), quizQ, quizState, newQuiz);
+  runChoice($('quizOpts'), quizQ, quizState, newQuiz);
   setTimeout(() => speak(quizQ.say), 300);
 }
 $('quizSay').onclick = () => quizQ && speak(quizQ.say);
 $('quizTabs').onclick = e => {
   const t = e.target.closest('.tab'); if (!t) return;
   setTabs($('quizTabs'), t); quizLv = t.dataset.lv; lastQ = null;
-  quizState.streak = 0; $('quizStars').textContent = '';
+ 
   newQuiz();
 };
 
@@ -1438,10 +1488,10 @@ function passStroke() {
   if (tr.cur < tr.strokes.length) { tone([784, 1047]); renderGuide(); return; }
   // 글자 완성
   tr.done = true; renderGuide();
-  goodTone(); celebrate($('traceWrap')); addStar();
+  goodTone(); celebrate($('traceWrap')); winStar();
   setTimeout(() => speak(pick(PRAISE)), 350);
   const myTr = tr;
-  setTimeout(() => { if (tr === myTr && $('trace').classList.contains('active')) traceGo(1); }, 1800);
+  setTimeout(() => { if (tr === myTr && $('trace').classList.contains('active') && !roundOver()) traceGo(1); }, 1800);
 }
 function failStroke(quiet = false) {
   drawing = false;
@@ -1536,7 +1586,6 @@ function refreshWordList() {
   wordList = onlyNoBatchim ? base.filter(w => noBatchim(w[1])) : base;
   if (!wordList.length) wordList = base;   // 걸러서 하나도 없으면 전체 사용
   wordOrder = shuffle(wordList); wordIdx = 0; lastWord = null;
-  matchState.streak = 0; $('matchStars').textContent = '';
   wordMode === 'card' ? showCard() : newMatch();
 }
 // 카테고리 버튼 만들기
@@ -1574,9 +1623,10 @@ $('cardNext').onclick = () => cardGo(1);
 $('cardSay').onclick = () => speak(wordOrder[wordIdx][1]);
 $('wordCard').onclick = () => speak(wordOrder[wordIdx][1]);
 
-const matchState = { streak: 0, locked: false, round: 0 };
+const matchState = { locked: false, round: 0 };
 let lastWord = null;
 function newMatch() {
+  if (roundOver()) return;
   let item; do { item = pick(wordList); } while (item[1] === lastWord && wordList.length > 1);
   lastWord = item[1];
   // 보기는 같은 카테고리에서, 모자라면 전체에서 채움
@@ -1584,7 +1634,7 @@ function newMatch() {
   if (others.length < 2) others = others.concat(shuffle(WORDS.filter(w => w[1] !== item[1] && !others.includes(w))).slice(0, 2 - others.length));
   others = others.map(w => w[1]);
   $('pic').innerHTML = picHTML(item[0]);
-  runChoice($('matchOpts'), $('matchStars'),
+  runChoice($('matchOpts'),
     { answer: item[1], options: shuffle([item[1], ...others]), wordStyle: true, praiseSay: item[1] },
     matchState, newMatch);
 }
@@ -1594,13 +1644,13 @@ $('wordTabs').onclick = e => {
   wordMode = t.dataset.mode;
   $('cardMode').style.display = wordMode === 'card' ? 'contents' : 'none';
   $('matchMode').style.display = wordMode === 'match' ? 'flex' : 'none';
-  wordMode === 'card' ? showCard() : newMatch();
+  renderStars(); wordMode === 'card' ? showCard() : newMatch();
 };
 
 /* ================= 듣고 그림 찾기 ================= */
 // 낱말을 소리로 듣고 그림 카드 중에서 고름. 아기 모드는 카드 2장(서로 다른 분류에서), 언니·형 모드는 3장(같은 분류 우선)
 const WORD_CAT = new Map(CATS.flatMap(c => c.words.map(w => [w[1], c.id])));
-const lpState = { streak: 0, round: 0, locked: false };
+const lpState = { round: 0, locked: false };
 /* 아이 손가락용 누르기: click 대신 Pointer Events로 받음.
    click은 누르는 동안 손가락이 조금 미끄러지거나, 다른 손가락·손바닥이 화면에 닿아 있으면(화면 고정 코드가 두 손가락 터치를 막음) 생기지 않아
    카드가 눌리지 않을 때가 있었음. 손가락을 뗀 곳이 카드 근처(여유 30px)면 누른 것으로 봄 */
@@ -1624,6 +1674,7 @@ function lpResetIdle() {   // 8초 동안 반응이 없으면 다시 읽어 주�
   lpIdleT = setTimeout(fire, 8000);
 }
 function newListenPic() {
+  if (roundOver()) return;
   const round = ++lpState.round; lpState.locked = false;
   let item; do { item = pick(WORDS); } while (item[1] === lpLast && WORDS.length > 1);
   lpItem = item; lpLast = item[1];
@@ -1640,11 +1691,9 @@ function newListenPic() {
     onTap(b, () => {
       if (lpState.locked || b.classList.contains('wrong') || round !== lpState.round) return;
       if (w === item) {
-        lpState.locked = true; b.classList.add('right'); goodTone(); celebrate(b); addStar();
-        lpState.streak++; $('lpStars').textContent = '⭐'.repeat(lpState.streak % 10 || (lpState.streak ? 10 : 0));
+        lpState.locked = true; b.classList.add('right'); goodTone(); celebrate(b); winStar();
         setTimeout(() => { if (round === lpState.round) speak([`${item[1]}!`, pick(PRAISE)]); }, 350);
-        if (lpState.streak % 10 === 0) setTimeout(() => banner('🎉 별 10개 모았어요! 🎉'), 900);
-        setTimeout(() => { if (round === lpState.round) newListenPic(); }, lpState.streak % 10 === 0 ? 2800 : 2000);
+        setTimeout(() => { if (round === lpState.round) newListenPic(); }, 2000);
       } else {
         b.classList.add('wrong', 'shake'); badTone();
         setTimeout(() => b.classList.remove('shake'), 450);
@@ -1668,7 +1717,7 @@ function applyMode() {
   document.body.classList.toggle('baby', babyMode);
   $('modeBtn').textContent = babyMode ? '👶 아기 모드' : '🧒 언니·형 모드';
   // 듣고 고르기: 아기 모드는 '글자', 아니면 '자음'부터
-  quizLv = babyMode ? 'syl' : 'cons'; lastQ = null; quizState.streak = 0; $('quizStars').textContent = '';
+  quizLv = babyMode ? 'syl' : 'cons'; lastQ = null;
   setTabs($('quizTabs'), $('quizTabs').querySelector(`[data-lv="${quizLv}"]`));
   // 그림 단어: 아기 모드는 전체 카테고리의 받침 없는 낱말 카드만
   wordMode = 'card'; $('cardMode').style.display = 'contents'; $('matchMode').style.display = 'none';
@@ -1684,7 +1733,7 @@ function applyMode() {
 // BATCHIM: 낱말 빈도로 고른 글자 가운데 MeloTTS 발음이 또렷한 것만. 한 글자 음성은 흐린 것이 많아, 늘릴 때는 발음을 꼭 확인합니다.
 const BATCHIM = '각간갈갔강건걸것겠결겸곤곧골곳관광국군굴궁권균글금긴김깊깐꼭꿀꿈꿍끌끔끝난날남납낸냈냥널넘넣년논놀놈농높놓는늘능늦닉닌님단담던됐된됨득든듣들등딱땅떡떤떨뜻란랜램략량런럴럼렉렌롯률른를링막만많맘맞맥맨먼멀멋면명몇목몸못묻뭘민밀및반밤백뱀범법벤벽변병본볼봉봤분불붙빈빛뿐살삶삼색생설섬성센션속솔솜송순술숨쉽습슷승식신실심십싱싶쌀쓸씀씩악않알암앙앞액앤약언엄업없엇엔엘염영온올완왔왕욕용울웃월웹육윤율윷은음응일잃있작잔잘잠잡잼적절점접정젠졌존졸좀종좋준줄중즉즐진질짐집짓짝짱쪽착찬참창찾천철첫청쳤촌총춘출춤충측친칠침칭칼캠컨컬컴콘콜콩쿵큰클큼킹탁탄탈탐탑턴털텐텔템통특튼틀틴팀팅팔팬편평폭폰퐁풀품풍핀핑한할함합항핵했향헌혁현혈혼홀홈홍확환황훈흔흙흥힘';
 function voiceLines() {
-  const L = ['무엇을 하고 놀까요?', ...PRAISE, '다시 해 볼까요?', '아기 모드', '언니 형 모드'];
+  const L = ['무엇을 하고 놀까요?', '스티커를 받았어요!', '한 번 더 할까요?', '스티커를 모아 봐요!', ...PRAISE, '다시 해 볼까요?', '아기 모드', '언니 형 모드'];
   const consKeys = Object.keys(CONS_NAME);                       // 기본 자음 + 쌍자음
   const names = [...consKeys.map(c => CONS_NAME[c]), ...JUNG.map(jamoSay)];
   names.forEach(n => L.push(n, `${n}${josa(n)} 찾아 볼까요?`));   // 자모 이름, 낱말 만들기 도움말

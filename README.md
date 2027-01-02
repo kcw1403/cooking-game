@@ -59,4 +59,4 @@ GitHub Pages가 `main` 브랜치의 루트(`/`)를 그대로 배포합니다. �
 
 - 요리 놀이 주방 배경: [Kitchen Background (4 styles)](https://opengameart.org/content/kitchen-background-4-styles), Joseph Crown(jcrown41), CC0. 일부를 잘라 흐리게 함
 - 요리 놀이 3D 그림, 색칠 놀이 병아리·앵무새·꿀벌·달팽이·고슴도치 그림(Flat SVG를 색칠 칸으로 바꿈): [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT 라이선스, `img/fluent/LICENSE`)
-- 음성: Microsoft Azure Speech 텍스트 음성 변환(ko-KR-SunHiNeural)으로 만든 mp3. 생각 놀이터와 아이스크림 가게의 안내와 손님 주문 257개, 한글 놀이터의 받침 글자 322개, 색칠 놀이의 지우개·특별한 크레용 안내 3개, 카드 짝 맞추기 안내 1개, 첫 화면과 그림책 안내 2개는 [MeloTTS](https://github.com/myshell-ai/MeloTTS) 한국어 모델(MIT 라이선스)로 만든 mp3
+- 음성: Microsoft Azure Speech 텍스트 음성 변환(ko-KR-SunHiNeural)으로 만든 mp3. 생각 놀이터와 아이스크림 가게의 안내와 손님 주문 257개, 한글 놀이터의 받침 글자 322개, 색칠 놀이의 지우개·특별한 크레용 안내 3개, 카드 짝 맞추기 안내 1개, 첫 화면과 그림책 안내 2개, 스티커 모음 안내 1개는 [MeloTTS](https://github.com/myshell-ai/MeloTTS) 한국어 모델(MIT 라이선스)로 만든 mp3

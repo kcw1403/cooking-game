@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1885개, 글자 11013자
+# 문장 1886개, 글자 11024자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 0cdbddad	무엇을 하고 놀까요?	index,hangul,numbers,think,icecream
 41857883	요리 놀이	index
@@ -84,6 +84,9 @@ e1b5d388	김밥 완성! 김밥을 하나씩 눌러서 냠냠 먹어요!	cooking
 db3e36c2	빨간 버튼을 꾹 누르고 있으면 믹서가 돌아가요!	cooking
 0eded171	믹서 통을 꾹 잡고 컵으로 옮겨서 따라요!	cooking
 b8a21865	빨대를 눌러서 컵에 꽂아요!	cooking
+34c0c39b	스티커를 받았어요!	hangul,numbers,think
+92382050	한 번 더 할까요?	hangul,numbers,think
+11d67458	스티커를 모아 봐요!	hangul,numbers
 8366f1de	맞았어요!	hangul,numbers,think,icecream
 c3c83526	다시 해 볼까요?	hangul,think,icecream
 2ef6076f	아기 모드	hangul
@@ -1651,8 +1654,6 @@ d42abcf4	손님이 말한 만큼 담아 주세요!	think
 822aa15e	같은 종류끼리 담아 보세요!	think
 aa204480	이번에는 다르게 나눠 볼까요?	think
 948fac91	짝을 찾았어요!	think
-34c0c39b	스티커를 받았어요!	think
-92382050	한 번 더 할까요?	think
 f6f94b1c	사과 한 개 주세요!	think
 01bffb12	사과 하나랑	think
 769320a0	사과 두 개 주세요!	think

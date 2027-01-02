@@ -32,7 +32,6 @@
   #homeBtn { flex: none; font-size: calc(var(--tap) * .52); width: var(--tap); height: var(--tap); border-radius: 22px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); }
   #homeBtn:active { transform: translateY(3px); box-shadow: none; }
   #title { font-size: 30px; font-weight: 800; flex: 1; }
-  #starBox { font-size: 26px; font-weight: 800; background: var(--card); padding: 8px 16px; border-radius: 30px; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
 
   main { height: calc(100% - var(--head) - env(safe-area-inset-top)); }
   .screen { display: none; height: 100%; padding: 8px 20px 20px; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
@@ -152,6 +151,23 @@
 .pal .ar,.pal .al{transform-box:fill-box;transition:transform .3s;}.pal .ar{transform-origin:15% 10%;}.pal .al{transform-origin:85% 10%;}
 .pal.happy .al{transform:rotate(110deg);}.pal.wave .ar{animation:cgWave .28s 6 alternate ease-in-out;}@keyframes cgWave{from{transform:rotate(-95deg)}to{transform:rotate(-140deg)}}
 
+  /* ---------- 마무리 화면과 스티커 모음 (hangul.html, numbers.html 공통) ---------- */
+  #starBox { flex: none; display: flex; align-items: center; gap: 3px; min-height: 46px; padding: 6px 14px; border-radius: 30px; background: var(--card); color: var(--ink, inherit); font-family: inherit; font-size: 26px; font-weight: 800; border: none; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
+  #starBox i { font-style: normal; line-height: 1; font-size: min(25px, 3.4vw); filter: grayscale(1); opacity: .28; }
+  #starBox i.on { filter: none; opacity: 1; } #starBox i.new { animation: starIn .5s; } @keyframes starIn { 0% { transform: scale(0) rotate(-90deg); } 65% { transform: scale(1.5); } }
+  #starBox.book { min-height: var(--tap); padding: 0 20px; gap: 8px; cursor: pointer; } #starBox.book:active { transform: translateY(3px); box-shadow: none; }
+  @media (max-width: 500px) { #starBox:not(.book) { gap: 1px; padding: 6px 8px; } #starBox i { font-size: 2.9vw; } }   /* 휴대폰: 별 열 개도 한 줄에 */
+  #done, #album { position: relative; }
+  #gift { font-size: min(34vh, 42vw); line-height: 1.1; animation: giftIn .7s; } @keyframes giftIn { 0% { transform: scale(0) rotate(-20deg); } 65% { transform: scale(1.18) rotate(6deg); } }
+  #done .btns { display: flex; gap: 20px; } #done .btns button { min-height: calc(var(--tap) * 1.1); padding: 0 30px; border: none; border-radius: 40px; background: var(--card); color: inherit; font-family: inherit; font-size: min(32px, 5.4vw); font-weight: 900; white-space: nowrap; box-shadow: 0 6px 0 rgba(0,0,0,.14); }
+  #done .btns #again { background: #ff8a3d; color: #fff; } #done .btns button:active { transform: translateY(4px); box-shadow: none; }
+  .endPal { position: absolute; bottom: 3vh; width: min(20vh, 22vw); height: min(30.6vh, 33.6vw); } .endPal.l { left: 2.5vw; } .endPal.r { right: 2.5vw; }
+  #albumGrid { --n: 5; --s: min(calc((100vw - 60px) / var(--n) - 14px), calc((100vh - var(--head) - 40px) / (20 / var(--n)) - 14px), 150px); display: grid; grid-template-columns: repeat(var(--n), var(--s)); gap: 14px; }
+  @media (orientation: portrait) { #albumGrid { --n: 4; } #done { padding-bottom: 34vw; } }
+  .stk { position: relative; width: var(--s); height: var(--s); border-radius: 22%; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: calc(var(--s) * .62); line-height: 1; box-shadow: 0 4px 0 rgba(0,0,0,.08); }
+  .stk.no { background: rgba(255,255,255,.55); box-shadow: none; } .stk.no span { filter: brightness(0); opacity: .13; }
+  .stk.hop span { animation: starIn .45s; } .stk b { position: absolute; right: 6%; bottom: 5%; font-size: max(13px, calc(var(--s) * .17)); background: #ff8a3d; color: #fff; border-radius: 20px; padding: 2px 8px; }
+
 /* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
 :root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
 html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -159,14 +175,14 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=72b3b671"></script>
+<script src="voice/list.js?v=39ca37e4"></script>
 </head>
 <body>
 <div id="field" aria-hidden="true"></div>
 <header>
   <button id="homeBtn" aria-label="처음으로">🏠</button>
   <div id="title">숫자 놀이터</div>
-  <div id="starBox">⭐ <span id="starCount">0</span></div>
+  <button id="starBox"></button>
 </header>
 
 <main>
@@ -206,6 +222,15 @@ img { -webkit-user-drag: none; }
     <div class="ask" id="cmpAsk"></div>
     <div class="plates" id="plates"></div>
   </section>
+  <!-- 마무리: 별을 다 모으면 스티커 -->
+  <section class="screen" id="done">
+    <div class="pal endPal l"></div><div class="pal endPal r"></div>
+    <div id="gift"></div>
+    <div class="btns"><button id="again">🔄 한 번 더</button><button id="doneHome">🏠 그만</button></div>
+  </section>
+
+  <!-- 스티커 모음 -->
+  <section class="screen" id="album"><div id="albumGrid"></div></section>
 </main>
 
 <script>
@@ -440,10 +465,6 @@ function bubNum(b, n) { b.className = 'bub'; void b.offsetWidth; b.className = '
 const goodTone = () => tone([660, 880, 1100]), badTone = () => { tone([300, 220]); palBad(); }, tick = n => tone([400 + n * 50]);
 
 /* ---------- 별, 칭찬 ---------- */
-let stars = 0;
-try { stars = +localStorage.getItem('num-stars') || 0; } catch (e) {}
-$('starCount').textContent = stars;
-function addStar() { stars++; $('starCount').textContent = stars; try { localStorage.setItem('num-stars', stars); } catch (e) {} }
 function celebrate(el) {
   const r = el.getBoundingClientRect();
   for (let i = 0; i < 8; i++) {
@@ -474,7 +495,7 @@ function makeOpts(box, answer, count, onRight, again) {
     const b = document.createElement('button'); b.className = 'opt'; b.textContent = n;
     b.onclick = () => {
       if (locked || b.classList.contains('wrong')) return;
-      if (n === answer) { locked = true; b.classList.add('right'); goodTone(); palGood(); celebrate(b); addStar(); onRight(b); }
+      if (n === answer) { locked = true; b.classList.add('right'); goodTone(); palGood(); celebrate(b); winStar(); onRight(b); }
       else { b.classList.add('wrong'); shake(b); badTone(); setTimeout(again, 400); }
     };
     box.appendChild(b);
@@ -491,6 +512,7 @@ function layItems(box, n, thing) {
 
 /* ================= 하나씩 세기 ================= */
 function newCount() {
+  if (roundOver()) return;
   const n = newN(), thing = pick(THINGS); let c = 0;
   bubAsk($('countBub'), '하나씩 눌러서 세어 봐요!');
   const its = layItems($('countItems'), n, thing);
@@ -502,7 +524,7 @@ function newCount() {
     if (c === n) {
       later(() => {
         const big = $('countBub'); bubNum(big, n); palGood();
-        goodTone(); celebrate(big); addStar(); speak(`모두 ${NATIVE[n]}! 숫자 ${SINO[n]}`);
+        goodTone(); celebrate(big); winStar(); speak(`모두 ${NATIVE[n]}! 숫자 ${SINO[n]}`);
       }, 600);
       afterTalk(newCount, 3300);
     }
@@ -514,6 +536,7 @@ function newCount() {
 let listenN = 0;
 const listenSay = () => speak(`${NATIVE[listenN]}! 숫자 ${eul(SINO[listenN])} 찾아요!`);
 function newListen() {
+  if (roundOver()) return;
   listenN = newN();
   makeOpts($('listenOpts'), listenN, 3, () => { later(() => speak([`${SINO[listenN]}!`, pick(PRAISE)]), 300); afterTalk(newListen, 1600); }, listenSay);
   later(listenSay, 300);
@@ -523,6 +546,7 @@ $('listenSay').onclick = () => { listenSay(); palsNow().forEach(palHop); };
 /* ================= 몇 개일까? ================= */
 let hmN = 0;
 function newHowMany() {
+  if (roundOver()) return;
   hmN = newN(); const thing = pick(THINGS); let c = 0;
   const its = layItems($('hmItems'), hmN, thing);
   its.forEach(it => it.onclick = () => {   // 그림을 누르면 하나씩 세어 줌 (도움용)
@@ -541,6 +565,7 @@ let cmpQ = null;
 const cmpResult = (more, big, small) => more ? `${COUNTER[big]} 개가 ${COUNTER[small]} 개보다 많아요!` : `${COUNTER[small]} 개가 ${COUNTER[big]} 개보다 적어요!`;
 const cmpSay = () => speak(cmpQ.more ? '어느 쪽이 더 많을까요?' : '어느 쪽이 더 적을까요?');
 function newCompare() {
+  if (roundOver()) return;
   // 두 접시의 개수 차이는 2개 이상 (1개 차이는 3세가 눈으로 비교하기 어려움)
   let a, b; do { a = 1 + rand(MAX); b = 1 + rand(MAX); } while (Math.abs(a - b) < 2);
   // 두 접시의 한 줄 개수를 같게 맞춰서, 줄 길이로 비교할 수 있게
@@ -561,7 +586,7 @@ function newCompare() {
     p.onclick = () => {
       if (locked || p.classList.contains('wrong')) return;
       if (right) {
-        locked = true; cmpCountId++; p.classList.add('right'); goodTone(); palGood([col.querySelector('.pal')]); celebrate(p); addStar();
+        locked = true; cmpCountId++; p.classList.add('right'); goodTone(); palGood([col.querySelector('.pal')]); celebrate(p); winStar();
         later(() => speak([cmpResult(more, Math.max(a, b), Math.min(a, b)), pick(PRAISE)]), 300);
         afterTalk(newCompare, 2200);
       } else { cmpCountId++; p.classList.add('wrong'); shake(p); badTone(); setTimeout(cmpSay, 400); }
@@ -598,7 +623,7 @@ function countPlate(plate, btn, n) {
 // 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
-  const L = ['무엇을 하고 놀까요?', '일부터 오까지', '일부터 십까지', '하나씩 눌러서 세어 봐요!', '몇 개일까요?', '그림을 하나씩 눌러서 세어 봐요!',
+  const L = ['무엇을 하고 놀까요?', '스티커를 받았어요!', '한 번 더 할까요?', '스티커를 모아 봐요!', '일부터 오까지', '일부터 십까지', '하나씩 눌러서 세어 봐요!', '몇 개일까요?', '그림을 하나씩 눌러서 세어 봐요!',
     '몇 개일까요? 그림을 하나씩 눌러서 세어 봐요!', '어느 쪽이 더 많을까요?', '어느 쪽이 더 적을까요?', ...PRAISE];
   for (let n = 1; n <= 10; n++) {
     L.push(NATIVE[n], `모두 ${NATIVE[n]}! 숫자 ${SINO[n]}`, `${NATIVE[n]}! 숫자 ${eul(SINO[n])} 찾아요!`, `${SINO[n]}!`,
@@ -611,6 +636,7 @@ function voiceLines() {
 /* ================= 반응이 없을 때 다시 안내 ================= */
 // 놀이 화면에서 8초 동안 아무것도 누르지 않으면 문제를 다시 읽고 누를 곳을 반짝이게 합니다. 그 뒤로는 12초마다 반복합니다.
 const IDLE = {
+  done: () => { speak('한 번 더 할까요?'); return [$('again')]; },
   home: () => { if (document.hidden) return []; speak('무엇을 하고 놀까요?'); return [...document.querySelectorAll('#home [data-go]')]; },
   count: () => { speak('하나씩 눌러서 세어 봐요!'); return document.querySelector('#countItems .item:not(.on)'); },
   listen: () => { listenSay(); return $('listenSay'); },
@@ -627,8 +653,54 @@ function resetIdle() {
 }
 document.addEventListener('pointerdown', resetIdle, true); resetIdle();
 
+/* ================= 마무리 화면과 스티커 모음 =================
+   문제를 맞히면 머리줄의 별이 하나씩 차고, 다 차면 새 문제 대신 마무리 화면에서 스티커를 하나 받음. 첫 화면의 📒로 모은 스티커를 봄.
+   별 수는 goal(). 놀이를 나갔다 오면 별은 처음부터. 이 아래는 hangul.html과 numbers.html이 같으므로 함께 고침 (STICKERS, goal, scored, 저장 이름만 다름) */
+const STICKERS = ['🐯', '🐮', '🐵', '🦒', '🐘', '🦔', '🐳', '🦜', '🐞', '🐌', '🍇', '🍒', '🍍', '🌽', '🍪', '🚒', '🚲', '🎺', '🏀', '🌙'];
+const STICKER_KEY = 'num-stickers', OLD_STAR_KEY = 'num-stars', goal = () => MAX === 5 ? 5 : 10;
+const scored = () => true;
+let stickers = null, wins = 0, lastGame = null;   // wins: 이번 판에서 맞힌 수
+try { stickers = JSON.parse(localStorage.getItem(STICKER_KEY)); } catch (e) {}
+if (!Array.isArray(stickers)) {   // 처음 한 번: 예전에 모은 별 10개마다 스티커 하나로 바꿔 줌 (10장까지)
+  let old = 0; try { old = +localStorage.getItem(OLD_STAR_KEY) || 0; } catch (e) {}
+  stickers = STICKERS.slice(0, Math.min(10, Math.floor(old / 10))); saveStickers();
+}
+function saveStickers() { try { localStorage.setItem(STICKER_KEY, JSON.stringify(stickers)); } catch (e) {} }
+function renderStars(pop) {
+  const b = $('starBox'), play = !!lastGame && $(lastGame).classList.contains('active'); b.style.visibility = play && scored() || $('home').classList.contains('active') ? '' : 'hidden';
+  b.classList.toggle('book', !play); b.setAttribute('aria-label', play ? `별 ${wins}개` : '스티커 모음');
+  b.innerHTML = play ? Array.from({ length: goal() }, (_, i) => `<i class="${i < wins ? 'on' : ''}${pop && i === wins - 1 ? ' new' : ''}">⭐</i>`).join('') : `📒 <span>${new Set(stickers).size}</span>`;
+}
+function winStar() { wins++; renderStars(true); }
+// 새 문제를 내기 전에 부름. 별이 다 찼으면 하던 말을 마친 뒤 마무리 화면으로 가고 true
+function roundOver() {
+  if (!lastGame || wins < goal()) return false;
+  const g = lastGame, w = wins, t = performance.now() + 3000, go = () => { if (lastGame !== g || wins !== w || !$(g).classList.contains('active')) return; if (VOICE.talking() && performance.now() < t) setTimeout(go, 120); else show('done'); };
+  go(); return true;
+}
+function startRound(id) { if (!['home', 'done', 'album'].includes(id)) { lastGame = id; wins = 0; } renderStars(); if (id === 'done') giveSticker(); if (id === 'album') renderAlbum(); }
+function giveSticker() {   // 아직 없는 것부터. 다 모았으면 가장 적은 것
+  const n = s => stickers.filter(x => x === s).length, min = Math.min(...STICKERS.map(n)), s = pick(STICKERS.filter(x => n(x) === min));
+  stickers.push(s); saveStickers(); wins = 0;
+  const g = $('gift'); g.textContent = s; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = '';
+  tone([523, 659, 784, 1047]); palGood(); setTimeout(() => { if ($('done').classList.contains('active')) { celebrate(g); speak(['스티커를 받았어요!', '한 번 더 할까요?']); } }, 400);
+}
+function renderAlbum() {
+  const g = $('albumGrid'); g.innerHTML = '';
+  STICKERS.forEach(s => {
+    const n = stickers.filter(x => x === s).length, d = document.createElement('div'); d.className = 'stk' + (n ? '' : ' no'); d.innerHTML = `<span>${s}</span>` + (n > 1 ? `<b>${n}</b>` : '');
+    if (n) d.onclick = () => { tone([660, 990]); d.classList.remove('hop'); void d.offsetWidth; d.classList.add('hop'); };
+    g.appendChild(d);
+  });
+  speak('스티커를 모아 봐요!');
+}
+$('starBox').onclick = () => { if ($('home').classList.contains('active')) show('album'); };
+$('again').onclick = () => show(lastGame || 'home');
+$('doneHome').onclick = () => show('home');
+renderStars();
+
 /* ================= 화면 전환 ================= */
-const TITLES = { home: '숫자 놀이터', count: '하나씩 세기', listen: '듣고 고르기', howmany: '몇 개일까?', compare: '많다 적다' };
+const TITLES = { home: '숫자 놀이터', count: '하나씩 세기', listen: '듣고 고르기', howmany: '몇 개일까?', compare: '많다 적다', done: '참 잘했어요!', album: '스티커 모음' };
 const START = { count: newCount, listen: newListen, howmany: newHowMany, compare: newCompare };
 function show(id) {
   shownAt = performance.now();
@@ -638,6 +710,7 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   $('title').textContent = TITLES[id];
   curScreen = id;
+  startRound(id);
   if (START[id]) START[id]();
   resetIdle();
 }
