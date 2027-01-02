@@ -106,6 +106,7 @@
   .bgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; width: min(96vw, 980px); }
   @media (orientation: portrait) { .bgrid { grid-template-columns: repeat(3, 1fr); } }
   .bitem { background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+  #bookNote.full { padding: 10px 26px; border-radius: 30px; background: #ffe9b0; }
   .bitem img { display: block; width: 100%; border-radius: 12px; pointer-events: none; }
   .empty { font-size: 24px; font-weight: 800; color: #9a7b62; margin-top: 40px; text-align: center; }
   #viewer { position: fixed; inset: 0; background: rgba(40,25,10,.75); display: none; align-items: center; justify-content: center; z-index: 70; }
@@ -126,7 +127,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=f1d2d9fc"></script>
+<script src="voice/list.js?v=72b3b671"></script>
 </head>
 <body>
 <header>
@@ -159,7 +160,7 @@ img { -webkit-user-drag: none; }
 
   <!-- 내 그림책 -->
   <section class="screen" id="book">
-    <div class="ask">내 그림책</div>
+    <div class="ask" id="bookNote">내 그림책</div>
     <div class="bgrid" id="bookGrid"></div>
   </section>
 </main>
@@ -2248,11 +2249,15 @@ function trimStrokes() {
 }
 ['pagehide', 'visibilitychange'].forEach(t => addEventListener(t, saveDraft));
 function showUndo() { $('undoBtn').classList.toggle('off', !strokes.length); }
+// 칠한 것이 남아 있는지: 지우개로 모두 지웠을 수 있어 그림을 작게 줄여 확인
+const tinyCtx = (() => { const c = document.createElement('canvas'); c.width = 200; c.height = 150; return c.getContext('2d', { willReadFrequently: true }); })();
+function hasPaint() { tinyCtx.clearRect(0, 0, 200, 150); tinyCtx.drawImage(cvPaint, 0, 0, 200, 150); const d = tinyCtx.getImageData(0, 0, 200, 150).data; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) return true; return false; }
+// 칠한 것이 있으면 저장하고, 하나도 없으면 완성 버튼과 저장한 것을 없앰
+function settle() { setStroked(hasPaint()); if (stroked) touchDraft(); else { clearTimeout(draftT); dirty = false; dropDraft(pic.id); } }
 function setStroked(on) { stroked = on; $('doneBtn').classList.toggle('show', on); }
 $('undoBtn').onclick = () => {
   if (!pic || drawing.size) return; if (!strokes.length) { tone([300]); return; }
-  strokes.pop(); redraw(); tone([620, 440]); showUndo(); setStroked(!!baseBlob || [...pend, ...strokes].some(q => !q.erase));
-  if (stroked) touchDraft(); else { clearTimeout(draftT); dirty = false; dropDraft(pic.id); }   // 처음으로 돌아오면 저장한 것도 없앰
+  strokes.pop(); redraw(); tone([620, 440]); showUndo(); settle();
 };
 
 /* ---------- 펜 고르기 ---------- */
@@ -2272,15 +2277,28 @@ function addPoint(st, v) {
   const a = st.pts[st.pts.length - 1] || v, h = st.w / 2; st.pts.push(v); paintTo(pctx(), st, st.run, v);
   if (!st.hit && Math.max(a.x, v.x) > -h && Math.min(a.x, v.x) < VW + h && Math.max(a.y, v.y) > -h && Math.min(a.y, v.y) < VH + h) { st.hit = true; if (!st.erase) setStroked(true); }   // 종이에 닿았을 때만 칠한 것으로 봄
 }
+/* 손바닥: 넓게 닿은 것은 칠하지 않음. 처음에는 좁게 닿았다가 넓어지는 일이 많아, 긋는 중에 넓어져도 그 획을 없앰.
+   애플 펜슬을 쓰는 동안에는 손가락·손바닥을 모두 무시함. 기기가 닿은 넓이를 알려 주지 않으면(0이나 1) 걸러 내지 못함 */
+const PALM = 72;   // 이보다 넓으면 손바닥으로 봄 (화면 px). 아이 손가락은 20~50쯤
+let penAt = -1e9;  // 마지막으로 펜슬이 닿은 때
+const isPalm = e => e.pointerType === 'touch' && (Math.max(e.width || 0, e.height || 0) > PALM || performance.now() - penAt < 1500);
+function cancelStroke(id) {
+  const st = drawing.get(id); if (!st) return; drawing.delete(id); const i = strokes.indexOf(st); if (i >= 0) strokes.splice(i, 1);
+  redraw(); setStroked(hasPaint()); showUndo();
+}
 function onDown(e) {
   if (!pic) return;
+  if (e.pointerType === 'pen') { penAt = performance.now(); [...drawing].forEach(([id, st]) => { if (st.touch) cancelStroke(id); }); }
+  if (isPalm(e)) return;
  
   const st = { pen, color: curColor, w: erasing ? brush * 1.4 : pen === 'rainbow' ? brush * 1.5 : brush, erase: erasing, h: hue, snap: erasing ? 0 : SNAP, pts: [], run: {}, live: true };
-  strokes.push(st); drawing.set(e.pointerId, st); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
+  st.touch = e.pointerType === 'touch'; st.t0 = performance.now(); strokes.push(st); drawing.set(e.pointerId, st); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
   addPoint(st, toV(e));
 }
 function onMove(e) {
   const st = drawing.get(e.pointerId); if (!st) return;
+  if (e.pointerType === 'pen') penAt = performance.now();
+  if (isPalm(e)) { cancelStroke(e.pointerId); return; }
   const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [];   // 합쳐진 움직임이 없으면 이번 움직임만
   for (const ev of co.length ? co : [e]) addPoint(st, toV(ev));
 }
@@ -2288,6 +2306,7 @@ function onUp(e) {
   const st = drawing.get(e.pointerId); if (!st) return; drawing.delete(e.pointerId); st.live = false;
   if (st.pen === 'magic' && !st.erase) hue = st.h + (st.run.d || 0) * HUE_PER + 35;   // 다음 획은 이어진 다른 색으로
   if (!st.hit) strokes.splice(strokes.indexOf(st), 1);   // 종이에 닿지 않은 획은 세지 않음
+  else if (st.erase) settle();
   else if (stroked) touchDraft();
   trimStrokes(); showUndo();
 }
@@ -2323,8 +2342,29 @@ $('resetBtn').onclick = () => { if (!stroked) { resetPic(); return; } askErase(s
 $('doneBtn').onclick = () => finishPic();
 
 /* ================= 완성, 그림책 ================= */
-const loadBook = () => { try { return JSON.parse(localStorage.getItem('color-book') || '[]'); } catch (e) { return []; } };
-const saveBook = b => { try { localStorage.setItem('color-book', JSON.stringify(b)); return true; } catch (e) { return false; } };
+/* 그림책: 기기(IndexedDB 'color-book')에 100장까지. 꽉 차면 말없이 지우지 않고, 지울 그림을 고르게 함.
+   예전에는 localStorage에 30장까지였음. 처음 열 때 옮기고, 다 옮긴 것을 확인한 뒤에만 예전 것을 지움. IndexedDB가 없으면 예전 방식으로 30장 */
+let book = [], bookDB = null, bookReady = false, BOOK_MAX = 100, waiting = null;   // book: 최근 것부터 { id, img, t }. waiting: 꽉 차서 아직 못 넣은 그림
+const oldBook = () => { try { return JSON.parse(localStorage.getItem('color-book') || '[]'); } catch (e) { return []; } };
+const bookDo = (f, ok = () => {}, no = () => {}) => { try { const tx = bookDB.transaction('book', 'readwrite'); f(tx.objectStore('book')); tx.oncomplete = ok; tx.onabort = no; } catch (e) { no(); } };
+function bookLoaded(l) { const have = new Set(book.map(b => b.t)); book = [...book, ...l.filter(b => !have.has(b.t))].sort((a, b) => b.t - a.t); bookReady = true; if ($('book').classList.contains('active')) renderBook(); }
+const bookOld = () => { bookDB = null; BOOK_MAX = 30; bookLoaded(oldBook()); };
+try {
+  const rq = indexedDB.open('color-book', 1);
+  rq.onupgradeneeded = () => rq.result.createObjectStore('book', { keyPath: 't' });
+  rq.onerror = bookOld;
+  rq.onsuccess = () => {
+    bookDB = rq.result; const old = oldBook();
+    const read = () => { bookDB.transaction('book').objectStore('book').getAll().onsuccess = e => bookLoaded(e.target.result); };
+    if (!old.length) { read(); return; }
+    bookDo(o => old.forEach((b, i) => o.put({ ...b, t: b.t || i + 1 })), () => { try { localStorage.removeItem('color-book'); } catch (e) {} read(); }, bookOld);
+  };
+} catch (e) { bookOld(); }
+function addBook(it, ok, no) {   // 저장까지 끝나면 ok, 공간이 모자라면 no
+  if (!bookDB) { try { localStorage.setItem('color-book', JSON.stringify([it, ...book])); } catch (e) { no(); return; } book.unshift(it); ok(); return; }
+  bookDo(o => o.put(it), () => { book.unshift(it); ok(); }, no);
+}
+function dropBook(it) { book = book.filter(b => b !== it); if (bookDB) bookDo(o => o.delete(it.t)); else try { localStorage.setItem('color-book', JSON.stringify(book)); } catch (e) {} }
 const doneSet = () => { try { return new Set(JSON.parse(localStorage.getItem('color-done') || '[]')); } catch (e) { return new Set(); } };
 function snapshot(w = 480) {
   const c = document.createElement('canvas'); c.width = w; c.height = w * VH / VW; const x = c.getContext('2d');
@@ -2334,11 +2374,21 @@ function snapshot(w = 480) {
 }
 function finishPic() {
   if (!pic || $('finish').classList.contains('on') || !$('paint').classList.contains('active')) return;
-  clearTimeout(draftT); dirty = false; dropDraft(pic.id);   // 다 칠한 그림은 그림책으로
-  const img = snapshot();
-  let book = loadBook(); book.unshift({ id: pic.id, img, t: Date.now() }); book = book.slice(0, 30);
-  while (!saveBook(book) && book.length > 1) book.pop();   // 저장 공간이 모자라면 오래된 그림부터 덜어냄
-  const ds = doneSet(); ds.add(pic.id); try { localStorage.setItem('color-done', JSON.stringify([...ds])); } catch (e) {}
+  if (!bookReady) { setTimeout(finishPic, 120); return; }   // 그림책을 아직 읽는 중
+  dirty = true; saveDraft();   // 그림책에 들어갈 때까지 칠하던 그림으로도 남겨 둠
+  const it = { id: pic.id, img: snapshot(), t: Date.now() };
+  if (book.length >= BOOK_MAX) { bookFull(it); return; }
+  putBook(it);
+}
+function bookFull(it) { waiting = it; show('book'); }
+let putting = false;
+function putBook(it) {
+  if (putting) return; putting = true;
+  addBook(it, () => { putting = false; waiting = null; doneBook(it); }, () => { putting = false; if (book.length) bookFull(it); });
+}
+function doneBook({ id, img }) {
+  if (pic && pic.id === id) { clearTimeout(draftT); dirty = false; } dropDraft(id);   // 다 칠한 그림은 그림책으로
+  const ds = doneSet(); ds.add(id); try { localStorage.setItem('color-done', JSON.stringify([...ds])); } catch (e) {}
   $('finishImg').src = img; $('finish').classList.add('on');
   goodTone(); celebrate($('finishImg')); speak(['다 칠했어요! 그림책에 넣었어요!', pick(PRAISE)]);
 }
@@ -2346,22 +2396,24 @@ $('moreBtn').onclick = () => { $('finish').classList.remove('on'); show('home');
 $('toBookBtn').onclick = () => { $('finish').classList.remove('on'); show('book'); };
 
 function renderBook() {
-  const g = $('bookGrid'), book = loadBook(); g.innerHTML = '';
+  const g = $('bookGrid'); g.innerHTML = ''; if (!bookReady) return;
+  $('bookNote').textContent = waiting ? '그림책이 꽉 찼어요! 지울 그림을 골라요!' : book.length > BOOK_MAX - 10 ? `내 그림책 (${book.length}장 / ${BOOK_MAX}장)` : '내 그림책';
+  $('bookNote').classList.toggle('full', !!waiting);
   if (!book.length) { g.innerHTML = '<div class="empty" style="grid-column:1/-1">아직 그림이 없어요.<br>그림을 칠해 봐요!</div>'; speak('아직 그림이 없어요. 그림을 칠해 봐요!'); return; }
-  book.forEach((it, idx) => {
+  book.forEach(it => {
     const d = document.createElement('div'); d.className = 'bitem'; d.innerHTML = `<img src="${it.img}" alt="">`;
     let lt = null, longed = false;
-    d.addEventListener('pointerdown', () => { longed = false; lt = setTimeout(() => { longed = true; askDelete(idx); }, 800); });
+    d.addEventListener('pointerdown', () => { longed = false; lt = setTimeout(() => { longed = true; askDelete(it); }, 800); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => d.addEventListener(t, () => clearTimeout(lt)));
-    d.addEventListener('click', () => { if (longed) return; $('viewImg').src = it.img; $('viewer').classList.add('on'); tone([660, 990]); });
+    d.addEventListener('click', () => { if (longed) return; if (waiting) { askDelete(it); return; } $('viewImg').src = it.img; $('viewer').classList.add('on'); tone([660, 990]); });
     g.appendChild(d);
   });
-  speak('내 그림책');
+  speak(waiting ? '그림책이 꽉 찼어요! 지울 그림을 골라요!' : '내 그림책');
 }
 $('viewer').onclick = () => $('viewer').classList.remove('on');
 let onErase = null;
 function askErase(img, yes) { onErase = yes; $('confirmImg').src = img; $('confirm').classList.add('on'); speak('이 그림을 지울까요?'); }
-function askDelete(idx) { askErase(loadBook()[idx].img, () => { const b = loadBook(); b.splice(idx, 1); saveBook(b); renderBook(); }); }
+function askDelete(it) { askErase(it.img, () => { dropBook(it); const w = waiting; if (w) putBook(w); renderBook(); }); }
 $('delYes').onclick = () => { $('confirm').classList.remove('on'); if (onErase) onErase(); onErase = null; };
 $('delNo').onclick = () => $('confirm').classList.remove('on');
 
@@ -2426,6 +2478,7 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   $('title').textContent = id === 'paint' && pic ? pic.name : TITLES[id];
   if (id === 'home') { renderHome(); speak('그리고 싶은 그림을 골라요!'); }
+  if (id !== 'book') waiting = null;   // 고르지 않고 나가면 그림은 칠하던 그림으로 남음
   if (id === 'book') renderBook();
   if (id === 'paint') requestAnimationFrame(layout);
   resetIdle();
@@ -2438,7 +2491,8 @@ $('bookBtn').onclick = () => { $('finish').classList.remove('on'); tone([600, 90
 const picEl = $('picWrap');
 picEl.addEventListener('pointerdown', onDown);
 picEl.addEventListener('pointermove', onMove);
-['pointerup', 'pointercancel'].forEach(t => picEl.addEventListener(t, onUp));
+picEl.addEventListener('pointerup', onUp);
+picEl.addEventListener('pointercancel', e => { const st = drawing.get(e.pointerId); if (st && performance.now() - st.t0 < 500) cancelStroke(e.pointerId); else onUp(e); });   // 기기가 손바닥으로 보고 바로 취소한 것은 없앰
 
 /* ================= 음성 문장 목록 ================= */
 // 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
@@ -2446,7 +2500,7 @@ picEl.addEventListener('pointermove', onMove);
 function voiceLines() {
   return ['그리고 싶은 그림을 골라요!', '색을 고르고, 손가락으로 쓱쓱 칠해요!', '처음부터 다시 칠해요!',
     '다 칠했어요! 그림책에 넣었어요!', '다 칠했으면 초록 버튼을 눌러요!', '색을 고르고 쓱쓱 칠해 봐요!',
-    '아직 그림이 없어요. 그림을 칠해 봐요!', '내 그림책', '이 그림을 지울까요?', '지우개로 지워요!', ...PENS.map(p => p[1] + '!'), ...CATS.map(c => c[3]),
+    '아직 그림이 없어요. 그림을 칠해 봐요!', '내 그림책', '그림책이 꽉 찼어요! 지울 그림을 골라요!', '이 그림을 지울까요?', '지우개로 지워요!', ...PENS.map(p => p[1] + '!'), ...CATS.map(c => c[3]),
     ...PRAISE, ...COLORS.map(c => c[0]), ...PICS.map(p => `${eul(p.name)} 칠해 볼까요?`)];
 }
 

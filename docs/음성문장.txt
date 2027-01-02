@@ -1,6 +1,7 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1883개, 글자 10979자
+# 문장 1885개, 글자 11013자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
+0cdbddad	무엇을 하고 놀까요?	index,hangul,numbers,think,icecream
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
 b977095e	숫자 놀이	index
@@ -1440,6 +1441,7 @@ f450456e	처음부터 다시 칠해요!	coloring
 e9b772f9	색을 고르고 쓱쓱 칠해 봐요!	coloring
 f883473d	아직 그림이 없어요. 그림을 칠해 봐요!	coloring
 cf664fa8	내 그림책	coloring
+eb672b35	그림책이 꽉 찼어요! 지울 그림을 골라요!	coloring
 6773faa2	이 그림을 지울까요?	coloring
 82624804	지우개로 지워요!	coloring
 db5dd75e	색이 바뀌는 크레용!	coloring

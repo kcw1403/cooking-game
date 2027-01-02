@@ -31,6 +31,7 @@ h1{margin:0;flex:none;padding:calc(var(--u)*1.4) calc(var(--u)*5);border-radius:
 .shop{position:absolute;inset:0;transform-origin:50% 100%;transition:transform .12s;}
 .shop>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
 .card:active .shop,.card.go .shop{transform:scale(1.03,.96);}
+.card.call .shop{animation:call .6s var(--d,0s) 2;}@keyframes call{30%{transform:scale(1.04,.94)}60%{transform:translateY(calc(var(--u)*-1.6)) scale(.98,1.03)}}
 .door{transform-box:fill-box;transform-origin:0 50%;transition:transform .35s ease-out;}.card.go .door{transform:scaleX(.16);}
 .ic{position:absolute;left:31%;top:.5%;width:38%;height:39.6%;display:flex;align-items:center;justify-content:center;color:var(--c2);font-weight:900;line-height:1;font-size:calc(var(--s)*.255);animation:bob 2.4s ease-in-out infinite;}
 .hangul .ic{font-size:calc(var(--s)*.25);}.numbers .ic{font-size:calc(var(--s)*.165);letter-spacing:calc(var(--s)*-.006);}
@@ -59,7 +60,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=f1d2d9fc"></script>
+<script src="voice/list.js?v=72b3b671"></script>
 </head>
 <body>
 <div id="bg"></div>
@@ -147,7 +148,7 @@ const VOICE = (() => {
 })();
 
 /* 음성 문장 목록: tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다 */
-function voiceLines(){return [...document.querySelectorAll('.card')].map(a=>a.dataset.say);}
+function voiceLines(){return ['무엇을 하고 놀까요?',...[...document.querySelectorAll('.card')].map(a=>a.dataset.say)];}
 
 /* 동물 그림은 icecream.html의 CHAR와 guestSVG()를 그대로 복사한 것이라, 한쪽을 고치면 다른 쪽도 함께 고칩니다 (cooking, hangul, numbers.html에도 있음) */
 const ANIMAL=(()=>{
@@ -265,6 +266,15 @@ document.querySelectorAll('.card').forEach(a=>a.addEventListener('click',e=>{
   setTimeout(go,1500);
 }));
 addEventListener('pageshow',()=>{going=false;document.querySelectorAll('.card.go').forEach(a=>a.classList.remove('go'));});   // 뒤로 돌아왔을 때 문을 닫음
+
+/* 8초 동안 아무것도 누르지 않으면 물어보고 가게가 하나씩 들썩임. 그 뒤 12초마다 반복.
+   브라우저는 화면을 한 번이라도 누르기 전에는 소리를 내지 못하므로, 그때는 움직임만 보임 */
+let callT=null;
+function armCall(ms=8000){clearTimeout(callT);callT=setTimeout(()=>{
+  if(!going&&!document.hidden){VOICE.play('무엇을 하고 놀까요?');
+    document.querySelectorAll('.card').forEach((a,i)=>{a.classList.remove('call');void a.offsetWidth;a.style.setProperty('--d',i*.22+'s');a.classList.add('call');});}
+  armCall(12000);},ms);}
+document.addEventListener('pointerdown',()=>{document.querySelectorAll('.call').forEach(a=>a.classList.remove('call'));armCall();},true);armCall();
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
    아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
    한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.

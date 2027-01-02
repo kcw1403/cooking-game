@@ -264,7 +264,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=f1d2d9fc"></script>
+<script src="voice/list.js?v=72b3b671"></script>
 </head>
 <body>
 <!-- 그림에 함께 쓰는 그라데이션. 맛마다 f-이름 (코드에서 채움) -->
@@ -1088,7 +1088,7 @@ function renderStore() {
 // 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
-  return ['쉬운 놀이', '어려운 놀이', '장사를 시작해요!', ...BASES.map(b => b.name + '으로 만들어 주세요!'),
+  return ['무엇을 하고 놀까요?', '쉬운 놀이', '어려운 놀이', '장사를 시작해요!', ...BASES.map(b => b.name + '으로 만들어 주세요!'),
     ...FLAVORS.flatMap(f => [rang(f.name), f.name + ' 아이스크림 주세요!']), ...TOPS.map(t => t.name + '도 올려 주세요!'), ...ALL.filter(i => i.price || !BASES.includes(i)).map(sayName),
     '아래부터 차례로 쌓아 보세요!', '손님에게 주세요!', '동전을 눌러서 모아요!', ...THANKS, YUM, '오늘 장사 끝!', '참 잘했어요!',
     M_FREE, M_LOVE, M_POUR, M_BOOK, M_NEW, M_FULL, ...THEMES.map(t => t.say), ...[...GUESTS, ...STARS].map(g => sayName(CHAR[g])),
@@ -1100,7 +1100,12 @@ function voiceLines() {
 let idleT = null, curScreen = 'home', idleGlow = [];
 function clearIdle() { clearTimeout(idleT); idleGlow.forEach(e => e.classList.remove('glow')); idleGlow = []; }
 function armIdle(after = 0) {
-  clearIdle(); if (curScreen !== 'play' || !q || !['base', 'flavor', 'top', 'pour', 'serve', 'coins'].includes(q.step)) return;
+  clearIdle();
+  if (curScreen === 'home') {   // 첫 화면: 무엇을 누를지 알려 줌
+    const call = () => { clearIdle(); if (!document.hidden) { speak('무엇을 하고 놀까요?'); idleGlow = [$('openBtn'), $('buyBtn')]; idleGlow.forEach(e => e.classList.add('glow')); } idleT = setTimeout(call, 12000); };
+    idleT = setTimeout(call, 8000); return;
+  }
+  if (curScreen !== 'play' || !q || !['base', 'flavor', 'top', 'pour', 'serve', 'coins'].includes(q.step)) return;
   const fire = () => {
     clearIdle(); const ms = ask(), w = wanted();
     idleGlow = q.step === 'serve' ? [$('desk')] : q.step === 'pour' ? [$('bottle')].filter(Boolean) : q.step === 'coins' ? [document.querySelector('.coin:not(.got)')].filter(Boolean) : [...$('tray').children].filter(e => w.includes(e.dataset.id) && !e.classList.contains('glow'));
@@ -1108,7 +1113,7 @@ function armIdle(after = 0) {
   };
   idleT = setTimeout(fire, after + 8000);
 }
-document.addEventListener('pointerdown', () => { if (curScreen === 'play') armIdle(); }, true);
+document.addEventListener('pointerdown', () => { if (curScreen === 'play' || curScreen === 'home') armIdle(); }, true); armIdle();
 
 /* ================= 화면 전환 ================= */
 const SIGN_ICE = iceSVG({ base: 'cone', scoops: ['berry'], top: 'cherry' }, true);   // 간판에 그리는 작은 아이스크림
@@ -1133,6 +1138,7 @@ function show(id) {
     const all = [...GUESTS, ...STARS].every(g => met[g]);
     later(() => { goodTone(); celebrate($('today')); speak(['오늘 장사 끝!', '참 잘했어요!', newbies.length ? (all ? M_FULL : M_NEW) : '']); }, 1400);
   }
+  if (id === 'home') armIdle();
 }
 ['openBtn', 'openBtn2', 'openBtn3', 'again'].forEach(b => $(b).onclick = () => show('play'));
 ['buyBtn', 'doneBuy'].forEach(b => $(b).onclick = () => show('market'));

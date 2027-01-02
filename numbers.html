@@ -159,7 +159,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=f1d2d9fc"></script>
+<script src="voice/list.js?v=72b3b671"></script>
 </head>
 <body>
 <div id="field" aria-hidden="true"></div>
@@ -598,7 +598,7 @@ function countPlate(plate, btn, n) {
 // 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
-  const L = ['일부터 오까지', '일부터 십까지', '하나씩 눌러서 세어 봐요!', '몇 개일까요?', '그림을 하나씩 눌러서 세어 봐요!',
+  const L = ['무엇을 하고 놀까요?', '일부터 오까지', '일부터 십까지', '하나씩 눌러서 세어 봐요!', '몇 개일까요?', '그림을 하나씩 눌러서 세어 봐요!',
     '몇 개일까요? 그림을 하나씩 눌러서 세어 봐요!', '어느 쪽이 더 많을까요?', '어느 쪽이 더 적을까요?', ...PRAISE];
   for (let n = 1; n <= 10; n++) {
     L.push(NATIVE[n], `모두 ${NATIVE[n]}! 숫자 ${SINO[n]}`, `${NATIVE[n]}! 숫자 ${eul(SINO[n])} 찾아요!`, `${SINO[n]}!`,
@@ -611,6 +611,7 @@ function voiceLines() {
 /* ================= 반응이 없을 때 다시 안내 ================= */
 // 놀이 화면에서 8초 동안 아무것도 누르지 않으면 문제를 다시 읽고 누를 곳을 반짝이게 합니다. 그 뒤로는 12초마다 반복합니다.
 const IDLE = {
+  home: () => { if (document.hidden) return []; speak('무엇을 하고 놀까요?'); return [...document.querySelectorAll('#home [data-go]')]; },
   count: () => { speak('하나씩 눌러서 세어 봐요!'); return document.querySelector('#countItems .item:not(.on)'); },
   listen: () => { listenSay(); return $('listenSay'); },
   howmany: () => { speak('몇 개일까요? 그림을 하나씩 눌러서 세어 봐요!'); return document.querySelector('#hmItems .item:not(.on)'); },
@@ -624,7 +625,7 @@ function resetIdle() {
   const fire = () => { [].concat(IDLE[curScreen]() || []).forEach(t => t.classList.add('glow')); idleT = setTimeout(fire, 12000); };
   idleT = setTimeout(fire, 8000);
 }
-document.addEventListener('pointerdown', resetIdle, true);
+document.addEventListener('pointerdown', resetIdle, true); resetIdle();
 
 /* ================= 화면 전환 ================= */
 const TITLES = { home: '숫자 놀이터', count: '하나씩 세기', listen: '듣고 고르기', howmany: '몇 개일까?', compare: '많다 적다' };
