@@ -34,14 +34,14 @@
   #msg { min-height: 1.6em; margin: 0 0 12px; font-weight: 700; } #msg.bad { color: #c2452d; }
   #ask { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(60,35,10,.5); } #ask.on { display: flex; }
   #ask .box { width: min(100%, 480px); margin: 0; text-align: center; } #askText { margin-bottom: 20px; font-size: 1.15em; font-weight: 800; white-space: pre-line; }
-/* ---------- 화면 고정 (여덟 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
+/* ---------- 화면 고정 (아홉 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
 :root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
 html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=c9377646"></script>
+<script src="voice/list.js?v=f6af6488"></script>
 </head>
 <body>
 <header><button id="homeBtn" aria-label="처음으로">🏠</button><h1>설정</h1></header>
@@ -125,7 +125,7 @@ if (CAN && state() === 'part') haveVoices().then(h => { const a = files(); if (!
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
    아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
    한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.
-   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html, handwash.html에 똑같이 들어 있습니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html, handwash.html, toothbrush.html에 똑같이 들어 있습니다. 고칠 때는 아홉 파일을 함께 고칩니다. */
 (() => {
   const stop = e => e.preventDefault();
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
@@ -148,8 +148,8 @@ if (CAN && state() === 'part') haveVoices().then(h => { const a = files(); if (!
 })();
 </script>
 <script>
-/* ================= 인터넷 없이도 놀기 (아홉 파일 공통) =================
-   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 아홉 파일을 함께 고칩니다. */
+/* ================= 인터넷 없이도 놀기 (열 파일 공통) =================
+   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 열 파일을 함께 고칩니다. */
 (async () => {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   try {

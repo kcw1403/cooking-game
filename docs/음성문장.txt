@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1902개, 글자 11199자
+# 문장 1913개, 글자 11314자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 0cdbddad	무엇을 하고 놀까요?	index,hangul,numbers,think,icecream
 41857883	요리 놀이	index
@@ -9,6 +9,7 @@ b977095e	숫자 놀이	index
 fd51dabf	생각 놀이터	index
 866a1af5	아이스크림 가게	index
 e7e786e6	손 씻기	index
+b10a3fc4	양치질하기	index
 a7a47c12	잘 먹겠습니다!	cooking,icecream
 8263fb92	냠냠! 맛있어요!	cooking,icecream
 5def7d3f	감사합니다!	cooking,icecream
@@ -25,11 +26,11 @@ b25662eb	다 올렸으면 초록 버튼을 눌러요!	cooking
 37963454	오븐에서 맛있게 익고 있어요!	cooking
 70acf494	계속 꾹 누르고 있어요!	cooking
 f607c3ef	이제 컵을 눌러서 쭉쭉 마셔요!	cooking
-bd08dee4	잘했어요!	cooking,hangul,numbers,coloring,think,icecream,handwash
-5320f3c4	최고예요!	cooking,hangul,numbers,coloring,think,icecream,handwash
+bd08dee4	잘했어요!	cooking,hangul,numbers,coloring,think,icecream,handwash,toothbrush
+5320f3c4	최고예요!	cooking,hangul,numbers,coloring,think,icecream,handwash,toothbrush
 a863bc61	우와, 멋져요!	cooking
 513d1984	참 잘했어요!	cooking,hangul,icecream
-6bbdfccc	대단해요!	cooking,hangul,numbers,think,icecream,handwash
+6bbdfccc	대단해요!	cooking,hangul,numbers,think,icecream,handwash,toothbrush
 338e3e39	맛있는 샌드위치를 다 만들었어요!	cooking
 5cb57c9a	채소에 묻은 흙을 쓱쓱 문질러서 깨끗하게 씻어요!	cooking
 cfeee857	토마토를 잘라요. 하얀 점선을 위에서 아래로 쓱 내려요!	cooking
@@ -86,9 +87,9 @@ db3e36c2	빨간 버튼을 꾹 누르고 있으면 믹서가 돌아가요!	cookin
 0eded171	믹서 통을 꾹 잡고 컵으로 옮겨서 따라요!	cooking
 b8a21865	빨대를 눌러서 컵에 꽂아요!	cooking
 34c0c39b	스티커를 받았어요!	hangul,numbers,think
-92382050	한 번 더 할까요?	hangul,numbers,think,handwash
+92382050	한 번 더 할까요?	hangul,numbers,think,handwash,toothbrush
 11d67458	스티커를 모아 봐요!	hangul,numbers
-8366f1de	맞았어요!	hangul,numbers,think,icecream,handwash
+8366f1de	맞았어요!	hangul,numbers,think,icecream,handwash,toothbrush
 c3c83526	다시 해 볼까요?	hangul,think,icecream
 2ef6076f	아기 모드	hangul
 154b5ea6	언니 형 모드	hangul
@@ -1901,5 +1902,15 @@ d4a33347	손등도 쓱쓱 문질러요!	handwash
 e30e304f	수도꼭지를 잠가요!	handwash
 7935b7a2	수건으로 물기를 닦아요!	handwash
 ba8e5431	손이 깨끗해졌어요!	handwash
-467768da	세균이 사라졌어요!	handwash
-a7b5f51d	모두 깨끗해졌어요!	handwash
+467768da	세균이 사라졌어요!	handwash,toothbrush
+a7b5f51d	모두 깨끗해졌어요!	handwash,toothbrush
+0a026773	누구 양치를 도와줄까요?	toothbrush
+c5083a3c	칫솔에 치약을 짜요!	toothbrush
+2cce2194	앞니부터 닦아요!	toothbrush
+bd16a8cf	왼쪽 이도 닦아요!	toothbrush
+3f7b18fd	오른쪽 이도 닦아요!	toothbrush
+1e5c2dd9	음식을 씹는 쪽도 닦아요!	toothbrush
+ce86c393	이 안쪽도 닦아요!	toothbrush
+069f25a4	혀도 살살 닦아요!	toothbrush
+ad269b7c	물로 입을 헹궈요!	toothbrush
+f3957b8e	이가 반짝반짝해졌어요!	toothbrush
