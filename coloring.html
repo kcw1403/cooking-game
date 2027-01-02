@@ -26,8 +26,7 @@
   header { height: calc(var(--head) + env(safe-area-inset-top)); display: flex; align-items: center; gap: 12px; padding: 0 18px; padding-top: env(safe-area-inset-top); }
   #homeBtn, #bookBtn { flex: none; font-size: calc(var(--tap) * .52); width: var(--tap); height: var(--tap); padding: 0; border-radius: 22px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); }
   #title { font-size: 30px; font-weight: 800; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #modeBtn { min-height: var(--tap); font-size: clamp(15px, 2.2vw, 22px); font-weight: 800; padding: 6px 20px; border-radius: 30px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); white-space: nowrap; }
-  #homeBtn:active, #bookBtn:active, #modeBtn:active, .tbtn:active, .picard:active, .cat:active { transform: translateY(3px); box-shadow: none; }
+  #homeBtn:active, #bookBtn:active, .tbtn:active, .picard:active, .cat:active { transform: translateY(3px); box-shadow: none; }
 
   main { height: calc(100% - var(--head) - env(safe-area-inset-top)); }
   .screen { display: none; height: 100%; }
@@ -57,9 +56,7 @@
   #picWrap { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
   #pic { position: relative; background: #fff; border-radius: 22px; box-shadow: 0 8px 18px rgba(80,50,20,.15); overflow: hidden; touch-action: none; }
   #pic canvas, #pic svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  #pic .lines, #pic .shade, #pic .glowsvg { pointer-events: none; }
-  .glow { fill: none; stroke: #ffd54a; stroke-width: 9; stroke-linejoin: round; animation: glow .7s infinite alternate; }
-  @keyframes glow { from { stroke-opacity: .25; } to { stroke-opacity: 1; } }
+  #pic .lines { pointer-events: none; }
   #side { display: flex; gap: 12px; align-items: center; justify-content: center; }
   #paint.land #side { flex-direction: column; flex: none; }
   #paint.port #side { flex-direction: column; }
@@ -68,7 +65,7 @@
   #paint.port #palette { grid-template-columns: repeat(6, 1fr); }
   #paint.land #palette.many { grid-template-columns: repeat(4, 1fr); }
   #paint.port #palette.many { grid-template-columns: repeat(8, 1fr); }
-  /* 크레용: 아기 모드 12색은 크게, 언니·형 모드 24색은 조금 작게 */
+  /* 크레용 24색 */
   .crayon { --cw: calc(var(--tap) * 1.15); position: relative; width: var(--cw); height: max(calc(var(--cw) * .78), var(--ch, var(--tap))); background: none; padding: 0; border-radius: 14px;
     transition: transform .15s, opacity .15s; opacity: .8; }
   #palette.many .crayon { --cw: min(calc(var(--tap) * .86), calc((100vw - 92px) / 8)); --ch: 0px; }
@@ -92,13 +89,14 @@
   .tint.on { transform: scale(1.22); box-shadow: 0 0 0 4px var(--ink), 0 4px 8px rgba(0,0,0,.25), inset -5px -6px 0 rgba(0,0,0,.14), inset 5px 5px 0 rgba(255,255,255,.35); z-index: 1; }
   .tint.on::after { content: '✔'; position: absolute; right: -8px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: #3fb02b; color: #fff;
     font-size: 13px; font-weight: 900; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px #fff; }
+  #paint.land #tools { max-width: calc(var(--tap) * 4 + 30px); } #paint.land #doneBtn { width: 100%; }
   #tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
   .tbtn { font-size: 30px; min-width: var(--tap); height: var(--tap); padding: 0 12px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); font-weight: 900; }
   .tbtn.on { background: #ffe9b0; }
   .tbtn.size i { display: inline-block; border-radius: 50%; background: var(--ink); vertical-align: middle; }
-  #doneBtn { background: linear-gradient(#7ed957, #3fb02b); color: #fff; font-size: 22px; padding: 0 18px; display: none; }
-  #doneBtn.show { display: inline-block; animation: wig 1.2s ease-in-out infinite; }
-  @keyframes wig { 50% { transform: rotate(-4deg) scale(1.05); } }
+  #doneBtn { background: linear-gradient(#7ed957, #3fb02b); color: #fff; font-size: 22px; padding: 0 18px; visibility: hidden; }   /* 자리는 늘 비워 둠: 나타날 때 그림이 밀리지 않게 */
+  #doneBtn.show { visibility: visible; animation: wig 1.2s ease-in-out infinite; }
+  @keyframes wig { 50% { transform: rotate(-1.5deg) scale(1.03); } }
 
   /* ---------- 완성 ---------- */
   #finish { position: fixed; inset: 0; background: rgba(255,248,239,.9); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 60; }
@@ -135,14 +133,13 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=3c0b169b"></script>
+<script src="voice/list.js?v=c54f8ac7"></script>
 </head>
 <body>
 <header>
   <button id="homeBtn" aria-label="처음으로">🏠</button>
   <div id="title">색칠 놀이</div>
   <button id="bookBtn" aria-label="내 그림책">📖</button>
-  <button id="modeBtn"></button>
 </header>
 
 <main>
@@ -156,7 +153,7 @@ img { -webkit-user-drag: none; }
   <section class="screen" id="paint">
     <div id="picWrap"><div id="pic"></div></div>
     <div id="side">
-      <div id="palette"></div>
+      <div id="palette" class="many"></div>
       <div id="shadeBar" aria-label="연한 색, 진한 색"></div>
       <div id="tools">
         <div id="curSw" aria-hidden="true"></div>
@@ -280,7 +277,7 @@ function tone(freqs, type = 'sine') {
     });
   } catch (e) {}
 }
-const fillTone = () => tone([520 + Math.random() * 200, 880]), goodTone = () => tone([660, 880, 1100, 1320]);
+const goodTone = () => tone([660, 880, 1100, 1320]);
 function celebrate(el) {
   const r = el.getBoundingClientRect();
   for (let i = 0; i < 12; i++) {
@@ -2044,19 +2041,16 @@ const PICS = [
 ];
 
 /* ================= 모드, 색 ================= */
-let babyMode = true;
-try { babyMode = localStorage.getItem('color-mode') !== 'big'; } catch (e) {}
-// [이름, 색, 아기 모드에도 나오는지]. 비슷한 색끼리 모아 둠. 아기 모드 12색, 언니·형 모드 24색
+// [이름, 색]. 비슷한 색끼리 모아 둠. 24색
 const COLORS = [
-  ['빨간색', '#ff4d4d', 1], ['분홍색', '#ff7eb6', 1], ['연분홍색', '#ffc4dd', 0], ['자주색', '#c43c8f', 0],
-  ['주황색', '#ff9a3c', 1], ['살구색', '#ffcfa0', 0], ['노란색', '#ffd93b', 1], ['레몬색', '#fff38a', 0],
-  ['금색', '#dcae32', 0], ['연두색', '#b6e86a', 1], ['초록색', '#4cc764', 1], ['진초록색', '#23863f', 0],
-  ['청록색', '#2cc4b8', 0], ['하늘색', '#8fd3ff', 1], ['파란색', '#3f8fff', 1], ['남색', '#3446b8', 0],
-  ['보라색', '#a76bff', 1], ['연보라색', '#d4baff', 0], ['갈색', '#b07a4f', 1], ['고동색', '#6b4128', 0],
-  ['회색', '#9a9a9a', 0], ['은색', '#cdd5dc', 0], ['검은색', '#3c3c3c', 1], ['하얀색', '#ffffff', 1],
+  ['빨간색', '#ff4d4d'], ['분홍색', '#ff7eb6'], ['연분홍색', '#ffc4dd'], ['자주색', '#c43c8f'],
+  ['주황색', '#ff9a3c'], ['살구색', '#ffcfa0'], ['노란색', '#ffd93b'], ['레몬색', '#fff38a'],
+  ['금색', '#dcae32'], ['연두색', '#b6e86a'], ['초록색', '#4cc764'], ['진초록색', '#23863f'],
+  ['청록색', '#2cc4b8'], ['하늘색', '#8fd3ff'], ['파란색', '#3f8fff'], ['남색', '#3446b8'],
+  ['보라색', '#a76bff'], ['연보라색', '#d4baff'], ['갈색', '#b07a4f'], ['고동색', '#6b4128'],
+  ['회색', '#9a9a9a'], ['은색', '#cdd5dc'], ['검은색', '#3c3c3c'], ['하얀색', '#ffffff'],
 ];
-const colorsNow = () => babyMode ? COLORS.filter(c => c[2]) : COLORS;
-let curColor = COLORS[0][1], curBase = curColor, brush = 16;   // curBase: 고른 크레용 색, curColor: 색 바에서 고른 실제 칠할 색
+let curColor = COLORS[0][1], curBase = curColor, brush = 28;   // brush: 붓 굵기(굵은 28, 가는 12), curBase: 고른 크레용 색, curColor: 색 바에서 고른 실제 칠할 색
 
 // 색을 밝게/어둡게 (크레용 입체감용)
 function shadeHex(hex, k) {
@@ -2078,21 +2072,10 @@ function crayonSVG(hex, i) {
    칠한 색은 canvas(paint)에, 칸마다의 빛·그늘은 shade, 테두리 선은 lines에 그립니다 (모두 1600×1200, 화면에서는 CSS로 줄여 보임).
    칸 하나를 칠할 때는 그 칸 안쪽이면서 앞에 있는 칸들 바깥으로만 칠해지게 자릅니다(clip). */
 const VW = 400, VH = 300, K = 4;
-let pic = null, paths = [], minus = [], boxes = [], painted = new Set(), stroked = false;
-let cvPaint, cvShade, cvLines, glowSvg;
+let pic = null, paths = [], stroked = false;   // paths: 선을 그릴 칸 모양, stroked: 칠한 것이 있음
+let cvPaint, cvLines;                          // 칠한 것, 그 위의 선
 const pctx = () => cvPaint.getContext('2d');
-const RECT = (() => { const p = new Path2D(); p.rect(-20, -20, VW + 40, VH + 40); return p; })();
 function makeCanvas(cls) { const c = document.createElement('canvas'); c.width = VW * K; c.height = VH * K; c.className = cls; return c; }
-// 칸 i의 보이는 부분으로 자르기: 칸 i 안 ∩ (앞 칸들 바깥)
-function clipRegion(ctx, i) {
-  ctx.clip(paths[i]);
-  for (let j = i + 1; j < paths.length; j++) ctx.clip(minus[j], 'evenodd');
-}
-function bboxOf(d) {
-  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  s.setAttribute('style', 'position:absolute;width:0;height:0;visibility:hidden'); p.setAttribute('d', d); s.appendChild(p); document.body.appendChild(s);
-  const b = p.getBBox(); s.remove(); return b;
-}
 function drawLines() {
   const ctx = cvLines.getContext('2d'); ctx.setTransform(K, 0, 0, K, 0, 0); ctx.clearRect(0, 0, VW, VH);
   ctx.lineJoin = ctx.lineCap = 'round'; ctx.strokeStyle = '#4a3426';
@@ -2102,40 +2085,20 @@ function drawLines() {
   });
   pic.details.forEach(dt => { const p = new Path2D(dt.d); if (dt.fill) { ctx.fillStyle = dt.fill; ctx.fill(p); } else { ctx.lineWidth = 3.4; ctx.stroke(p); } });
 }
-// 칸 i에 빛(왼쪽 위)과 그늘(오른쪽 아래)을 한 번 그림
-function drawShade(i) {
-  const ctx = cvShade.getContext('2d'), b = boxes[i];
-  ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); clipRegion(ctx, i);
-  const g = ctx.createRadialGradient(b.x + b.width * .35, b.y + b.height * .3, 0, b.x + b.width * .35, b.y + b.height * .3, Math.max(b.width, b.height) * .85);
-  g.addColorStop(0, 'rgba(255,255,255,.4)'); g.addColorStop(.35, 'rgba(255,255,255,0)'); g.addColorStop(.75, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,30,0,.16)');
-  ctx.fillStyle = g; ctx.fillRect(b.x - 2, b.y - 2, b.width + 4, b.height + 4); ctx.restore();
-}
-function regionAt(vx, vy) {
-  const ctx = cvShade.getContext('2d'); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  for (let i = paths.length - 1; i >= 0; i--) if (ctx.isPointInPath(paths[i], vx, vy)) { ctx.restore(); return i; }
-  ctx.restore(); return -1;
-}
-function fillRegion(i, color) {
-  const ctx = pctx(); ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); clipRegion(ctx, i);
-  ctx.fillStyle = color; ctx.fillRect(-20, -20, VW + 40, VH + 40); ctx.restore();
-  if (!painted.has(i)) { painted.add(i); drawShade(i); }
-}
 function openPic(p, fresh) {   // fresh: 칠하던 것을 되살리지 않고 새로
-  pic = p; paths = p.regions.map(d => new Path2D(d)); boxes = p.regions.map(bboxOf);
-  minus = paths.map(pp => { const m = new Path2D(); m.addPath(RECT); m.addPath(pp); return m; });
-  painted = new Set(); stroked = false;
+  pic = p; paths = p.regions.map(d => new Path2D(d));
+  stroked = false; drawing.clear();
   const box = $('pic'); box.innerHTML = '';
-  cvPaint = makeCanvas('paint'); cvShade = makeCanvas('shade'); cvLines = makeCanvas('lines');
-  glowSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); glowSvg.setAttribute('viewBox', `0 0 ${VW} ${VH}`); glowSvg.classList.add('glowsvg');
-  box.append(cvPaint, cvShade, cvLines, glowSvg);
+  cvPaint = makeCanvas('paint'); cvLines = makeCanvas('lines');
+  box.append(cvPaint, cvLines);
   drawLines(); layout();
   $('doneBtn').classList.remove('show'); dirty = false;
   if (!fresh) restoreDraft();
 }
 
 /* ---------- 칠하던 그림 자동 저장 ----------
-   칠할 때마다 잠시 뒤 기기(IndexedDB)에 저장하고, 같은 그림을 다시 열면 이어서 칠함. 🏠·모드 버튼을 누르거나 화면을 닫아도 남음.
-   그림 하나: { id, blob: 칠한 것(PNG), thumb: 작은 그림, painted: 칠한 칸 번호, t }. 가장 최근 20장만 둠. 다 칠하거나 🔄로 지우면 없앰 */
+   칠할 때마다 잠시 뒤 기기(IndexedDB)에 저장하고, 같은 그림을 다시 열면 이어서 칠함. 🏠를 누르거나 화면을 닫아도 남음.
+   그림 하나: { id, blob: 칠한 것(PNG), thumb: 작은 그림, t }. 가장 최근 20장만 둠. 다 칠하거나 🔄로 지우면 없앰 */
 const DRAFT_MAX = 20, drafts = new Map();
 let dirty = false, draftT = null, draftDB = null;   // dirty: 저장하지 않은 칠이 있음
 const dbDo = f => { try { if (draftDB) f(draftDB.transaction('drafts', 'readwrite').objectStore('drafts')); } catch (e) { /* 저장 공간이 없으면 화면을 닫기 전까지만 기억 */ } };
@@ -2152,7 +2115,7 @@ try {
 } catch (e) { /* IndexedDB 없음 */ }
 function saveDraft() {
   clearTimeout(draftT); if (!dirty || !pic) return;
-  dirty = false; const cv = cvPaint, d = { id: pic.id, blob: null, thumb: snapshot(320), painted: [...painted], t: Date.now() };
+  dirty = false; const cv = cvPaint, d = { id: pic.id, blob: null, thumb: snapshot(320), t: Date.now() };
   d.cv = cv; drafts.set(d.id, d);   // cv: PNG가 다 만들어지기 전에 다시 열 때 씀
   cv.toBlob(b => {
     if (drafts.get(d.id) !== d) return;   // 그사이 더 칠했거나 지움
@@ -2165,42 +2128,35 @@ function dropDraft(id) { drafts.delete(id); dbDo(o => o.delete(id)); }
 function restoreDraft() {   // openPic 뒤에 부름: 칠하던 것이 있으면 되살림
   const d = drafts.get(pic.id); if (!d) return;
   const cv = cvPaint, put = im => { const x = cv.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.drawImage(im, 0, 0, cv.width, cv.height); x.restore(); };   // 그사이 새로 칠한 것 아래에 그림
-  d.painted.forEach(i => { if (i < paths.length && !painted.has(i)) { painted.add(i); drawShade(i); } });
   if (d.cv) put(d.cv);
   else { const im = new Image(), u = URL.createObjectURL(d.blob); im.onload = () => { put(im); URL.revokeObjectURL(u); }; im.onerror = () => URL.revokeObjectURL(u); im.src = u; }
-  if (!babyMode && painted.size) { stroked = true; $('doneBtn').classList.add('show'); }
+  stroked = true; $('doneBtn').classList.add('show');
 }
 ['pagehide', 'visibilitychange'].forEach(t => addEventListener(t, saveDraft));
 
-/* ---------- 터치: 아기 모드는 톡 채우기, 언니·형 모드는 문질러 칠하기 ---------- */
-let drawing = null;   // { region, last:{x,y} }
+/* ---------- 칠하기: 어디서 시작하든 선을 넘어 자유롭게 ----------
+   선은 늘 칠한 것 위에 보임. 손가락을 여러 개 대면 모두 칠해짐. 종이 바깥에서 시작해 안으로 들어와도 됨 */
+const drawing = new Map();   // 누르고 있는 손가락: 번호 → 마지막 자리
 const toV = e => { const r = $('pic').getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; };
-function strokeSeg(i, a, b) {
-  const ctx = pctx(); ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); clipRegion(ctx, i);
-  ctx.strokeStyle = ctx.fillStyle = curColor; ctx.lineWidth = brush; ctx.lineCap = ctx.lineJoin = 'round';
+function strokeSeg(a, b) {
+  const ctx = pctx(); ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0);
+  ctx.strokeStyle = curColor; ctx.lineWidth = brush; ctx.lineCap = ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x + .01, b.y); ctx.stroke(); ctx.restore();
+  const h = brush / 2;   // 종이에 닿았을 때만 칠한 것으로 봄
+  if (!stroked && Math.max(a.x, b.x) > -h && Math.min(a.x, b.x) < VW + h && Math.max(a.y, b.y) > -h && Math.min(a.y, b.y) < VH + h) { stroked = true; $('doneBtn').classList.add('show'); }
 }
 function onDown(e) {
   if (!pic) return;
-  const v = toV(e), i = regionAt(v.x, v.y); clearGlow(); closeBar();   // 그림을 만지면 색 바를 닫음
-  if (i < 0) return;
-  if (babyMode) {
-    fillRegion(i, curColor); fillTone(); touchDraft();
-    if (painted.size === paths.length) setTimeout(finishPic, 500);
-    return;
-  }
-  drawing = { region: i, last: v, id: e.pointerId };
-  try { $('pic').setPointerCapture(e.pointerId); } catch (err) {}
-  strokeSeg(i, v, v);
-  if (!painted.has(i)) { painted.add(i); drawShade(i); }
-  if (!stroked) { stroked = true; $('doneBtn').classList.add('show'); }
+  const v = toV(e); closeBar();   // 그림을 만지면 색 바를 닫음
+  drawing.set(e.pointerId, v); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
+  strokeSeg(v, v);
 }
 function onMove(e) {
-  if (!drawing || e.pointerId !== drawing.id) return;
+  if (!drawing.has(e.pointerId)) return;
   const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [], evs = co.length ? co : [e];   // 합쳐진 움직임이 없으면 이번 움직임만
-  for (const ev of evs) { const v = toV(ev); strokeSeg(drawing.region, drawing.last, v); drawing.last = v; }
+  for (const ev of evs) { const v = toV(ev); strokeSeg(drawing.get(e.pointerId), v); drawing.set(e.pointerId, v); }
 }
-function onUp(e) { if (drawing && e.pointerId === drawing.id) { drawing = null; touchDraft(); } }
+function onUp(e) { if (drawing.delete(e.pointerId) && stroked) touchDraft(); }
 
 /* ---------- 화면 배치: 가로는 오른쪽에 색, 세로는 아래에 색. 그림은 4:3로 꽉 차게 ---------- */
 function layout() {
@@ -2212,15 +2168,13 @@ function layout() {
 addEventListener('resize', () => { closeBar(); if ($('paint').classList.contains('active')) layout(); });
 
 function renderPalette() {
-  const box = $('palette'); box.innerHTML = ''; box.classList.toggle('many', !babyMode);
-  colorsNow().forEach(([name, hex], i) => {
+  const box = $('palette'); box.innerHTML = '';
+  COLORS.forEach(([name, hex], i) => {
     const b = document.createElement('button'); b.className = 'crayon' + (hex === curBase ? ' on' : ''); b.innerHTML = crayonSVG(hex, i); b.setAttribute('aria-label', name);
     b.onclick = () => { curBase = curColor = hex; box.querySelectorAll('.crayon').forEach(x => x.classList.toggle('on', x === b)); showCur(true); tone([700]); speak(name); openBar(b); };
     box.appendChild(b);
   });
-  const big = !babyMode;
-  $('sizeBig').style.display = $('sizeSmall').style.display = big ? '' : 'none';
-  $('sizeBig').classList.toggle('on', brush === 16); $('sizeSmall').classList.toggle('on', brush === 7);
+  $('sizeBig').classList.toggle('on', brush === 28); $('sizeSmall').classList.toggle('on', brush === 12);
   closeBar(); showCur(false);
 }
 /* ---------- 색 바: 고른 크레용 색의 연한 색 → 진한 색 7칸 ---------- */
@@ -2255,10 +2209,10 @@ function showCur(pop) {
   document.querySelectorAll('.tbtn.size i').forEach(i => { i.style.background = curColor; i.style.boxShadow = '0 0 0 2px var(--ink)'; });
   if (pop) { sw.classList.remove('pop'); void sw.offsetWidth; sw.classList.add('pop'); }
 }
-$('sizeBig').onclick = () => { brush = 16; renderPalette(); tone([500]); };
-$('sizeSmall').onclick = () => { brush = 7; renderPalette(); tone([800]); };
+$('sizeBig').onclick = () => { brush = 28; renderPalette(); tone([500]); };
+$('sizeSmall').onclick = () => { brush = 12; renderPalette(); tone([800]); };
 const resetPic = () => { clearTimeout(draftT); dirty = false; dropDraft(pic.id); openPic(pic, true); speak('처음부터 다시 칠해요!'); };
-$('resetBtn').onclick = () => { if (!painted.size) { resetPic(); return; } askErase(snapshot(), resetPic); };   // 칠한 것이 있으면 먼저 물어봄
+$('resetBtn').onclick = () => { if (!stroked) { resetPic(); return; } askErase(snapshot(), resetPic); };   // 칠한 것이 있으면 먼저 물어봄
 $('doneBtn').onclick = () => finishPic();
 
 /* ================= 완성, 그림책 ================= */
@@ -2268,7 +2222,7 @@ const doneSet = () => { try { return new Set(JSON.parse(localStorage.getItem('co
 function snapshot(w = 480) {
   const c = document.createElement('canvas'); c.width = w; c.height = w * VH / VW; const x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-  [cvPaint, cvShade, cvLines].forEach(cv => x.drawImage(cv, 0, 0, c.width, c.height));
+  [cvPaint, cvLines].forEach(cv => x.drawImage(cv, 0, 0, c.width, c.height));
   return c.toDataURL('image/jpeg', .85);
 }
 function finishPic() {
@@ -2339,28 +2293,24 @@ function renderHome() {
 }
 function startPic(p) {
   pic = p; show('paint'); openPic(p); renderPalette();
-  speak([`${eul(p.name)} 칠해 볼까요?`, babyMode ? '색을 고르고, 칸을 톡 눌러서 칠해요!' : '색을 고르고, 손가락으로 쓱쓱 칠해요!']);
+  speak([`${eul(p.name)} 칠해 볼까요?`, '색을 고르고, 손가락으로 쓱쓱 칠해요!']);
 }
 
 /* ================= 반응이 없을 때 안내 ================= */
-// 칠하기 화면에서 8초 동안 아무것도 누르지 않으면 안내를 읽고, 아기 모드는 안 칠한 칸을 반짝이게 합니다. 그 뒤 12초마다 반복
+// 칠하기 화면에서 8초 동안 아무것도 누르지 않으면 안내를 읽습니다. 그 뒤 12초마다 반복
 let idleT = null;
-function clearGlow() { if (glowSvg) glowSvg.innerHTML = ''; }
 function resetIdle() {
-  clearTimeout(idleT); clearGlow();
+  clearTimeout(idleT);
   if (!$('paint').classList.contains('active') || $('finish').classList.contains('on')) return;
   const fire = () => {
-    if (babyMode) {
-      const i = paths.findIndex((_, k) => !painted.has(k));
-      if (i >= 0) { glowSvg.innerHTML = `<path class="glow" d="${pic.regions[i]}"/>`; speak('아직 안 칠한 칸이 있어요!'); }
-    } else speak(stroked ? '다 칠했으면 초록 버튼을 눌러요!' : '색을 고르고 쓱쓱 칠해 봐요!');
+    speak(stroked ? '다 칠했으면 초록 버튼을 눌러요!' : '색을 고르고 쓱쓱 칠해 봐요!');
     idleT = setTimeout(fire, 12000);
   };
   idleT = setTimeout(fire, 8000);
 }
 document.addEventListener('pointerdown', resetIdle, true);
 
-/* ================= 화면 전환, 모드 ================= */
+/* ================= 화면 전환 ================= */
 const TITLES = { home: '색칠 놀이', paint: '색칠 놀이', book: '내 그림책' };
 function show(id) {
   saveDraft(); $('confirm').classList.remove('on'); shownAt = performance.now();
@@ -2372,18 +2322,12 @@ function show(id) {
   if (id === 'paint') requestAnimationFrame(layout);
   resetIdle();
 }
-function applyMode() { $('modeBtn').textContent = babyMode ? '👶 아기 모드' : '🧒 언니·형 모드'; if (!colorsNow().some(c => c[1] === curBase)) curBase = curColor = COLORS[0][1]; }
-$('modeBtn').onclick = () => {
-  babyMode = !babyMode; try { localStorage.setItem('color-mode', babyMode ? 'baby' : 'big'); } catch (e) {}
-  applyMode(); speak(babyMode ? '아기 모드' : '언니 형 모드');
-  if ($('paint').classList.contains('active')) { saveDraft(); openPic(pic); renderPalette(); }
-};
 // 🏠: 칠하기·그림책에서는 그림 고르기로, 그림 고르기에서는 놀이 선택 화면으로
 let shownAt = 0;   // 🏠를 빠르게 두 번 눌러 놀이 밖으로 나가지 않게, 화면이 바뀐 직후에는 나가기를 받지 않음
 $('homeBtn').onclick = () => { if ($('home').classList.contains('active')) { if (performance.now() - shownAt < 900) return; location.href = 'index.html'; } else { $('finish').classList.remove('on'); show('home'); } };
 $('bookBtn').onclick = () => { $('finish').classList.remove('on'); tone([600, 900]); show('book'); };
 
-const picEl = $('pic');
+const picEl = $('picWrap');
 picEl.addEventListener('pointerdown', onDown);
 picEl.addEventListener('pointermove', onMove);
 ['pointerup', 'pointercancel'].forEach(t => picEl.addEventListener(t, onUp));
@@ -2392,9 +2336,9 @@ picEl.addEventListener('pointermove', onMove);
 // 이 놀이에서 읽을 수 있는 문장을 모두 돌려줍니다. tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다.
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
-  return ['그리고 싶은 그림을 골라요!', '색을 고르고, 칸을 톡 눌러서 칠해요!', '색을 고르고, 손가락으로 쓱쓱 칠해요!', '처음부터 다시 칠해요!',
-    '다 칠했어요! 그림책에 넣었어요!', '아직 안 칠한 칸이 있어요!', '다 칠했으면 초록 버튼을 눌러요!', '색을 고르고 쓱쓱 칠해 봐요!',
-    '아직 그림이 없어요. 그림을 칠해 봐요!', '내 그림책', '이 그림을 지울까요?', '아기 모드', '언니 형 모드', ...CATS.map(c => c[3]),
+  return ['그리고 싶은 그림을 골라요!', '색을 고르고, 손가락으로 쓱쓱 칠해요!', '처음부터 다시 칠해요!',
+    '다 칠했어요! 그림책에 넣었어요!', '다 칠했으면 초록 버튼을 눌러요!', '색을 고르고 쓱쓱 칠해 봐요!',
+    '아직 그림이 없어요. 그림을 칠해 봐요!', '내 그림책', '이 그림을 지울까요?', ...CATS.map(c => c[3]),
     ...PRAISE, ...COLORS.map(c => c[0]), ...PICS.map(p => `${eul(p.name)} 칠해 볼까요?`)];
 }
 
@@ -2423,7 +2367,7 @@ function voiceLines() {
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
 })();
 
-applyMode(); renderHome();
+renderHome();
 let greeted = false;   // 아이패드는 터치 전에는 소리를 못 내므로 첫 터치 때 안내
 document.addEventListener('pointerup', e => { if (greeted) return; greeted = true; if ($('home').classList.contains('active') && !e.target.closest('.picard')) speak('그리고 싶은 그림을 골라요!'); }, true);
 </script>

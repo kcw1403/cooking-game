@@ -1,5 +1,5 @@
 # 음성 문장 목록 (tools/voice-lines.html로 만듦. 직접 고치지 않습니다)
-# 문장 1881개, 글자 10977자
+# 문장 1879개, 글자 10941자
 # 형식: mp3 이름<TAB>문장<TAB>쓰는 놀이
 41857883	요리 놀이	index
 d2366115	한글 놀이터	index
@@ -85,8 +85,8 @@ db3e36c2	빨간 버튼을 꾹 누르고 있으면 믹서가 돌아가요!	cookin
 b8a21865	빨대를 눌러서 컵에 꽂아요!	cooking
 8366f1de	맞았어요!	hangul,numbers,think,icecream
 c3c83526	다시 해 볼까요?	hangul,think,icecream
-2ef6076f	아기 모드	hangul,coloring
-154b5ea6	언니 형 모드	hangul,coloring
+2ef6076f	아기 모드	hangul
+154b5ea6	언니 형 모드	hangul
 bd1704e6	기역	hangul
 9a1d52f1	기역을 찾아 볼까요?	hangul
 704b3895	니은	hangul
@@ -1433,11 +1433,9 @@ f37eeea0	일곱 개가 열 개보다 적어요!	numbers
 f097bc97	열 개가 여덟 개보다 많아요!	numbers
 985efb4e	여덟 개가 열 개보다 적어요!	numbers
 0446ee62	그리고 싶은 그림을 골라요!	coloring
-8b0898fe	색을 고르고, 칸을 톡 눌러서 칠해요!	coloring
 5a5457b2	색을 고르고, 손가락으로 쓱쓱 칠해요!	coloring
 f450456e	처음부터 다시 칠해요!	coloring
 99d0306b	다 칠했어요! 그림책에 넣었어요!	coloring
-925cb445	아직 안 칠한 칸이 있어요!	coloring
 6e9f0127	다 칠했으면 초록 버튼을 눌러요!	coloring
 e9b772f9	색을 고르고 쓱쓱 칠해 봐요!	coloring
 f883473d	아직 그림이 없어요. 그림을 칠해 봐요!	coloring
