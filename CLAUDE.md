@@ -30,7 +30,7 @@
 ## 파일 구성
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 놀이 선택 화면 |
+| `index.html` | 놀이 선택 화면 (동물 마을: 놀이마다 가게 하나). 동물 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
 | `cooking.html` | 요리 놀이 7종 (`RECIPES` 객체에 요리별 단계 정의). 마지막 단계에 오는 동물 손님 그림(`ANIMAL` 안의 `CHAR`, `guestSVG`)은 `icecream.html`에서 복사한 것이라, 한쪽을 고치면 다른 쪽도 함께 고친다 |
 | `hangul.html` | 한글 놀이터 (아기 모드 / 언니·형 모드). 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |
 | `numbers.html` | 숫자 놀이터 (1~5 / 1~10). 배경에 셀 수 있는 것을 넣지 않는다. 동물 친구 그림(`ANIMAL`)은 `icecream.html`에서 복사한 것 |

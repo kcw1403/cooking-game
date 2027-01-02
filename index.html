@@ -16,31 +16,39 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;height:100%;overflow:hidden;}
 body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);
-  background:linear-gradient(#fff6e0,#ffe0bd);user-select:none;-webkit-user-select:none;touch-action:manipulation;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*6);
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
-h1{margin:0;font-size:calc(var(--u)*8);font-weight:900;text-align:center;}
-.cards{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);justify-content:center;max-width:calc(var(--u)*120);}
-.card{width:min(calc(var(--u)*36),30vw);height:calc(var(--u)*33);border-radius:calc(var(--u)*5);text-decoration:none;color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);
-  font-size:calc(var(--u)*4.6);font-weight:900;white-space:nowrap;box-shadow:0 calc(var(--u)*1.5) 0 rgba(0,0,0,.18);transition:transform .1s;}
-.card .ic{font-size:calc(var(--u)*16);line-height:1;animation:bob 2s ease-in-out infinite;}
-.card:nth-child(2) .ic{animation-delay:-.7s;}
-.card:nth-child(3) .ic{animation-delay:-1.4s;}
-.card:nth-child(4) .ic{animation-delay:-.35s;}
-.card:nth-child(5) .ic{animation-delay:-1.05s;}
-.card:nth-child(6) .ic{animation-delay:-1.75s;}
-@media (max-aspect-ratio:4/5){.cards{max-width:calc(var(--u)*80);}.card{width:calc(var(--u)*36);height:calc(var(--u)*33);font-size:calc(var(--u)*5);}}
-.card:active{transform:translateY(calc(var(--u)*1.2));box-shadow:none;}
-.cook{background:linear-gradient(#ffa54f,#ff7a1a);}
-.hangul{background:linear-gradient(#7fb4ff,#4d8ef0);}
-.numbers{background:linear-gradient(#6fd3a3,#33a978);}
-.coloring{background:linear-gradient(#d79bff,#a35ef0);}
-.ice{background:linear-gradient(#6fd9dc,#2fb0b8);}
-.think{background:linear-gradient(#ff9cc4,#f0609a);}
-.numbers .ic{font-weight:900;font-size:calc(var(--u)*11);text-shadow:0 calc(var(--u)*.8) 0 rgba(0,0,0,.15);letter-spacing:calc(var(--u)*-.5);}
-.hangul .ic{font-weight:900;font-size:calc(var(--u)*15);text-shadow:0 calc(var(--u)*.8) 0 rgba(0,0,0,.15);}
-@keyframes bob{50%{transform:translateY(calc(var(--u)*-2)) rotate(-4deg)}}
+  background:#a3dc7b;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(var(--u)*2.6 + env(safe-area-inset-top)) env(safe-area-inset-right) calc(var(--u)*1.5 + env(safe-area-inset-bottom)) env(safe-area-inset-left);}
+/* ---------- 동물 마을: 놀이마다 가게 하나. --s는 가게 너비, 높이는 .96배 ---------- */
+#bg{position:fixed;inset:0;z-index:-2;}#bg svg{display:block;width:100%;height:100%;}@media (max-aspect-ratio:1/1){.land{transform:translateY(-30px);}}   /* 세로 화면: 윗길까지 땅이 오게 */
+h1{margin:0;flex:none;padding:calc(var(--u)*1.4) calc(var(--u)*5);border-radius:calc(var(--u)*3);background:#c98d55;color:#fff;font-size:calc(var(--u)*5.4);font-weight:900;white-space:nowrap;
+  box-shadow:0 calc(var(--u)*.9) 0 #9a6537,inset 0 0 0 calc(var(--u)*.5) #dda873;text-shadow:0 2px 0 rgba(90,50,20,.45);}
+.cards{--s:min(39vh,30.5vw);flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,var(--s));column-gap:calc(var(--s)*.06);align-content:space-evenly;justify-content:center;}
+@media (max-aspect-ratio:1/1){.cards{--s:min(27.5vh,45vw);grid-template-columns:repeat(2,var(--s));column-gap:calc(var(--s)*.08);}}
+.card{position:relative;display:block;width:var(--s);height:calc(var(--s)*.96);text-decoration:none;touch-action:manipulation;}
+.card::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:calc(var(--s)*-.045);height:calc(var(--s)*.12);background:#f2dcb4;border-top:calc(var(--u)*.3) solid #d9b987;}   /* 가게 앞 길: 화면 끝까지 */
+.shop{position:absolute;inset:0;transform-origin:50% 100%;transition:transform .12s;}
+.shop>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.card:active .shop,.card.go .shop{transform:scale(1.03,.96);}
+.door{transform-box:fill-box;transform-origin:0 50%;transition:transform .35s ease-out;}.card.go .door{transform:scaleX(.16);}
+.ic{position:absolute;left:31%;top:.5%;width:38%;height:39.6%;display:flex;align-items:center;justify-content:center;color:var(--c2);font-weight:900;line-height:1;font-size:calc(var(--s)*.255);animation:bob 2.4s ease-in-out infinite;}
+.hangul .ic{font-size:calc(var(--s)*.25);}.numbers .ic{font-size:calc(var(--s)*.165);letter-spacing:calc(var(--s)*-.006);}
+@keyframes bob{50%{transform:translateY(calc(var(--u)*-.5)) rotate(-5deg)}}
+.card:nth-child(2) .ic,.card:nth-child(2) .an svg{animation-delay:-.7s;}.card:nth-child(3) .ic,.card:nth-child(3) .an svg{animation-delay:-1.4s;}.card:nth-child(4) .ic,.card:nth-child(4) .an svg{animation-delay:-.35s;}
+.card:nth-child(5) .ic,.card:nth-child(5) .an svg{animation-delay:-1.05s;}.card:nth-child(6) .ic,.card:nth-child(6) .an svg{animation-delay:-1.75s;}
+.an{position:absolute;left:17%;top:56.3%;width:29%;height:29.5%;overflow:hidden;border-radius:calc(var(--s)*.035);}
+.an svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite;}@keyframes breathe{50%{transform:scale(1.02,.98)}}
+.card.go .an svg{animation:hop .5s 2;}@keyframes hop{20%{transform:scale(1.07,.9)}50%{transform:translateY(-9%) scale(.96,1.05)}80%{transform:scale(1.03,.97)}}
+.an .eh,.an .mo{display:none;}.card.go .eh,.card.go .mo{display:inline;}.card.go .eo,.card.go .ms{display:none;}   /* 누르면 웃음 (표정은 icecream.html과 같음) */
+.an .eo{transform-box:fill-box;transform-origin:center;animation:wink 4s infinite;}@keyframes wink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.nm{position:absolute;left:50%;bottom:calc(var(--s)*-.055);transform:translateX(-50%);padding:calc(var(--s)*.018) calc(var(--s)*.06);border-radius:99px;background:#fff;color:var(--c3);font-size:calc(var(--s)*.108);font-weight:900;white-space:nowrap;box-shadow:0 calc(var(--u)*.6) 0 rgba(0,0,0,.14);}
+.cook{--c1:#ffa54f;--c2:#ff7a1a;--c3:#d65a00;}
+.hangul{--c1:#7fb4ff;--c2:#4d8ef0;--c3:#2f6fd6;}
+.numbers{--c1:#6fd3a3;--c2:#33a978;--c3:#1f8259;}
+.coloring{--c1:#d79bff;--c2:#a35ef0;--c3:#8a3fdc;}
+.think{--c1:#ff9cc4;--c2:#f0609a;--c3:#d63a7a;}
+.ice{--c1:#6fd9dc;--c2:#2fb0b8;--c3:#1a8089;}
+@media (prefers-reduced-motion:reduce){.ic,.an svg,.an .eo{animation:none;}}
 /* 어른이 쓰는 설정: 구석에 옅게 */
 #setBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:clamp(48px,calc(var(--u)*10.5),92px);height:clamp(48px,calc(var(--u)*10.5),92px);display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(255,255,255,.55);font-size:clamp(24px,calc(var(--u)*5),44px);text-decoration:none;opacity:.75;}
 /* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
@@ -53,15 +61,16 @@ img { -webkit-user-drag: none; }
 <script src="voice/list.js?v=f1d2d9fc"></script>
 </head>
 <body>
+<div id="bg"></div>
 <h1>무엇을 하고 놀까요?</h1>
 <a id="setBtn" href="settings.html" aria-label="설정 (어른용)">⚙️</a>
 <div class="cards">
-  <a class="card cook" href="cooking.html" data-say="요리 놀이"><div class="ic">🍳</div>요리 놀이</a>
-  <a class="card hangul" href="hangul.html" data-say="한글 놀이터"><div class="ic">가</div>한글 놀이터</a>
-  <a class="card numbers" href="numbers.html" data-say="숫자 놀이"><div class="ic">123</div>숫자 놀이</a>
-  <a class="card coloring" href="coloring.html" data-say="색칠 놀이"><div class="ic">🎨</div>색칠 놀이</a>
-  <a class="card think" href="think.html" data-say="생각 놀이터"><div class="ic">🧩</div>생각 놀이터</a>
-  <a class="card ice" href="icecream.html" data-say="아이스크림 가게"><div class="ic">🍦</div>아이스크림</a>
+  <a class="card cook" href="cooking.html" data-say="요리 놀이" data-pal="pig"><div class="shop"><div class="an"></div><div class="ic">🍳</div><div class="nm">요리 놀이</div></div></a>
+  <a class="card hangul" href="hangul.html" data-say="한글 놀이터" data-pal="rabbit"><div class="shop"><div class="an"></div><div class="ic">가</div><div class="nm">한글 놀이터</div></div></a>
+  <a class="card numbers" href="numbers.html" data-say="숫자 놀이" data-pal="bear"><div class="shop"><div class="an"></div><div class="ic">123</div><div class="nm">숫자 놀이</div></div></a>
+  <a class="card coloring" href="coloring.html" data-say="색칠 놀이" data-pal="cat"><div class="shop"><div class="an"></div><div class="ic">🎨</div><div class="nm">색칠 놀이</div></div></a>
+  <a class="card think" href="think.html" data-say="생각 놀이터" data-pal="fox"><div class="shop"><div class="an"></div><div class="ic">🧩</div><div class="nm">생각 놀이터</div></div></a>
+  <a class="card ice" href="icecream.html" data-say="아이스크림 가게" data-pal="panda"><div class="shop"><div class="an"></div><div class="ic">🍦</div><div class="nm">아이스크림</div></div></a>
 </div>
 <script>
 /* ================= 음성 재생 (미리 만든 mp3만) =================
@@ -139,13 +148,122 @@ const VOICE = (() => {
 /* 음성 문장 목록: tools/voice-lines.html이 이 목록으로 mp3 문장표를 만듭니다 */
 function voiceLines(){return [...document.querySelectorAll('.card')].map(a=>a.dataset.say);}
 
-/* 카드를 누르면 이름을 읽어 준 뒤 이동합니다 (다 읽거나 1.5초가 지나면 이동) */
+/* 동물 그림은 icecream.html의 CHAR와 guestSVG()를 그대로 복사한 것이라, 한쪽을 고치면 다른 쪽도 함께 고칩니다 (cooking, hangul, numbers.html에도 있음) */
+const ANIMAL=(()=>{
+const CHAR = {
+  bear: { name: '곰', c: ['#e2b07c', '#b97c48', '#875428'], in: '#f4dcb8', ear: 'round', wear: 'red' },
+  rabbit: { name: '토끼', c: ['#ffffff', '#f7eef0', '#d9c8ce'], in: '#fff', ear: 'long', wear: 'pink' },
+  cat: { name: '고양이', c: ['#ffd79a', '#f5a94d', '#cc7a22'], in: '#fff3e0', ear: 'tri', wear: 'blue', x: 'whisk' },
+  dog: { name: '강아지', c: ['#fff6e6', '#f3dcb8', '#cfae7f'], in: '#fff', ear: 'flop', earC: '#9a6537', wear: 'green' },
+  pig: { name: '돼지', c: ['#ffd9e2', '#ffadc0', '#e37f98'], in: '#ff92ac', ear: 'tri', wear: 'blue', nose: 'pig' },
+  panda: { name: '판다', c: ['#ffffff', '#f6f6f4', '#cfd2d4'], in: '#fff', ear: 'round', earC: '#39404a', wear: 'green', x: 'patch' },
+  fox: { name: '여우', c: ['#ffb878', '#f07f33', '#bd5614'], in: '#fff', ear: 'tri', wear: 'yellow' },
+  tiger: { name: '호랑이', c: ['#ffd27a', '#f7a52c', '#c97a0d'], in: '#fff', ear: 'round', wear: 'blue', x: 'stripe' },
+  frog: { name: '개구리', say: '개구리예요!', c: ['#c5ef95', '#7fca4e', '#4b942a'], in: '#eefad8', ear: 'frog', wear: 'yellow', nose: 'none' },
+  monkey: { name: '원숭이', c: ['#c08d62', '#93603a', '#653c1e'], in: '#f7d9b4', ear: 'side', wear: 'red', x: 'mask' },
+  lion: { name: '사자', c: ['#ffe2a0', '#f9bf55', '#cf8d22'], in: '#fff3d8', ear: 'round', wear: 'green', x: 'mane' },
+  koala: { name: '코알라', say: '코알라예요!', c: ['#d5dce2', '#a5b0ba', '#76828d'], in: '#eef2f5', ear: 'big', wear: 'yellow', nose: 'big' },
+  cow: { name: '소', c: ['#ffffff', '#f7f3ee', '#d3cac0'], in: '#ffc9d0', ear: 'side', wear: 'blue', nose: 'pig', x: 'cow' },
+  mouse: { name: '쥐', c: ['#dfe3ea', '#b4bbc8', '#838b9b'], in: '#fff', ear: 'big', wear: 'red', x: 'whisk' },
+  chick: { name: '병아리', c: ['#fff6ad', '#ffdc4a', '#e0ab14'], in: '#fff3b8', ear: 'tuft', wear: 'green', nose: 'beak' },
+  penguin: { name: '펭귄', say: '귀여운 친구가 왔어요!', c: ['#6d7bb0', '#36446f', '#1d2749'], in: '#fff', ear: '', wear: 'red', nose: 'beak', x: 'mask' },
+  hen: { name: '닭', c: ['#ffffff', '#faf6ee', '#d8cfc0'], in: '#fff', ear: 'comb', wear: 'yellow', nose: 'beak' },
+  elephant: { name: '코끼리', c: ['#c9dbec', '#94b2cf', '#6585a5'], in: '#dbe8f4', ear: 'big', wear: 'pink', nose: 'trunk' },
+  horse: { name: '말', c: ['#dca97b', '#b0743f', '#7d4b20'], in: '#f0d3b0', ear: 'tri', wear: 'green', x: 'hair' },
+  wolf: { name: '늑대', say: '늑대예요!', c: ['#c6ced9', '#8c98a9', '#5b6677'], in: '#f2f5f8', ear: 'tri', wear: 'red' },
+  // 하루의 마지막 특별 손님: 동전을 3개 더 줌
+  unicorn: { name: '유니콘', c: ['#ffffff', '#f8f1ff', '#d3c2ea'], in: '#fff', ear: 'tri', wear: 'pink', x: 'horn' },
+  dino: { name: '공룡', c: ['#c0f2c6', '#67cf82', '#33944f'], in: '#f3fbd5', ear: 'spike', wear: 'yellow', nose: 'none' },
+  robot: { name: '로봇', c: ['#eaf3f8', '#afc4d2', '#748c9d'], in: '#dff6ff', ear: 'bolt', wear: 'blue', nose: 'none' },
+  santa: { name: '산타', c: ['#ffe9d6', '#ffd0ae', '#e5a47c'], in: '#fff', ear: '', wear: 'red', x: 'santa', nose: 'dot' },
+  snowman: { name: '눈사람', c: ['#ffffff', '#f4faff', '#c8dbea'], in: '#fff', ear: '', wear: 'blue', x: 'tophat', nose: 'carrot' },
+  princess: { name: '공주', c: ['#ffeedd', '#ffd6b8', '#e9ac86'], in: 'none', ear: '', wear: 'pink', x: 'crown', nose: 'dot' },
+};
+const STARS = ['unicorn', 'dino', 'robot', 'santa', 'snowman', 'princess'], GUESTS = Object.keys(CHAR).filter(g => !STARS.includes(g));
+const rg = (id, [a, b, c]) => `<radialGradient id="${id}" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const lg = (id, [a, b, c], v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const box0=document.createElementNS('http://www.w3.org/2000/svg','svg');box0.setAttribute('width',0);box0.setAttribute('height',0);box0.style.position='absolute';
+box0.innerHTML='<defs>'+[rg('d-blue', ['#b9e4ff', '#4fb0f2', '#2379bd']), rg('d-green', ['#a6e08a', '#4fae4b', '#2b7434']), lg('d-pink', ['#ffc2d6', '#ff8fb3', '#e0608c'], true), rg('d-red', ['#ff9a9a', '#f04a55', '#b92331']), lg('d-wood', ['#f6e3b4', '#dba863', '#a9713a'], true), rg('d-yellow', ['#fff3a8', '#ffcf33', '#dd9a00']), lg('g-cone', ['#ffe0a3', '#eeb25c', '#c47f2c']), rg('g-navy', ['#6d7bb0', '#33406f', '#1b2447']), rg('g-star', ['#fff6b8', '#ffd02e', '#e39a00']),...GUESTS.map(id=>rg('a-'+id,CHAR[id].c))].join('')+'</defs>';document.body.appendChild(box0);
+function guestSVG(id, acc = '', box = '0 0 120 184') {
+  const a = CHAR[id], f = `url(#a-${id})`, ec = a.earC || f, [lite, mid, dark] = a.c, two = g => g + `<g transform="translate(120 0) scale(-1 1)">${g}</g>`;
+  const ear = {
+    round: two(`<circle cx="28" cy="24" r="14" fill="${ec}"/><circle cx="28" cy="25" r="7.5" fill="${a.earC ? '#5a626d' : a.in}" opacity=".8"/>`),
+    big: two(`<circle cx="21" cy="34" r="20" fill="${ec}"/><circle cx="21" cy="35" r="12" fill="#ffc4d2" opacity=".85"/>`),
+    long: two(`<ellipse cx="42" cy="2" rx="10" ry="27" fill="${ec}" transform="rotate(-8 42 2)"/><ellipse cx="42" cy="4" rx="5" ry="19" fill="#ffc0d0" transform="rotate(-8 42 4)"/>`),
+    tri: two(`<path d="M24 42Q20 12 27 7Q34 5 54 25Z" fill="${ec}"/><path d="M29 34Q27 17 30 15Q35 15 45 26Z" fill="#ffb9c6" opacity=".8"/>`),
+    flop: '', side: two(`<ellipse cx="17" cy="52" rx="13" ry="11" fill="${ec}"/><ellipse cx="18" cy="53" rx="7" ry="6" fill="#ffc9b8"/>`),
+    frog: two(`<circle cx="37" cy="23" r="15" fill="${ec}"/>`),
+    tuft: `<path d="M60 22Q48 12 52 4Q58 6 60 12Q64 2 71 4Q72 14 60 22Z" fill="${f}"/>`,
+    comb: `<path d="M44 24Q40 8 50 10Q54 0 61 7Q70 0 73 11Q82 12 76 25Z" fill="url(#d-red)"/>`,
+    spike: `<path d="M40 24L46 6L56 18L61 1L68 18L78 8L81 26Z" fill="url(#d-yellow)" stroke="#ffcf33" stroke-width="3" stroke-linejoin="round"/>`,
+    bolt: `<path d="M60 20V6" stroke="#8fa3b0" stroke-width="4"/><circle cx="60" cy="5" r="6" fill="url(#d-red)"/>` + two('<rect x="12" y="44" width="12" height="22" rx="5" fill="url(#d-yellow)"/>'),
+  }[a.ear] || '';
+  const back = { mane: `<g fill="#b9651b">${Array.from({ length: 12 }, (_, i) => `<circle cx="${(60 + 39 * Math.cos(i * Math.PI / 6)).toFixed(1)}" cy="${(54 + 36 * Math.sin(i * Math.PI / 6)).toFixed(1)}" r="14"/>`).join('')}</g>`,
+    crown: '<path d="M18 56Q14 12 60 12Q106 12 102 56Q108 96 96 108Q84 104 86 84H34Q36 104 24 108Q12 96 18 56Z" fill="url(#d-wood)"/>',
+    horn: '<g><path d="M84 18Q112 30 102 66Q112 84 98 100Q92 84 92 60Z" fill="#ff9ec4"/><path d="M84 18Q104 38 94 70Q98 84 90 92Z" fill="#a8d8ff"/></g>', hair: '<path d="M82 16Q110 30 101 64Q108 84 96 96Q90 80 90 56Z" fill="#5d3514"/>' }[a.x] || '';
+  const front = {
+    patch: two('<ellipse cx="44" cy="53" rx="11" ry="13" fill="#39404a" transform="rotate(20 44 53)"/>'),
+    mask: two(`<ellipse cx="46" cy="53" rx="17" ry="19" fill="${a.in}"/>`) + `<ellipse cx="60" cy="68" rx="28" ry="17" fill="${a.in}"/>`,
+    stripe: `<g stroke="#5b3413" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60 20V31M48 22L50 30M72 22L70 30M21 52L30 54M22 64L31 64M99 52L90 54M98 64L89 64"/></g>`,
+    cow: '<path d="M68 20Q92 18 97 42Q94 60 78 58Q64 48 68 20Z" fill="#4c4039"/>' + two('<path d="M34 24Q24 18 25 8Q36 10 42 20Z" fill="#f0d9a8"/>'),
+    horn: '<path d="M53 24L61-6L69 24Z" fill="url(#g-star)"/><path d="M56 14L66 9M54 21L68 15" stroke="#e39a00" stroke-width="2"/><path d="M44 20Q56 14 76 20Q66 30 64 40Q56 26 44 20Z" fill="#c6a5f5"/>',
+    hair: '<path d="M44 20Q58 10 78 19Q68 28 64 42Q56 28 44 20Z" fill="#5d3514"/>',
+    crown: '<path d="M21 52Q24 20 60 20Q96 20 99 52Q84 46 76 30Q54 46 21 52Z" fill="url(#d-wood)"/><path d="M40 22L36 0L49 11L60-5L71 11L84 0L80 22Q60 16 40 22Z" fill="url(#g-star)"/><circle cx="60" cy="12" r="4" fill="url(#d-red)"/>',
+  }[a.x] || '';
+  const ex = a.ear === 'frog' ? [37, 23] : [44, 54], W = a.ear === 'frog' || a.x === 'patch' ? `<circle cx="${ex[0]}" cy="${ex[1]}" r="${a.x === 'patch' ? 6.8 : 9}" fill="#fff"/>` : '';
+  const eye = x => `<circle cx="${x}" cy="${ex[1]}" r="5.2" fill="#2f2622"/><circle cx="${x - 1.8}" cy="${ex[1] - 2}" r="1.9" fill="#fff"/>`, arc = x => `<path d="M${x - 6.5} ${ex[1] + 2}Q${x} ${ex[1] - 8} ${x + 6.5} ${ex[1] + 2}" fill="none" stroke="${a.x === 'patch' ? '#fff' : '#2f2622'}" stroke-width="3.6" stroke-linecap="round"/>`;
+  const eyes = `<g class="eo">${W ? two(W) : ''}${eye(ex[0])}${eye(120 - ex[0])}</g><g class="eh">${arc(ex[0])}${arc(120 - ex[0])}</g>`;
+  const my = a.nose === 'pig' ? 81 : 75, beak = a.nose === 'beak';
+  const snout = a.in === 'none' || a.x === 'mask' || beak || ['trunk', 'carrot'].includes(a.nose) || id === 'robot' ? '' : `<ellipse cx="60" cy="71" rx="${a.nose === 'none' ? 28 : 19}" ry="13.5" fill="${a.in}"/>`;
+  const nose = { pig: '<ellipse cx="60" cy="68" rx="13" ry="8.5" fill="#ff8fa8"/><ellipse cx="55.5" cy="68" rx="2.3" ry="3.4" fill="#b44a63"/><ellipse cx="64.5" cy="68" rx="2.3" ry="3.4" fill="#b44a63"/>', big: '<ellipse cx="60" cy="63" rx="8.5" ry="11" fill="#3c4650"/><ellipse cx="57" cy="57" rx="2.6" ry="3.4" fill="#fff" opacity=".5"/>', none: '', dot: `<circle cx="60" cy="65" r="4" fill="${dark}" opacity=".7"/>`, beak: '', trunk: '', carrot: '<path d="M57 60Q76 62 88 69Q72 72 57 69Z" fill="url(#g-cone)"/><path d="M57 60Q76 62 88 69Q72 72 57 69Z" fill="#ff8a2b" opacity=".75"/>' }[a.nose] ?? '<ellipse cx="60" cy="65" rx="5.5" ry="4" fill="#3d2b25"/><ellipse cx="58.3" cy="63.8" rx="1.6" ry="1" fill="#fff" opacity=".7"/>';
+  const mouth = beak ? '<path class="ms" d="M46 66Q60 56 74 66Q60 80 46 66Z" fill="url(#g-star)"/><path class="ms" d="M48 66.5Q60 70 72 66.5" fill="none" stroke="#c98400" stroke-width="2"/><g class="mo"><path d="M46 66Q60 84 74 66Z" fill="#d94d5f"/><path d="M45 67Q60 54 75 67Q60 71 45 67Z" fill="url(#g-star)"/></g>'
+    : `<path class="ms" d="M52 ${my}Q60 ${my + 7} 68 ${my}" fill="none" stroke="#5a3a30" stroke-width="2.8" stroke-linecap="round"/><path class="mo" d="M50 ${my - 2}H70Q70 ${my + 12} 60 ${my + 12}Q50 ${my + 12} 50 ${my - 2}Z" fill="#c43d52"/>`;
+  const trunk = a.nose === 'trunk' ? `<path d="M60 60Q62 80 48 86Q36 88 34 78" fill="none" stroke="${mid}" stroke-width="13" stroke-linecap="round"/><path d="M54 70l11 1M50 78l8 6" stroke="${dark}" stroke-width="1.6" opacity=".5"/>` : '';
+  const whisk = a.x === 'whisk' ? two('<path d="M30 68L14 65M30 73L15 76" stroke="#8a7264" stroke-width="1.8" stroke-linecap="round"/>') : '';
+  const flop = a.ear === 'flop' ? two(`<path d="M32 24Q12 22 11 48Q11 70 22 70Q32 66 31 46Z" fill="${a.earC}"/>`) : '';
+  const head = id === 'robot' ? `<rect x="22" y="20" width="76" height="68" rx="20" fill="${f}"/><rect x="31" y="36" width="58" height="42" rx="13" fill="#e6fbff"/>` : `<ellipse cx="60" cy="54" rx="41" ry="36" fill="${f}"/>`;
+  const hat = { santa: '<path d="M26 64Q28 104 60 106Q92 104 94 64Q84 74 60 72Q36 74 26 64Z" fill="#fff"/><path d="M50 73Q60 66 70 73Q60 79 50 73Z" fill="#f3ece6"/><path d="M24 32Q34-6 66-4Q96 0 100 30L90 30Q86 18 78 16L94 32Z" fill="url(#d-red)"/><rect x="18" y="26" width="84" height="13" rx="6.5" fill="#fff"/><circle cx="101" cy="31" r="8.5" fill="#fff"/>', tophat: '<rect x="36" y="-10" width="48" height="32" rx="5" fill="#454e63"/><rect x="36" y="9" width="48" height="8" fill="url(#d-red)"/><rect x="24" y="18" width="72" height="8" rx="4" fill="#39415a"/>' }[a.x] || '';
+  const on = STARS.includes(id) ? '' : { straw: '<ellipse cx="60" cy="24" rx="44" ry="9" fill="url(#d-wood)"/><path d="M36 23Q36-2 60-2Q84-2 84 23Q60 30 36 23Z" fill="url(#d-wood)"/><path d="M36 17Q60 24 84 17V23Q60 30 36 23Z" fill="url(#d-red)"/>',
+    beanie: '<circle cx="60" cy="-6" r="8" fill="#fff"/><path d="M26 30Q26-4 60-4Q94-4 94 30Z" fill="url(#d-blue)"/><rect x="22" y="22" width="76" height="12" rx="6" fill="#fff"/>',
+    cone: '<path d="M42 22L60-20L78 22Q60 29 42 22Z" fill="url(#d-pink)"/><path d="M49 6L68 0M45 16L75 10" stroke="#fff3a8" stroke-width="4"/><circle cx="60" cy="-20" r="6" fill="url(#d-yellow)"/>',
+    sleep: '<path d="M26 30Q28-4 62-6Q94-8 108 26Q94 16 88 18L94 30Z" fill="url(#g-navy)"/><path d="M26 30Q60 20 94 30V24Q60 12 26 24Z" fill="#fff"/><circle cx="108" cy="29" r="7.5" fill="url(#d-yellow)"/>',
+    clerk: '<path d="M28 24L34 2Q60-6 86 2L92 24Q60 32 28 24Z" fill="#fff"/><path d="M28 24Q60 14 92 24L91 30Q60 20 29 30Z" fill="url(#d-pink)"/>' }[acc] || '';
+  const scarf = acc === 'beanie' && !hat ? '<path d="M34 88Q60 102 86 88L87 97Q60 111 33 97Z" fill="url(#d-red)"/><rect x="70" y="96" width="12" height="26" rx="5" fill="url(#d-red)"/>' : acc === 'clerk' ? '<path d="M42 104H78L82 148H38Z" fill="#fff"/><path d="M50 120H70V130Q60 138 50 130Z" fill="url(#d-pink)"/>' : '';
+  const arm = (cls, d) => `<path class="${cls}" d="${d}" fill="none" stroke="${mid}" stroke-width="13" stroke-linecap="round"/>`;
+  return `<svg viewBox="${box}"><g>${box[0] === '0' ? `<ellipse cx="60" cy="177" rx="36" ry="5" fill="rgba(0,0,0,.14)"/><g fill="${dark}"><rect x="39" y="140" width="17" height="35" rx="8"/><rect x="64" y="140" width="17" height="35" rx="8"/></g><ellipse cx="46" cy="174" rx="12" ry="6" fill="${mid}"/><ellipse cx="74" cy="174" rx="12" ry="6" fill="${mid}"/>` : ''}
+    ${back}${arm('al', 'M36 106Q24 114 20 130')}<path d="M30 148Q26 88 60 86Q94 88 90 148Q60 160 30 148Z" fill="url(#d-${a.wear})"/><path d="M44 92Q60 104 76 92" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>${scarf}${arm('ar', 'M84 106Q96 114 100 130')}
+    ${ear}${head}<ellipse cx="42" cy="34" rx="11" ry="6" fill="#fff" opacity=".28" transform="rotate(-28 42 34)"/>${a.x === 'whisk' || a.x === 'santa' ? '' : front}${snout}${a.x === 'santa' ? hat : ''}<g fill="#ff7f96" opacity=".38"><ellipse cx="30" cy="67" rx="7" ry="4.5"/><ellipse cx="90" cy="67" rx="7" ry="4.5"/></g>${eyes}${nose}${mouth}${trunk}${whisk}${flop}${a.x === 'santa' ? '' : hat}${a.ear === 'frog' ? `<g transform="translate(0 -22)">${on}</g>` : on}</g></svg>`;
+}
+return {guestSVG,GUESTS};
+})();
+
+/* ================= 동물 마을 그리기 ================= */
+(()=>{
+  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".92"><circle r="13"/><circle cx="17" cy="-5" r="17"/><circle cx="37" r="12"/><rect x="-10" y="-1" width="58" height="13" rx="6"/></g>`;
+  const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-4" y="0" width="8" height="26" rx="3" fill="#a8764a"/><circle cy="-14" r="22" fill="#6cbf57"/><circle cx="-7" cy="-21" r="9" fill="#fff" opacity=".2"/></g>`;
+  document.getElementById('bg').innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe0ff"/><stop offset=".5" stop-color="#eefaff"/></linearGradient><radialGradient id="v-sun" cx=".4" cy=".35"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ffcf4a"/></radialGradient></defs><rect width="400" height="300" fill="url(#v-sky)"/>
+    <circle cx="44" cy="42" r="32" fill="#fff3a8" opacity=".5"/><circle cx="44" cy="42" r="21" fill="url(#v-sun)"/>${cloud(96,32,.8)}${cloud(286,36,.8)}${cloud(176,74,.6)}
+    <g class="land"><path d="M0 122Q100 76 210 114T400 98V340H0Z" fill="#c3ec9b"/>${tree(12,130,.9)}${tree(136,108,.6)}${tree(266,116,.65)}${tree(390,122,.95)}<path d="M0 176Q120 156 230 172T400 166V340H0Z" fill="#a3dc7b"/></g></svg>`;
+  // 가게: 지붕 모양은 셋을 번갈아. 창문 안의 동물(.an)과 지붕 간판의 그림(.ic)은 그 위에 얹음
+  const ROOF=['M8 74L100 14L192 74Z','M10 74Q16 22 100 20Q184 22 190 74Z','M10 74L40 24H160L190 74Z'];
+  document.querySelectorAll('.card').forEach((a,k)=>{
+    const stripes=Array.from({length:8},(_,q)=>`<path d="M${20+q*20} 86h20v12a10 9 0 0 1-20 0Z" fill="${q%2?'#fff':'var(--c1)'}"/>`).join('');
+    a.querySelector('.shop').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 200 192"><rect x="20" y="68" width="160" height="124" rx="8" fill="#fff8ea"/><rect x="20" y="68" width="160" height="124" rx="8" fill="var(--c1)" opacity=".16"/><path d="${ROOF[k%3]}" fill="var(--c2)" stroke="var(--c2)" stroke-width="8" stroke-linejoin="round"/><rect x="20" y="78" width="160" height="8" fill="#000" opacity=".07"/>
+      <rect x="31" y="105" width="64" height="62" rx="10" fill="#d5f2ff" stroke="#fff" stroke-width="5"/><rect x="27" y="165" width="72" height="8" rx="4" fill="var(--c2)"/>${stripes}
+      <path d="M114 192V131a25 25 0 0 1 50 0V192Z" fill="var(--c2)"/><path d="M120 192V132a19 19 0 0 1 38 0V192Z" fill="#fff3c4"/><g class="door"><path d="M120 192V132a19 19 0 0 1 38 0V192Z" fill="var(--c1)"/><circle cx="151" cy="156" r="3.6" fill="#fff"/></g><circle cx="100" cy="39" r="36" fill="#fff"/></svg>`);
+    a.querySelector('.an').innerHTML=ANIMAL.guestSVG(a.dataset.pal,'','4 -22 112 118');
+  });
+})();
+
+/* 가게를 누르면 문이 열리고 동물이 반기며, 이름을 읽어 준 뒤 이동합니다 (다 읽거나 1.5초가 지나면 이동) */
+let going=false;   // 들어가는 중에는 다른 가게를 눌러도 바뀌지 않음
 document.querySelectorAll('.card').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault();
+  e.preventDefault(); if(going)return; going=true; a.classList.add('go');
   let moved=false;const go=()=>{if(!moved){moved=true;location.href=a.getAttribute('href');}};
   VOICE.play(a.dataset.say,go);
   setTimeout(go,1500);
 }));
+addEventListener('pageshow',()=>{going=false;document.querySelectorAll('.card.go').forEach(a=>a.classList.remove('go'));});   // 뒤로 돌아왔을 때 문을 닫음
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
    아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
    한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.
