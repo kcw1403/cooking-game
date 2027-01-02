@@ -177,7 +177,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=c54f8ac7"></script>
+<script src="voice/list.js?v=f1d2d9fc"></script>
 </head>
 <body>
 <header>
@@ -651,8 +651,10 @@ function makeDrag(p, onTapped, onDrop, targets = '#slots .slot:not(.full)') {
 }
 
 /* ================= 카드 짝 맞추기 ================= */
-const MLEVEL = { easy1: 3, easy2: 4, hard1: 5, hard2: 6 };   // 짝 수
-const GRID = { 3: [3, 2, 2, 3], 4: [4, 2, 2, 4], 5: [5, 2, 2, 5], 6: [4, 3, 3, 4] };   // 가로 화면 [열, 줄], 세로 화면 [열, 줄]
+// 쉬움·어려움 모두 4×4(8쌍). 시작할 때 모든 카드를 PEEK 동안 보여 준 뒤 뒤집음
+const MPAIRS = 8, MCOLS = 4, PEEK = 3000, FLIP = 350;   // FLIP: 카드가 뒤집히는 시간(CSS와 같게)
+const MHELP = { easy: 2, hard: 4 };                      // 이만큼 연속 틀리면 이미 본 짝을 반짝여 알려 줌
+const M_LOOK = '잘 보고 기억해요!';
 let memTab = 'pic';
 const mAsk = () => mode === 'hard' && memTab === 'word' ? '그림과 이름을 짝지어 보세요!' : '같은 그림을 찾아보세요!';
 function renderTabs() {
@@ -662,10 +664,10 @@ function renderTabs() {
 document.querySelectorAll('#tabs .pill').forEach(b => b.onclick = () => { memTab = b.dataset.tab; newMemory(); });
 function newMemory(delay = 200) {
   round++; VOICE.stop(); renderTabs(); $('dots').innerHTML = '';
-  const n = MLEVEL[mode + sub('memory')], word = mode === 'hard' && memTab === 'word', g = GRID[n], board = $('board');
-  ['--cl', '--rl', '--cp', '--rp'].forEach((k, i) => board.style.setProperty(k, g[i]));
+  const n = MPAIRS, word = mode === 'hard' && memTab === 'word', board = $('board');
+  ['--cl', '--rl', '--cp', '--rp'].forEach(k => board.style.setProperty(k, MCOLS));
   board.innerHTML = '';
-  let first = null, busy = false, left = n, misses = 0;
+  let first = null, busy = true, left = n, misses = 0;   // busy: 누를 수 없음(처음 보여 주는 동안, 두 장을 견주는 동안)
   const seen = new Set();
   shuffle(shuffle(MEM).slice(0, n).flatMap(m => [[m, false], [m, word]])).forEach(([m, asWord]) => {
     const c = document.createElement('div'); c.className = 'cardm'; c.dataset.w = m[1];
@@ -676,9 +678,9 @@ function newMemory(delay = 200) {
       c.classList.add('open'); tick(1); speak(m[1] + '!');
       if (!first) {
         first = c;
-        // 네 번 연속 틀린 뒤에는, 짝이 이미 본 카드면 반짝여 알려 줌
+        // 여러 번 연속 틀린 뒤에는, 짝이 이미 본 카드면 반짝여 알려 줌
         const mate = [...board.children].find(o => o !== c && o.dataset.w === m[1]);
-        if (misses >= 4 && seen.has(mate)) later(() => { if (first === c) mate.classList.add('glow'); }, 900);
+        if (misses >= MHELP[mode] && seen.has(mate)) later(() => { if (first === c) mate.classList.add('glow'); }, 900);
         seen.add(c); return;
       }
       const a = first; first = null; seen.add(c); busy = true;
@@ -689,7 +691,6 @@ function newMemory(delay = 200) {
           if (left) speak('짝을 찾았어요!');
           else {
             clearIdle(); speak(['짝을 찾았어요!', pick(PRAISE)]);
-            if (sub('memory') === 1) setSub('memory', 2);
             later(() => show('done'), 3600);
           }
         }, 900);
@@ -700,7 +701,11 @@ function newMemory(delay = 200) {
     });
     board.appendChild(c);
   });
-  later(() => speak(mAsk()), delay); armIdle(delay);
+  const cards = [...board.children], end = delay + FLIP + PEEK;
+  later(() => { cards.forEach(c => c.classList.add('open')); speak(M_LOOK); }, delay);
+  later(() => { cards.forEach(c => c.classList.remove('open')); tick(1); }, end);
+  later(() => { busy = false; speak(mAsk()); }, end + FLIP);
+  armIdle(end + FLIP);
 }
 
 /* ================= 가게 놀이 ================= */
@@ -907,7 +912,7 @@ $('doneHome').onclick = () => show('home');
 // speak()에 새 문장을 넣으면 여기에도 꼭 추가합니다.
 function voiceLines() {
   return ['쉬운 놀이', '어려운 놀이', ...Object.values(SAY), '다음에는 무엇이 올까요?', '빈칸에는 무엇이 들어갈까요?', S_ASK,
-    '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', G_ASK, G_TOTAL, C_COLOR, C_KIND, C_AGAIN, '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
+    M_LOOK, '같은 그림을 찾아보세요!', '그림과 이름을 짝지어 보세요!', G_ASK, G_TOTAL, C_COLOR, C_KIND, C_AGAIN, '짝을 찾았어요!', '스티커를 받았어요!', '한 번 더 할까요?', RETRY, ...PRAISE,
     ...Object.values(HUES).map(h => h[0]), ...GROUPS.flatMap(g => [g[0], ...g[2].map(([, w]) => w)]),
     ...NATIVE.slice(1), ...COUNTER.slice(1).map(c => c + ' 개!'), ...GOODS.flatMap(([, w]) => [1, 2, 3, 4, 5].flatMap(n => [orderLine(w, n, true), orderLine(w, n, false)])),
     ...PSETS.flat().flatMap(([, w]) => [w, w + '!']), ...MEM.map(([, w]) => w + '!'), ...PICS.map(p => p.name + '!')];
@@ -925,7 +930,7 @@ const IDLE = {
     return [need ? document.querySelector(`#goods [data-w="${need[0][1]}"]`) : $('giveBtn'), sayOrder()];
   },
   sort: () => { speak(cAsk()); return [document.querySelector('#tray .piece:not(.gone)'), 0]; },
-  memory: () => { speak(mAsk()); return [document.querySelector('.cardm:not(.open)'), 0]; },
+  memory: () => { if (!document.querySelector('.cardm:not(.open)')) return [null, 0]; speak(mAsk()); return [document.querySelector('.cardm:not(.open)'), 0]; },
 };
 let idleT = null, curScreen = 'home', idleGlow = [];
 function clearIdle() { clearTimeout(idleT); idleGlow.forEach(e => e.classList.remove('glow')); idleGlow = []; }

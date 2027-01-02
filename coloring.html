@@ -70,6 +70,12 @@
     transition: transform .15s, opacity .15s; opacity: .8; }
   #palette.many .crayon { --cw: min(calc(var(--tap) * .86), calc((100vw - 92px) / 8)); --ch: 0px; }
   .crayon svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  /* 특별한 크레용: 색이 바뀌는 크레용(색이 흘러감), 무지개 크레용(일곱 줄) */
+  .crayon.sp { width: 100%; height: calc(var(--cw) * .82); opacity: 1; padding: 6px 8px; } #paint.land .sp { grid-column: span 2; } #paint.port .sp { grid-column: span 4; }
+  .sp i { display: block; width: 100%; height: 100%; clip-path: polygon(0 12%, 3% 0, 84% 0, 100% 50%, 84% 100%, 3% 100%, 0 88%); }
+  .sp.rainbow i { background: linear-gradient(#ff5d5d 0 14.3%, #ff9f3f 0 28.6%, #ffd93b 0 42.9%, #57cc6a 0 57.2%, #3fb2ff 0 71.5%, #5b6bff 0 85.8%, #b56bff 0); }
+  .sp.magic i { background: linear-gradient(90deg, #ff5d5d, #ffd93b, #57cc6a, #3fb2ff, #b56bff, #ff5d5d) 0 0/200% 100%; animation: penFlow 3s linear infinite; } @keyframes penFlow { to { background-position: -200% 0; } }
+  .crayon.sp.on { transform: none; animation: none; }
   /* 고른 크레용: 흰 받침 + 진한 테두리 + 크게 + 초록 ✔ 표시 */
   .crayon.on { opacity: 1; background: #fff; box-shadow: 0 0 0 4px var(--ink), 0 6px 10px rgba(0,0,0,.25); transform: scale(1.18); z-index: 2; animation: pickc .35s; }
   .crayon.on::after { content: '✔'; position: absolute; right: -10px; top: -12px; width: 26px; height: 26px; border-radius: 50%; background: #3fb02b; color: #fff;
@@ -89,10 +95,10 @@
   .tint.on { transform: scale(1.22); box-shadow: 0 0 0 4px var(--ink), 0 4px 8px rgba(0,0,0,.25), inset -5px -6px 0 rgba(0,0,0,.14), inset 5px 5px 0 rgba(255,255,255,.35); z-index: 1; }
   .tint.on::after { content: '✔'; position: absolute; right: -8px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: #3fb02b; color: #fff;
     font-size: 13px; font-weight: 900; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px #fff; }
-  #paint.land #tools { max-width: calc(var(--tap) * 4 + 30px); } #paint.land #doneBtn { width: 100%; }
+  #paint.land #tools { max-width: calc(var(--tap) * 4 + 30px); } #paint.land #doneBtn { width: calc(var(--tap) * 2 + 10px); padding: 0 6px; font-size: clamp(14px, 1.9vw, 20px); }
   #tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
   .tbtn { font-size: 30px; min-width: var(--tap); height: var(--tap); padding: 0 12px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); font-weight: 900; }
-  .tbtn.on { background: #ffe9b0; }
+  .tbtn.on { background: #ffe9b0; } #eraser { padding: 0; } #eraser svg { display: block; margin: auto; } #eraser.on { box-shadow: 0 0 0 4px var(--ink); } #undoBtn.off { opacity: .35; }
   .tbtn.size i { display: inline-block; border-radius: 50%; background: var(--ink); vertical-align: middle; }
   #doneBtn { background: linear-gradient(#7ed957, #3fb02b); color: #fff; font-size: 22px; padding: 0 18px; visibility: hidden; }   /* 자리는 늘 비워 둠: 나타날 때 그림이 밀리지 않게 */
   #doneBtn.show { visibility: visible; animation: wig 1.2s ease-in-out infinite; }
@@ -133,7 +139,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=c54f8ac7"></script>
+<script src="voice/list.js?v=f1d2d9fc"></script>
 </head>
 <body>
 <header>
@@ -159,6 +165,8 @@ img { -webkit-user-drag: none; }
         <div id="curSw" aria-hidden="true"></div>
         <button class="tbtn size" id="sizeBig" aria-label="굵은 붓"><i style="width:26px;height:26px"></i></button>
         <button class="tbtn size" id="sizeSmall" aria-label="가는 붓"><i style="width:12px;height:12px"></i></button>
+        <button class="tbtn" id="eraser" aria-label="지우개"><svg viewBox="0 0 60 44" width="54" height="40"><g transform="rotate(-18 30 22)"><rect x="6" y="10" width="48" height="25" rx="7" fill="#e9eef2"/><path d="M6 17q0-7 7-7h16v25H13q-7 0-7-7z" fill="#ff9db8"/><path d="M29 10h18q7 0 7 7v11q0 7-7 7H29z" fill="#6fb3f2"/><rect x="11" y="13" width="36" height="4" rx="2" fill="#fff" opacity=".55"/></g></svg></button>
+        <button class="tbtn" id="undoBtn" aria-label="되돌리기">↩️</button>
         <button class="tbtn" id="resetBtn" aria-label="처음부터">🔄</button>
         <button class="tbtn" id="doneBtn">✅ 다 칠했어요</button>
       </div>
@@ -2069,8 +2077,7 @@ function crayonSVG(hex, i) {
 }
 
 /* ================= 칠하기 엔진 =================
-   칠한 색은 canvas(paint)에, 칸마다의 빛·그늘은 shade, 테두리 선은 lines에 그립니다 (모두 1600×1200, 화면에서는 CSS로 줄여 보임).
-   칸 하나를 칠할 때는 그 칸 안쪽이면서 앞에 있는 칸들 바깥으로만 칠해지게 자릅니다(clip). */
+   칠한 색은 canvas(paint)에, 테두리 선은 그 위의 canvas(lines)에 그립니다 (모두 1600×1200, 화면에서는 CSS로 줄여 보임). */
 const VW = 400, VH = 300, K = 4;
 let pic = null, paths = [], stroked = false;   // paths: 선을 그릴 칸 모양, stroked: 칠한 것이 있음
 let cvPaint, cvLines;                          // 칠한 것, 그 위의 선
@@ -2087,20 +2094,58 @@ function drawLines() {
 }
 function openPic(p, fresh) {   // fresh: 칠하던 것을 되살리지 않고 새로
   pic = p; paths = p.regions.map(d => new Path2D(d));
-  stroked = false; drawing.clear();
+  session++; stroked = false; drawing.clear(); strokes = []; pend = []; baseBlob = null; packing = false;
   const box = $('pic'); box.innerHTML = '';
-  cvPaint = makeCanvas('paint'); cvLines = makeCanvas('lines');
+  cvPaint = makeCanvas('paint'); cvBase = makeCanvas('base'); cvLines = makeCanvas('lines');
   box.append(cvPaint, cvLines);
   drawLines(); layout();
-  $('doneBtn').classList.remove('show'); dirty = false;
+  $('doneBtn').classList.remove('show'); dirty = false; showUndo();
   if (!fresh) restoreDraft();
 }
 
-/* ---------- 칠하던 그림 자동 저장 ----------
-   칠할 때마다 잠시 뒤 기기(IndexedDB)에 저장하고, 같은 그림을 다시 열면 이어서 칠함. 🏠를 누르거나 화면을 닫아도 남음.
-   그림 하나: { id, blob: 칠한 것(PNG), thumb: 작은 그림, t }. 가장 최근 20장만 둠. 다 칠하거나 🔄로 지우면 없앰 */
-const DRAFT_MAX = 20, drafts = new Map();
+/* ---------- 펜 ----------
+   획 하나(st): { pen: 'color' 크레용 | 'magic' 색이 바뀌는 크레용 | 'rainbow' 무지개 크레용, color, w 굵기, erase 지우개, h 시작 색(0~360), pts: 지나간 점들 }
+   같은 점을 차례로 넣으면 늘 똑같이 그려지므로, 되돌리기와 저장은 점들만 가지고 다시 그림. run: 그리는 중의 상태 */
+const RAINBOW = ['#ff5d5d', '#ff9f3f', '#ffd93b', '#57cc6a', '#3fb2ff', '#5b6bff', '#b56bff'], HUE_PER = 1.1;   // HUE_PER: 1칸 지날 때 바뀌는 색
+const hueColor = h => `hsl(${((h % 360) + 360) % 360} 92% 62%)`;
+function paintTo(ctx, st, run, v) {
+  const a = run.last || v, line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 + .01, y2); ctx.stroke(); };
+  ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = st.w;
+  if (st.erase || st.pen === 'color') {
+    if (st.erase) ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = st.color; line(a.x, a.y, v.x, v.y); run.last = v;
+  } else if (st.pen === 'magic') {   // 지나간 길이만큼 색이 조금씩 바뀜. 길게 이어진 선은 잘게 나눔
+    const L = Math.hypot(v.x - a.x, v.y - a.y), n = Math.max(1, Math.ceil(L / 5)); run.d = run.d || 0;
+    for (let k = 0; k < n; k++) { ctx.strokeStyle = hueColor(st.h + run.d * HUE_PER); line(a.x + (v.x - a.x) * k / n, a.y + (v.y - a.y) * k / n, a.x + (v.x - a.x) * (k + 1) / n, a.y + (v.y - a.y) * (k + 1) / n); run.d += L / n; }
+    run.last = v;
+  } else {                           // 무지개: 가는 방향과 나란히 일곱 줄
+    const N = RAINBOW.length, sw = st.w / N;
+    if (!run.last) { RAINBOW.forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(v.x, v.y, st.w / 2 * (1 - k / N), 0, Math.PI * 2); ctx.fill(); }); run.last = v; }   // 톡 찍으면 동그란 무지개
+    else {
+      const L = Math.hypot(v.x - a.x, v.y - a.y);
+      if (L >= 2.5) {
+        let nx = -(v.y - a.y) / L, ny = (v.x - a.x) / L; const o = run.n;
+        if (o) { if (nx * o[0] + ny * o[1] < 0) { nx = -nx; ny = -ny; } const t = Math.min(1, .25 + L / 40); nx = o[0] + (nx - o[0]) * t; ny = o[1] + (ny - o[1]) * t; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m; }   // 되돌아가도 줄이 뒤집히지 않고, 돌 때 부드럽게
+        else if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }   // 빨간 줄이 위에 오게 시작
+        const q = o || [nx, ny]; ctx.lineWidth = sw + .7;
+        RAINBOW.forEach((c, k) => { const f = st.w / 2 - sw * (k + .5); ctx.strokeStyle = c; line(a.x + q[0] * f, a.y + q[1] * f, v.x + nx * f, v.y + ny * f); });
+        run.n = [nx, ny]; run.last = v;
+      }
+    }
+  }
+  ctx.restore();
+}
+function replayStroke(ctx, st) { const run = {}; st.pts.forEach(v => paintTo(ctx, st, run, v)); }
+
+/* ---------- 되돌리기, 칠하던 그림 자동 저장 ----------
+   strokes: 되돌릴 수 있는 최근 획(30개까지). 그보다 오래된 획은 밑바탕(cvBase)에 합치고 pend로 옮김.
+   칠할 때마다 기기(IndexedDB)에 획을 저장하고, 같은 그림을 다시 열면 이어서 칠함(되돌리기도 됨). 🏠를 누르거나 화면을 닫아도 남음.
+   PNG로 바꾸는 것은 0.5초 넘게 걸릴 때가 있어 그사이 닫으면 잃어버리므로, 획을 바로 저장하고 오래된 획이 많이 모였을 때만 뒤에서 PNG(blob)로 합침.
+   그림 하나: { id, blob: 합쳐진 밑바탕(없을 수 있음), strokes: 그 뒤의 획, thumb: 작은 그림, t }. 가장 최근 20장만 둠. 다 칠하거나 🔄로 지우면 없앰 */
+const UNDO_MAX = 30, PEND_MAX = 60, DRAFT_MAX = 20, drafts = new Map();
+let cvBase = null, strokes = [], pend = [], baseBlob = null, packing = false, session = 0;
 let dirty = false, draftT = null, draftDB = null;   // dirty: 저장하지 않은 칠이 있음
+const pack = st => st.pk = st.pk || { pen: st.pen, color: st.color, w: st.w, erase: st.erase, h: st.h, p: Int16Array.from(st.pts.flatMap(v => [Math.round(v.x * 20), Math.round(v.y * 20)])) };   // 점은 1/20칸까지
+const unpack = k => ({ pen: k.pen, color: k.color, w: k.w, erase: k.erase, h: k.h, hit: true, pk: k, pts: Array.from({ length: k.p.length / 2 }, (_, i) => ({ x: k.p[i * 2] / 20, y: k.p[i * 2 + 1] / 20 })) });
 const dbDo = f => { try { if (draftDB) f(draftDB.transaction('drafts', 'readwrite').objectStore('drafts')); } catch (e) { /* 저장 공간이 없으면 화면을 닫기 전까지만 기억 */ } };
 try {
   const rq = indexedDB.open('color-drafts', 1);
@@ -2108,55 +2153,81 @@ try {
   rq.onsuccess = () => {
     draftDB = rq.result;
     draftDB.transaction('drafts').objectStore('drafts').getAll().onsuccess = e => {
+      const open = $('paint').classList.contains('active') && pic && !drafts.has(pic.id) ? pic.id : null;
       e.target.result.forEach(d => { if (!drafts.has(d.id) && PICS.some(p => p.id === d.id)) drafts.set(d.id, d); });
+      if (open && drafts.has(open)) restoreDraft();   // 목록을 다 읽기 전에 연 그림
       if ($('home').classList.contains('active')) renderHome();
     };
   };
 } catch (e) { /* IndexedDB 없음 */ }
 function saveDraft() {
-  clearTimeout(draftT); if (!dirty || !pic) return;
-  dirty = false; const cv = cvPaint, d = { id: pic.id, blob: null, thumb: snapshot(320), t: Date.now() };
-  d.cv = cv; drafts.set(d.id, d);   // cv: PNG가 다 만들어지기 전에 다시 열 때 씀
-  cv.toBlob(b => {
-    if (drafts.get(d.id) !== d) return;   // 그사이 더 칠했거나 지움
-    d.blob = b; delete d.cv; dbDo(o => o.put(d));
-    [...drafts.values()].sort((a, b) => b.t - a.t).slice(DRAFT_MAX).forEach(x => dropDraft(x.id));
-  });
+  clearTimeout(draftT); if (!dirty || !pic) return; dirty = false;
+  const d = { id: pic.id, blob: baseBlob, strokes: [...pend, ...strokes].filter(q => !q.live).map(pack), thumb: snapshot(320), t: Date.now() };
+  drafts.set(d.id, d); dbDo(o => o.put(d));
+  [...drafts.values()].sort((a, b) => b.t - a.t).slice(DRAFT_MAX).forEach(x => dropDraft(x.id));
 }
-function touchDraft() { dirty = true; clearTimeout(draftT); draftT = setTimeout(saveDraft, 400); }
+function touchDraft() { dirty = true; clearTimeout(draftT); draftT = setTimeout(saveDraft, 250); }
 function dropDraft(id) { drafts.delete(id); dbDo(o => o.delete(id)); }
-function restoreDraft() {   // openPic 뒤에 부름: 칠하던 것이 있으면 되살림
-  const d = drafts.get(pic.id); if (!d) return;
-  const cv = cvPaint, put = im => { const x = cv.getContext('2d'); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-over'; x.drawImage(im, 0, 0, cv.width, cv.height); x.restore(); };   // 그사이 새로 칠한 것 아래에 그림
-  if (d.cv) put(d.cv);
-  else { const im = new Image(), u = URL.createObjectURL(d.blob); im.onload = () => { put(im); URL.revokeObjectURL(u); }; im.onerror = () => URL.revokeObjectURL(u); im.src = u; }
-  stroked = true; $('doneBtn').classList.add('show');
+function redraw() { const x = pctx(); x.clearRect(0, 0, VW * K, VH * K); x.drawImage(cvBase, 0, 0); strokes.forEach(q => { if (q.live) { q.run = {}; q.pts.forEach(v => paintTo(x, q, q.run, v)); } else replayStroke(x, q); }); }
+function restoreDraft() {   // openPic 뒤에 부름: 칠하던 것이 있으면 되살림. 그사이 새로 칠한 획은 그 위에 남김
+  const d = drafts.get(pic.id), my = session; if (!d) return;
+  const put = im => {
+    if (my !== session) return; if (im) cvBase.getContext('2d').drawImage(im, 0, 0, cvBase.width, cvBase.height);
+    baseBlob = d.blob || null; strokes = [...(d.strokes || []).map(unpack), ...strokes]; trimStrokes(); redraw(); setStroked(true); showUndo();
+  };
+  if (!d.blob) { put(null); return; }
+  const im = new Image(), u = URL.createObjectURL(d.blob); im.onload = () => { put(im); URL.revokeObjectURL(u); }; im.onerror = () => { URL.revokeObjectURL(u); d.blob = null; put(null); }; im.src = u;
+}
+function trimStrokes() {
+  while (strokes.length > UNDO_MAX && !strokes[0].live) { const st = strokes.shift(); replayStroke(cvBase.getContext('2d'), st); pend.push(st); }
+  if (pend.length < PEND_MAX || packing) return;
+  packing = true; const n = pend.length, my = session;
+  cvBase.toBlob(b => { packing = false; if (my !== session || !b) return; baseBlob = b; pend.splice(0, n); touchDraft(); });
 }
 ['pagehide', 'visibilitychange'].forEach(t => addEventListener(t, saveDraft));
+function showUndo() { $('undoBtn').classList.toggle('off', !strokes.length); }
+function setStroked(on) { stroked = on; $('doneBtn').classList.toggle('show', on); }
+$('undoBtn').onclick = () => {
+  if (!pic || drawing.size) return; closeBar(); if (!strokes.length) { tone([300]); return; }
+  strokes.pop(); redraw(); tone([620, 440]); showUndo(); setStroked(!!baseBlob || [...pend, ...strokes].some(q => !q.erase));
+  if (stroked) touchDraft(); else { clearTimeout(draftT); dirty = false; dropDraft(pic.id); }   // 처음으로 돌아오면 저장한 것도 없앰
+};
+
+/* ---------- 펜 고르기 ---------- */
+let pen = 'color', erasing = false, hue = 0;   // hue: 색이 바뀌는 크레용의 다음 색
+const PENS = [['magic', '색이 바뀌는 크레용'], ['rainbow', '무지개 크레용']];
+const penBg = () => pen === 'color' ? curColor : pen === 'magic' ? 'conic-gradient(#ff5d5d, #ffd93b, #57cc6a, #3fb2ff, #b56bff, #ff5d5d)' : `linear-gradient(${RAINBOW.map((c, i) => `${c} ${i / 7 * 100}% ${(i + 1) / 7 * 100}%`).join(', ')})`;
+function setPen(p, hex) { pen = p; if (hex) curBase = curColor = hex; setEraser(false); }
+function setEraser(on) { erasing = on; $('eraser').classList.toggle('on', on); document.querySelectorAll('.crayon').forEach(b => b.classList.toggle('on', !on && (pen === 'color' ? b.dataset.hex === curBase : b.dataset.pen === pen))); }
+$('eraser').onclick = () => { closeBar(); setEraser(!erasing); tone([erasing ? 520 : 700]); if (erasing) speak('지우개로 지워요!'); };
 
 /* ---------- 칠하기: 어디서 시작하든 선을 넘어 자유롭게 ----------
    선은 늘 칠한 것 위에 보임. 손가락을 여러 개 대면 모두 칠해짐. 종이 바깥에서 시작해 안으로 들어와도 됨 */
-const drawing = new Map();   // 누르고 있는 손가락: 번호 → 마지막 자리
+const drawing = new Map();   // 누르고 있는 손가락: 번호 → 지금 긋는 획
 const toV = e => { const r = $('pic').getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; };
-function strokeSeg(a, b) {
-  const ctx = pctx(); ctx.save(); ctx.setTransform(K, 0, 0, K, 0, 0);
-  ctx.strokeStyle = curColor; ctx.lineWidth = brush; ctx.lineCap = ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x + .01, b.y); ctx.stroke(); ctx.restore();
-  const h = brush / 2;   // 종이에 닿았을 때만 칠한 것으로 봄
-  if (!stroked && Math.max(a.x, b.x) > -h && Math.min(a.x, b.x) < VW + h && Math.max(a.y, b.y) > -h && Math.min(a.y, b.y) < VH + h) { stroked = true; $('doneBtn').classList.add('show'); }
+function addPoint(st, v) {
+  const a = st.pts[st.pts.length - 1] || v, h = st.w / 2; st.pts.push(v); paintTo(pctx(), st, st.run, v);
+  if (!st.hit && Math.max(a.x, v.x) > -h && Math.min(a.x, v.x) < VW + h && Math.max(a.y, v.y) > -h && Math.min(a.y, v.y) < VH + h) { st.hit = true; if (!st.erase) setStroked(true); }   // 종이에 닿았을 때만 칠한 것으로 봄
 }
 function onDown(e) {
   if (!pic) return;
-  const v = toV(e); closeBar();   // 그림을 만지면 색 바를 닫음
-  drawing.set(e.pointerId, v); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
-  strokeSeg(v, v);
+  closeBar();   // 그림을 만지면 색 바를 닫음
+  const st = { pen, color: curColor, w: erasing ? brush * 1.4 : pen === 'rainbow' ? brush * 1.5 : brush, erase: erasing, h: hue, pts: [], run: {}, live: true };
+  strokes.push(st); drawing.set(e.pointerId, st); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
+  addPoint(st, toV(e));
 }
 function onMove(e) {
-  if (!drawing.has(e.pointerId)) return;
-  const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [], evs = co.length ? co : [e];   // 합쳐진 움직임이 없으면 이번 움직임만
-  for (const ev of evs) { const v = toV(ev); strokeSeg(drawing.get(e.pointerId), v); drawing.set(e.pointerId, v); }
+  const st = drawing.get(e.pointerId); if (!st) return;
+  const co = e.getCoalescedEvents ? e.getCoalescedEvents() : [];   // 합쳐진 움직임이 없으면 이번 움직임만
+  for (const ev of co.length ? co : [e]) addPoint(st, toV(ev));
 }
-function onUp(e) { if (drawing.delete(e.pointerId) && stroked) touchDraft(); }
+function onUp(e) {
+  const st = drawing.get(e.pointerId); if (!st) return; drawing.delete(e.pointerId); st.live = false;
+  if (st.pen === 'magic' && !st.erase) hue = st.h + (st.run.d || 0) * HUE_PER + 35;   // 다음 획은 이어진 다른 색으로
+  if (!st.hit) strokes.splice(strokes.indexOf(st), 1);   // 종이에 닿지 않은 획은 세지 않음
+  else if (stroked) touchDraft();
+  trimStrokes(); showUndo();
+}
 
 /* ---------- 화면 배치: 가로는 오른쪽에 색, 세로는 아래에 색. 그림은 4:3로 꽉 차게 ---------- */
 function layout() {
@@ -2170,12 +2241,16 @@ addEventListener('resize', () => { closeBar(); if ($('paint').classList.contains
 function renderPalette() {
   const box = $('palette'); box.innerHTML = '';
   COLORS.forEach(([name, hex], i) => {
-    const b = document.createElement('button'); b.className = 'crayon' + (hex === curBase ? ' on' : ''); b.innerHTML = crayonSVG(hex, i); b.setAttribute('aria-label', name);
-    b.onclick = () => { curBase = curColor = hex; box.querySelectorAll('.crayon').forEach(x => x.classList.toggle('on', x === b)); showCur(true); tone([700]); speak(name); openBar(b); };
+    const b = document.createElement('button'); b.className = 'crayon' + (hex === curBase ? ' on' : ''); b.innerHTML = crayonSVG(hex, i); b.setAttribute('aria-label', name); b.dataset.hex = hex;
+    b.onclick = () => { setPen('color', hex); showCur(true); tone([700]); speak(name); openBar(b); };
     box.appendChild(b);
   });
+  PENS.forEach(([id, name]) => {   // 특별한 크레용 둘: 아래에 넓게
+    const b = document.createElement('button'); b.className = 'crayon sp ' + id; b.dataset.pen = id; b.setAttribute('aria-label', name); b.innerHTML = '<i></i>';
+    b.onclick = () => { closeBar(); setPen(id); showCur(true); tone([700, 900, 1100]); speak(name + '!'); }; box.appendChild(b);
+  });
   $('sizeBig').classList.toggle('on', brush === 28); $('sizeSmall').classList.toggle('on', brush === 12);
-  closeBar(); showCur(false);
+  closeBar(); showCur(false); setEraser(erasing);
 }
 /* ---------- 색 바: 고른 크레용 색의 연한 색 → 진한 색 7칸 ---------- */
 // 하얀색처럼 아주 밝은 색은 더 밝게 할 수 없으므로 하얀색부터 어두워지는 쪽으로만 7칸
@@ -2188,7 +2263,7 @@ function openBar(crayon) {
   tintsOf(curBase).forEach((hex, i) => {
     const t = document.createElement('button'); t.className = 'tint' + (hex === curColor ? ' on' : ''); t.style.background = hex;
     t.setAttribute('aria-label', i < 3 ? '연한 색' : i > 3 ? '진한 색' : '크레용 색');
-    t.onclick = () => { curColor = hex; bar.querySelectorAll('.tint').forEach(x => x.classList.toggle('on', x === t)); showCur(true); tone([1000 - i * 70]); };
+    t.onclick = () => { curColor = hex; setPen('color'); bar.querySelectorAll('.tint').forEach(x => x.classList.toggle('on', x === t)); showCur(true); tone([1000 - i * 70]); };
     bar.appendChild(t);
   });
   bar.className = 'on ' + (land ? 'v' : 'h');
@@ -2205,8 +2280,8 @@ function openBar(crayon) {
 function closeBar() { $('shadeBar').className = ''; }
 // 지금 고른 색을 큰 동그라미와 붓 굵기 점에 보여 줌
 function showCur(pop) {
-  const sw = $('curSw'); sw.style.background = curColor;
-  document.querySelectorAll('.tbtn.size i').forEach(i => { i.style.background = curColor; i.style.boxShadow = '0 0 0 2px var(--ink)'; });
+  const sw = $('curSw'); sw.style.background = penBg();
+  document.querySelectorAll('.tbtn.size i').forEach(i => { i.style.background = penBg(); i.style.boxShadow = '0 0 0 2px var(--ink)'; });
   if (pop) { sw.classList.remove('pop'); void sw.offsetWidth; sw.classList.add('pop'); }
 }
 $('sizeBig').onclick = () => { brush = 28; renderPalette(); tone([500]); };
@@ -2292,7 +2367,8 @@ function renderHome() {
   });
 }
 function startPic(p) {
-  pic = p; show('paint'); openPic(p); renderPalette();
+  saveDraft();   // 칠하던 것이 있으면 pic이 바뀌기 전에 저장
+  pic = p; erasing = false; show('paint'); openPic(p); renderPalette();
   speak([`${eul(p.name)} 칠해 볼까요?`, '색을 고르고, 손가락으로 쓱쓱 칠해요!']);
 }
 
@@ -2338,7 +2414,7 @@ picEl.addEventListener('pointermove', onMove);
 function voiceLines() {
   return ['그리고 싶은 그림을 골라요!', '색을 고르고, 손가락으로 쓱쓱 칠해요!', '처음부터 다시 칠해요!',
     '다 칠했어요! 그림책에 넣었어요!', '다 칠했으면 초록 버튼을 눌러요!', '색을 고르고 쓱쓱 칠해 봐요!',
-    '아직 그림이 없어요. 그림을 칠해 봐요!', '내 그림책', '이 그림을 지울까요?', ...CATS.map(c => c[3]),
+    '아직 그림이 없어요. 그림을 칠해 봐요!', '내 그림책', '이 그림을 지울까요?', '지우개로 지워요!', ...PENS.map(p => p[1] + '!'), ...CATS.map(c => c[3]),
     ...PRAISE, ...COLORS.map(c => c[0]), ...PICS.map(p => `${eul(p.name)} 칠해 볼까요?`)];
 }
 
