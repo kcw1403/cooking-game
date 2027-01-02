@@ -24,8 +24,8 @@ body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 #bg{position:fixed;inset:0;z-index:-2;}#bg svg{display:block;width:100%;height:100%;}@media (max-aspect-ratio:1/1){.land{transform:translateY(-30px);}}   /* 세로 화면: 윗길까지 땅이 오게 */
 h1{margin:0;flex:none;padding:calc(var(--u)*1.4) calc(var(--u)*5);border-radius:calc(var(--u)*3);background:#c98d55;color:#fff;font-size:calc(var(--u)*5.4);font-weight:900;white-space:nowrap;
   box-shadow:0 calc(var(--u)*.9) 0 #9a6537,inset 0 0 0 calc(var(--u)*.5) #dda873;text-shadow:0 2px 0 rgba(90,50,20,.45);}
-.cards{--s:min(39vh,30.5vw);flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,var(--s));column-gap:calc(var(--s)*.06);align-content:space-evenly;justify-content:center;}
-@media (max-aspect-ratio:1/1){.cards{--s:min(27.5vh,45vw);grid-template-columns:repeat(2,var(--s));column-gap:calc(var(--s)*.08);}}
+.cards{--s:min(38vh,23.2vw);--n:4;flex:1;min-height:0;width:calc(var(--s)*(var(--n)*1.06 + .02));display:flex;flex-wrap:wrap;gap:0 calc(var(--s)*.06);align-content:space-evenly;justify-content:center;}   /* 가로 4+3, 세로 2+2+2+1 */
+@media (max-aspect-ratio:1/1){.cards{--s:min(20.6vh,45vw);--n:2;}}
 .card{position:relative;display:block;width:var(--s);height:calc(var(--s)*.96);text-decoration:none;touch-action:manipulation;}
 .card::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:calc(var(--s)*-.045);height:calc(var(--s)*.12);background:#f2dcb4;border-top:calc(var(--u)*.3) solid #d9b987;}   /* 가게 앞 길: 화면 끝까지 */
 .shop{position:absolute;inset:0;transform-origin:50% 100%;transition:transform .12s;}
@@ -37,7 +37,7 @@ h1{margin:0;flex:none;padding:calc(var(--u)*1.4) calc(var(--u)*5);border-radius:
 .hangul .ic{font-size:calc(var(--s)*.25);}.numbers .ic{font-size:calc(var(--s)*.165);letter-spacing:calc(var(--s)*-.006);}
 @keyframes bob{50%{transform:translateY(calc(var(--u)*-.5)) rotate(-5deg)}}
 .card:nth-child(2) .ic,.card:nth-child(2) .an svg{animation-delay:-.7s;}.card:nth-child(3) .ic,.card:nth-child(3) .an svg{animation-delay:-1.4s;}.card:nth-child(4) .ic,.card:nth-child(4) .an svg{animation-delay:-.35s;}
-.card:nth-child(5) .ic,.card:nth-child(5) .an svg{animation-delay:-1.05s;}.card:nth-child(6) .ic,.card:nth-child(6) .an svg{animation-delay:-1.75s;}
+.card:nth-child(5) .ic,.card:nth-child(5) .an svg{animation-delay:-1.05s;}.card:nth-child(6) .ic,.card:nth-child(6) .an svg{animation-delay:-1.75s;}.card:nth-child(7) .ic,.card:nth-child(7) .an svg{animation-delay:-.9s;}
 .an{position:absolute;left:17%;top:56.3%;width:29%;height:29.5%;overflow:hidden;border-radius:calc(var(--s)*.035);}
 .an svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:breathe 3s ease-in-out infinite;}@keyframes breathe{50%{transform:scale(1.02,.98)}}
 .card.go .an svg{animation:hop .5s 2;}@keyframes hop{20%{transform:scale(1.07,.9)}50%{transform:translateY(-9%) scale(.96,1.05)}80%{transform:scale(1.03,.97)}}
@@ -49,18 +49,19 @@ h1{margin:0;flex:none;padding:calc(var(--u)*1.4) calc(var(--u)*5);border-radius:
 .numbers{--c1:#6fd3a3;--c2:#33a978;--c3:#1f8259;}
 .coloring{--c1:#d79bff;--c2:#a35ef0;--c3:#8a3fdc;}
 .think{--c1:#ff9cc4;--c2:#f0609a;--c3:#d63a7a;}
+.wash{--c1:#8fdcf5;--c2:#39a7dd;--c3:#1b7fb4;}
 .ice{--c1:#6fd9dc;--c2:#2fb0b8;--c3:#1a8089;}
 @media (prefers-reduced-motion:reduce){.ic,.an svg,.an .eo{animation:none;}}
 /* 어른이 쓰는 설정: 구석에 옅게 */
 #setBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:clamp(48px,calc(var(--u)*10.5),92px);height:clamp(48px,calc(var(--u)*10.5),92px);display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(255,255,255,.55);font-size:clamp(24px,calc(var(--u)*5),44px);text-decoration:none;opacity:.75;}
-/* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
+/* ---------- 화면 고정 (여덟 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
 :root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
 html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=39ca37e4"></script>
+<script src="voice/list.js?v=c9377646"></script>
 </head>
 <body>
 <div id="bg"></div>
@@ -73,13 +74,14 @@ img { -webkit-user-drag: none; }
   <a class="card coloring" href="coloring.html" data-say="색칠 놀이" data-pal="cat"><div class="shop"><div class="an"></div><div class="ic">🎨</div><div class="nm">색칠 놀이</div></div></a>
   <a class="card think" href="think.html" data-say="생각 놀이터" data-pal="fox"><div class="shop"><div class="an"></div><div class="ic">🧩</div><div class="nm">생각 놀이터</div></div></a>
   <a class="card ice" href="icecream.html" data-say="아이스크림 가게" data-pal="panda"><div class="shop"><div class="an"></div><div class="ic">🍦</div><div class="nm">아이스크림</div></div></a>
+  <a class="card wash" href="handwash.html" data-say="손 씻기" data-pal="koala"><div class="shop"><div class="an"></div><div class="ic">🧼</div><div class="nm">손 씻기</div></div></a>
 </div>
 <script>
 /* ================= 음성 재생 (미리 만든 mp3만) =================
    voice/list.js의 VOICE_FILES에 있는 문장을 voice/<이름>.mp3로 재생합니다. 기기 음성(Web Speech API)은 쓰지 않습니다.
    문장 배열을 주면 조각 mp3를 차례로 이어서 재생합니다. mp3가 없는 문장은 소리 없이 넘어가므로, 새 문장은 꼭 mp3를 만듭니다.
    mp3 이름은 문장의 FNV-1a 해시(16진수 8자리)입니다. tools/voice-lines.html도 같은 방식으로 이름을 만듭니다.
-   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html, handwash.html에 똑같이 들어 있습니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
 const VOICE = (() => {
   const norm = t => String(t).trim().replace(/\s+/g, ' ');
   const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
@@ -278,7 +280,7 @@ document.addEventListener('pointerdown',()=>{document.querySelectorAll('.call').
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
    아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
    한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.
-   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html, handwash.html에 똑같이 들어 있습니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
 (() => {
   const stop = e => e.preventDefault();
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
@@ -301,8 +303,8 @@ document.addEventListener('pointerdown',()=>{document.querySelectorAll('.call').
 })();
 </script>
 <script>
-/* ================= 인터넷 없이도 놀기 (여덟 파일 공통) =================
-   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
+/* ================= 인터넷 없이도 놀기 (아홉 파일 공통) =================
+   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 아홉 파일을 함께 고칩니다. */
 (async () => {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   try {

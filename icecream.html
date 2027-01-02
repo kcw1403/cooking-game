@@ -257,14 +257,14 @@
     .good .pic { height: calc(var(--u) * 11); }
   }
   @media (prefers-reduced-motion: reduce) { .flake, .twinkle, .bulb, .dg { animation: none; } }
-/* ---------- 화면 고정 (일곱 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
+/* ---------- 화면 고정 (여덟 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
 :root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
 html, body { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 * { overscroll-behavior: contain; }
 img { -webkit-user-drag: none; }
 </style>
-<script src="voice/list.js?v=39ca37e4"></script>
+<script src="voice/list.js?v=c9377646"></script>
 </head>
 <body>
 <!-- 그림에 함께 쓰는 그라데이션. 맛마다 f-이름 (코드에서 채움) -->
@@ -332,7 +332,7 @@ function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { co
    voice/list.js의 VOICE_FILES에 있는 문장을 voice/<이름>.mp3로 재생합니다. 기기 음성(Web Speech API)은 쓰지 않습니다.
    문장 배열을 주면 조각 mp3를 차례로 이어서 재생합니다. mp3가 없는 문장은 소리 없이 넘어가므로, 새 문장은 꼭 mp3를 만듭니다.
    mp3 이름은 문장의 FNV-1a 해시(16진수 8자리)입니다. tools/voice-lines.html도 같은 방식으로 이름을 만듭니다.
-   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html, handwash.html에 똑같이 들어 있습니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
 const VOICE = (() => {
   const norm = t => String(t).trim().replace(/\s+/g, ' ');
   const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
@@ -1156,7 +1156,7 @@ renderMode(); renderStore(); $('calBtn').textContent = THEMES[day % THEMES.lengt
 /* ================= 화면 고정: 확대·튕김·끌려 움직임 막기 =================
    아이패드 Safari는 user-scalable=no를 무시하므로, 두 손가락 확대·두 번 눌러 확대·화면 끌기·길게 누르기 메뉴를 코드로 막습니다.
    한 손가락 끌기는 실제로 스크롤할 내용이 있는 목록(overflow-y: auto) 안에서만 허용합니다.
-   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html에 똑같이 들어 있습니다. 고칠 때는 일곱 파일을 함께 고칩니다. */
+   이 코드는 index.html, cooking.html, hangul.html, numbers.html, coloring.html, think.html, icecream.html, handwash.html에 똑같이 들어 있습니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
 (() => {
   const stop = e => e.preventDefault();
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, stop, { passive: false }));
@@ -1179,8 +1179,8 @@ renderMode(); renderStore(); $('calBtn').textContent = THEMES[day % THEMES.lengt
 })();
 </script>
 <script>
-/* ================= 인터넷 없이도 놀기 (여덟 파일 공통) =================
-   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 여덟 파일을 함께 고칩니다. */
+/* ================= 인터넷 없이도 놀기 (아홉 파일 공통) =================
+   설정 화면(settings.html)에서 받기를 마친 기기('offline' 값이 'on')에서만 sw.js를 켭니다. 아니면 원래처럼 인터넷으로만 됩니다. 고칠 때는 아홉 파일을 함께 고칩니다. */
 (async () => {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   try {

@@ -1,4 +1,4 @@
-"""음성 mp3 만들기 (MeloTTS 한국어, 무료). docs/음성문장.txt에서 아직 mp3가 없는 문장만 만들고 voice/list.js와 일곱 화면의 목록 버전을 다시 씁니다.
+"""음성 mp3 만들기 (MeloTTS 한국어, 무료). docs/음성문장.txt에서 아직 mp3가 없는 문장만 만들고 voice/list.js와 여덟 화면의 목록 버전을 다시 씁니다.
 
 - 새 문장은 이 도구로 만듭니다. 기기 음성은 쓰지 않으므로 mp3가 없는 문장은 소리가 나지 않습니다. 이미 있는 mp3(선히 음성)는 건드리지 않습니다.
 - 모델: myshell-ai/MeloTTS-Korean (MIT). 처음 실행할 때 Hugging Face에서 모델을 받습니다(약 700MB).
@@ -85,9 +85,9 @@ def main():
         ver = re.search(r'VOICE_VER = (\d+)', w.read_text(encoding='utf-8'))[1]
         w = ROOT / 'settings.html'
         w.write_bytes(re.sub(rb"VOICE_CACHE = 'voice-\d+'", f"VOICE_CACHE = 'voice-{ver}'".encode(), w.read_bytes()))
-    # 배포한 뒤 브라우저가 예전 목록을 쓰지 않게, 일곱 화면의 목록 주소에 목록 내용으로 만든 버전을 붙임
+    # 배포한 뒤 브라우저가 예전 목록을 쓰지 않게, 여덟 화면의 목록 주소에 목록 내용으로 만든 버전을 붙임
     ver = hashlib.md5(f.read_text(encoding='utf-8').encode()).hexdigest()[:8]
-    for g in ['index', 'cooking', 'hangul', 'numbers', 'coloring', 'think', 'icecream', 'settings']:
+    for g in ['index', 'cooking', 'hangul', 'numbers', 'coloring', 'think', 'icecream', 'handwash', 'settings']:
         h = ROOT / f'{g}.html'
         h.write_bytes(re.sub(rb'voice/list\.js(\?v=\w+)?"', f'voice/list.js?v={ver}"'.encode(), h.read_bytes()))
     print(f'끝: 새로 만듦 {len(todo)}, 목록 {len(lines)} / 문장 {len(rows)}')
