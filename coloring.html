@@ -60,46 +60,32 @@
   #side { display: flex; gap: 12px; align-items: center; justify-content: center; }
   #paint.land #side { flex-direction: column; flex: none; }
   #paint.port #side { flex-direction: column; }
-  #palette { display: grid; gap: 8px; justify-items: center; }
-  #paint.land #palette { grid-template-columns: repeat(2, 1fr); }
-  #paint.port #palette { grid-template-columns: repeat(6, 1fr); }
-  #paint.land #palette.many { grid-template-columns: repeat(4, 1fr); }
-  #paint.port #palette.many { grid-template-columns: repeat(8, 1fr); }
-  /* 크레용 24색 */
-  .crayon { --cw: calc(var(--tap) * 1.15); position: relative; width: var(--cw); height: max(calc(var(--cw) * .78), var(--ch, var(--tap))); background: none; padding: 0; border-radius: 14px;
-    transition: transform .15s, opacity .15s; opacity: .8; }
-  #palette.many .crayon { --cw: min(calc(var(--tap) * .86), calc((100vw - 92px) / 8)); --ch: 0px; }
+  /* 크레용 24색: 누르는 칸(--cw)은 그림보다 조금 크게. 가로 화면 6칸씩, 세로 화면 12칸씩(휴대폰 8칸씩) */
+  #palette { --cw: calc(var(--tap) * .7); --cols: 6; --half: 3; display: grid; gap: 5px; grid-template-columns: repeat(var(--cols), var(--cw)); }
+  #paint.port #palette { --cols: 12; --half: 6; --cw: min(calc(var(--tap) * .7), calc((100vw - 80px) / 12)); }
+  @media (max-width: 600px) { #paint.port #palette { --cols: 8; --half: 4; --cw: calc((100vw - 64px) / 8); } }
+  .crayon { position: relative; width: var(--cw); height: calc(var(--cw) * .94); background: none; padding: calc(var(--cw) * .1) calc(var(--cw) * .07); border-radius: 12px; transition: transform .15s; }
   .crayon svg { width: 100%; height: 100%; display: block; overflow: visible; }
   /* 특별한 크레용: 색이 바뀌는 크레용(색이 흘러감), 무지개 크레용(일곱 줄) */
-  .crayon.sp { width: 100%; height: calc(var(--cw) * .82); opacity: 1; padding: 6px 8px; } #paint.land .sp { grid-column: span 2; } #paint.port .sp { grid-column: span 4; }
+  .crayon.sp { grid-column: span var(--half); width: 100%; height: calc(var(--cw) * .8); padding: 5px 6px; }
   .sp i { display: block; width: 100%; height: 100%; clip-path: polygon(0 12%, 3% 0, 84% 0, 100% 50%, 84% 100%, 3% 100%, 0 88%); }
   .sp.rainbow i { background: linear-gradient(#ff5d5d 0 14.3%, #ff9f3f 0 28.6%, #ffd93b 0 42.9%, #57cc6a 0 57.2%, #3fb2ff 0 71.5%, #5b6bff 0 85.8%, #b56bff 0); }
   .sp.magic i { background: linear-gradient(90deg, #ff5d5d, #ffd93b, #57cc6a, #3fb2ff, #b56bff, #ff5d5d) 0 0/200% 100%; animation: penFlow 3s linear infinite; } @keyframes penFlow { to { background-position: -200% 0; } }
   .crayon.sp.on { transform: none; animation: none; }
   /* 고른 크레용: 흰 받침 + 진한 테두리 + 크게 + 초록 ✔ 표시 */
-  .crayon.on { opacity: 1; background: #fff; box-shadow: 0 0 0 4px var(--ink), 0 6px 10px rgba(0,0,0,.25); transform: scale(1.18); z-index: 2; animation: pickc .35s; }
-  .crayon.on::after { content: '✔'; position: absolute; right: -10px; top: -12px; width: 26px; height: 26px; border-radius: 50%; background: #3fb02b; color: #fff;
-    font-size: 16px; font-weight: 900; line-height: 26px; text-align: center; box-shadow: 0 0 0 3px #fff; }
-  @keyframes pickc { 0% { transform: scale(1); } 55% { transform: scale(1.38); } 100% { transform: scale(1.18); } }
-  /* 지금 고른 색 크게 보기 */
-  #curSw { width: calc(var(--tap) * .8); height: calc(var(--tap) * .8); border-radius: 50%; box-shadow: 0 0 0 4px var(--ink), inset -6px -8px 0 rgba(0,0,0,.15), inset 6px 6px 0 rgba(255,255,255,.35); flex: none; }
-  #curSw.pop { animation: pickc .35s; }
-  /* 색 바: 크레용을 누르면 옆에 그 색의 연한 색 → 진한 색 7칸이 나옴 (가로 화면은 세로 바, 세로 화면은 가로 바) */
-  #shadeBar { position: fixed; z-index: 30; display: none; gap: 8px; padding: 10px; border-radius: 40px; background: #fff;
-    box-shadow: 0 0 0 4px var(--ink), 0 10px 22px rgba(0,0,0,.28); }
-  #shadeBar.on { display: flex; animation: barIn .2s ease-out; }
-  #shadeBar.v { flex-direction: column; } #shadeBar.h { flex-direction: row; }
-  @keyframes barIn { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
-  .tint { position: relative; width: min(calc(var(--tap) * .84), calc((100vw - 90px) / 7)); height: min(calc(var(--tap) * .84), calc((100vw - 90px) / 7)); border-radius: 50%; padding: 0; flex: none; transition: transform .15s;
-    box-shadow: 0 0 0 2px rgba(74,52,38,.35), inset -5px -6px 0 rgba(0,0,0,.14), inset 5px 5px 0 rgba(255,255,255,.35); }
-  .tint.on { transform: scale(1.22); box-shadow: 0 0 0 4px var(--ink), 0 4px 8px rgba(0,0,0,.25), inset -5px -6px 0 rgba(0,0,0,.14), inset 5px 5px 0 rgba(255,255,255,.35); z-index: 1; }
-  .tint.on::after { content: '✔'; position: absolute; right: -8px; top: -9px; width: 22px; height: 22px; border-radius: 50%; background: #3fb02b; color: #fff;
-    font-size: 13px; font-weight: 900; line-height: 22px; text-align: center; box-shadow: 0 0 0 2px #fff; }
-  #paint.land #tools { max-width: calc(var(--tap) * 4 + 44px); }   /* 첫 줄 네 개, 둘째 줄 ↩️ 🔄 완성 버튼 */
+  .crayon.on { opacity: 1; background: #fff; box-shadow: 0 0 0 4px var(--ink), 0 6px 10px rgba(0,0,0,.25); transform: scale(1.1); z-index: 2; animation: pickc .35s; }
+  .crayon.on::after { content: '✔'; position: absolute; right: -9px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: #3fb02b; color: #fff;
+    font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; box-shadow: 0 0 0 3px #fff; }
+  @keyframes pickc { 0% { transform: scale(1); } 55% { transform: scale(1.25); } 100% { transform: scale(1.1); } }
+  #sizes { display: flex; gap: 6px; }   /* 붓 굵기 다섯 단계. 점은 고른 크레용 색 */
+  #sizes .tbtn { min-width: 0; width: calc((var(--tap) * 4 + 20px) / 5); height: calc(var(--tap) * .8); padding: 0; display: flex; align-items: center; justify-content: center; }
+  #sizes .on { box-shadow: 0 0 0 4px var(--ink); }
+  #paint.land #tools { max-width: calc(var(--tap) * 4 + 44px); }
+  @media (max-height: 500px) { #paint.land #tools { max-width: 410px; } }   /* 가로로 든 휴대폰: 아래 단추를 한 줄로 */
   #tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
   .tbtn { font-size: 30px; min-width: var(--tap); height: var(--tap); padding: 0 12px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 0 rgba(0,0,0,.1); font-weight: 900; }
   .tbtn.on { background: #ffe9b0; } #eraser { padding: 0; } #eraser svg { display: block; margin: auto; } #eraser.on { box-shadow: 0 0 0 4px var(--ink); } #undoBtn.off { opacity: .35; }
-  .tbtn.size i { display: inline-block; border-radius: 50%; background: var(--ink); vertical-align: middle; }
+  #sizes i { display: block; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }
   #doneBtn { background: linear-gradient(#7ed957, #3fb02b); color: #fff; font-size: 22px; padding: 0 18px; visibility: hidden; }   /* 자리는 늘 비워 둠: 나타날 때 그림이 밀리지 않게 */
   #doneBtn.show { visibility: visible; animation: wig 1.2s ease-in-out infinite; }
   @keyframes wig { 50% { transform: rotate(-4deg) scale(1.05); } }
@@ -159,12 +145,9 @@ img { -webkit-user-drag: none; }
   <section class="screen" id="paint">
     <div id="picWrap"><div id="pic"></div></div>
     <div id="side">
-      <div id="palette" class="many"></div>
-      <div id="shadeBar" aria-label="연한 색, 진한 색"></div>
+      <div id="palette"></div>
+      <div id="sizes"></div>
       <div id="tools">
-        <div id="curSw" aria-hidden="true"></div>
-        <button class="tbtn size" id="sizeBig" aria-label="굵은 붓"><i style="width:26px;height:26px"></i></button>
-        <button class="tbtn size" id="sizeSmall" aria-label="가는 붓"><i style="width:12px;height:12px"></i></button>
         <button class="tbtn" id="eraser" aria-label="지우개"><svg viewBox="0 0 60 44" width="54" height="40"><g transform="rotate(-18 30 22)"><rect x="6" y="10" width="48" height="25" rx="7" fill="#e9eef2"/><path d="M6 17q0-7 7-7h16v25H13q-7 0-7-7z" fill="#ff9db8"/><path d="M29 10h18q7 0 7 7v11q0 7-7 7H29z" fill="#6fb3f2"/><rect x="11" y="13" width="36" height="4" rx="2" fill="#fff" opacity=".55"/></g></svg></button>
         <button class="tbtn" id="undoBtn" aria-label="되돌리기">↩️</button>
         <button class="tbtn" id="resetBtn" aria-label="처음부터">🔄</button>
@@ -2058,7 +2041,8 @@ const COLORS = [
   ['보라색', '#a76bff'], ['연보라색', '#d4baff'], ['갈색', '#b07a4f'], ['고동색', '#6b4128'],
   ['회색', '#9a9a9a'], ['은색', '#cdd5dc'], ['검은색', '#3c3c3c'], ['하얀색', '#ffffff'],
 ];
-let curColor = COLORS[0][1], curBase = curColor, brush = 28;   // brush: 붓 굵기(굵은 28, 가는 12), curBase: 고른 크레용 색, curColor: 색 바에서 고른 실제 칠할 색
+const SIZES = [6, 12, 20, 28, 42];                     // 붓 굵기 다섯 단계 (그림 너비 400 기준)
+let curColor = COLORS[0][1], brush = SIZES[3];
 
 // 색을 밝게/어둡게 (크레용 입체감용)
 function shadeHex(hex, k) {
@@ -2265,7 +2249,7 @@ function trimStrokes() {
 function showUndo() { $('undoBtn').classList.toggle('off', !strokes.length); }
 function setStroked(on) { stroked = on; $('doneBtn').classList.toggle('show', on); }
 $('undoBtn').onclick = () => {
-  if (!pic || drawing.size) return; closeBar(); if (!strokes.length) { tone([300]); return; }
+  if (!pic || drawing.size) return; if (!strokes.length) { tone([300]); return; }
   strokes.pop(); redraw(); tone([620, 440]); showUndo(); setStroked(!!baseBlob || [...pend, ...strokes].some(q => !q.erase));
   if (stroked) touchDraft(); else { clearTimeout(draftT); dirty = false; dropDraft(pic.id); }   // 처음으로 돌아오면 저장한 것도 없앰
 };
@@ -2274,9 +2258,9 @@ $('undoBtn').onclick = () => {
 let pen = 'color', erasing = false, hue = 0;   // hue: 색이 바뀌는 크레용의 다음 색
 const PENS = [['magic', '색이 바뀌는 크레용'], ['rainbow', '무지개 크레용']];
 const penBg = () => pen === 'color' ? curColor : pen === 'magic' ? 'conic-gradient(#ff5d5d, #ffd93b, #57cc6a, #3fb2ff, #b56bff, #ff5d5d)' : `linear-gradient(${RAINBOW.map((c, i) => `${c} ${i / 7 * 100}% ${(i + 1) / 7 * 100}%`).join(', ')})`;
-function setPen(p, hex) { pen = p; if (hex) curBase = curColor = hex; setEraser(false); }
-function setEraser(on) { erasing = on; $('eraser').classList.toggle('on', on); document.querySelectorAll('.crayon').forEach(b => b.classList.toggle('on', !on && (pen === 'color' ? b.dataset.hex === curBase : b.dataset.pen === pen))); }
-$('eraser').onclick = () => { closeBar(); setEraser(!erasing); tone([erasing ? 520 : 700]); if (erasing) speak('지우개로 지워요!'); };
+function setPen(p, hex) { pen = p; if (hex) curColor = hex; setEraser(false); }
+function setEraser(on) { erasing = on; $('eraser').classList.toggle('on', on); document.querySelectorAll('.crayon').forEach(b => b.classList.toggle('on', !on && (pen === 'color' ? b.dataset.hex === curColor : b.dataset.pen === pen))); }
+$('eraser').onclick = () => { setEraser(!erasing); tone([erasing ? 520 : 700]); if (erasing) speak('지우개로 지워요!'); };
 
 /* ---------- 칠하기: 어디서 시작하든 자유롭게, 선 근처에서는 선을 지켜 줌 ----------
    선은 늘 칠한 것 위에 보임. 손가락을 여러 개 대면 모두 칠해짐. 종이 바깥에서 시작해 안으로 들어와도 됨 */
@@ -2289,7 +2273,7 @@ function addPoint(st, v) {
 }
 function onDown(e) {
   if (!pic) return;
-  closeBar();   // 그림을 만지면 색 바를 닫음
+ 
   const st = { pen, color: curColor, w: erasing ? brush * 1.4 : pen === 'rainbow' ? brush * 1.5 : brush, erase: erasing, h: hue, snap: erasing ? 0 : SNAP, pts: [], run: {}, live: true };
   strokes.push(st); drawing.set(e.pointerId, st); try { $('picWrap').setPointerCapture(e.pointerId); } catch (err) {}
   addPoint(st, toV(e));
@@ -2314,56 +2298,25 @@ function layout() {
   const w = $('picWrap').clientWidth, h = $('picWrap').clientHeight; if (!w || !h) return;
   const s = Math.min(w / VW, h / VH); $('pic').style.width = VW * s + 'px'; $('pic').style.height = VH * s + 'px';
 }
-addEventListener('resize', () => { closeBar(); if ($('paint').classList.contains('active')) layout(); });
+addEventListener('resize', () => { if ($('paint').classList.contains('active')) layout(); });
 
 function renderPalette() {
   const box = $('palette'); box.innerHTML = '';
-  COLORS.forEach(([name, hex], i) => {
-    const b = document.createElement('button'); b.className = 'crayon' + (hex === curBase ? ' on' : ''); b.innerHTML = crayonSVG(hex, i); b.setAttribute('aria-label', name); b.dataset.hex = hex;
-    b.onclick = () => { setPen('color', hex); showCur(true); tone([700]); speak(name); openBar(b); };
-    box.appendChild(b);
+  const add = (cls, name, html, pick, notes) => {   // 누르면 바로 골라짐
+    const b = document.createElement('button'); b.className = 'crayon' + cls; b.innerHTML = html; b.setAttribute('aria-label', name);
+    b.onclick = () => { pick(); showSizes(); tone(notes); speak(name + (cls ? '!' : '')); }; box.appendChild(b); return b;
+  };
+  COLORS.forEach(([name, hex], i) => { add('', name, crayonSVG(hex, i), () => setPen('color', hex), [700]).dataset.hex = hex; });
+  PENS.forEach(([id, name]) => { add(' sp ' + id, name, '<i></i>', () => setPen(id), [700, 900, 1100]).dataset.pen = id; });   // 특별한 크레용 둘: 아래에 넓게
+  $('sizes').innerHTML = '';
+  SIZES.forEach((w, i) => {
+    const b = document.createElement('button'); b.className = 'tbtn'; b.setAttribute('aria-label', `붓 굵기 ${i + 1}`); b.innerHTML = `<i style="width:calc(var(--tap) * ${[.09, .17, .26, .36, .48][i]})"></i>`;
+    b.onclick = () => { brush = w; showSizes(); tone([900 - i * 110]); }; $('sizes').appendChild(b);
   });
-  PENS.forEach(([id, name]) => {   // 특별한 크레용 둘: 아래에 넓게
-    const b = document.createElement('button'); b.className = 'crayon sp ' + id; b.dataset.pen = id; b.setAttribute('aria-label', name); b.innerHTML = '<i></i>';
-    b.onclick = () => { closeBar(); setPen(id); showCur(true); tone([700, 900, 1100]); speak(name + '!'); }; box.appendChild(b);
-  });
-  $('sizeBig').classList.toggle('on', brush === 28); $('sizeSmall').classList.toggle('on', brush === 12);
-  closeBar(); showCur(false); setEraser(erasing);
+  showSizes(); setEraser(erasing);
 }
-/* ---------- 색 바: 고른 크레용 색의 연한 색 → 진한 색 7칸 ---------- */
-// 하얀색처럼 아주 밝은 색은 더 밝게 할 수 없으므로 하얀색부터 어두워지는 쪽으로만 7칸
-const TINT_K = [.62, .42, .21, 0, -.2, -.38, -.55], TINT_K_LIGHT = [0, -.08, -.16, -.25, -.35, -.47, -.6];
-const tintsOf = hex => { const n = parseInt(hex.slice(1), 16), lum = ((n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) / 255;
-  return (lum > .95 ? TINT_K_LIGHT : TINT_K).map(k => shadeHex(hex, k)); };
-function openBar(crayon) {
-  const bar = $('shadeBar'), land = $('paint').classList.contains('land');
-  bar.innerHTML = '';
-  tintsOf(curBase).forEach((hex, i) => {
-    const t = document.createElement('button'); t.className = 'tint' + (hex === curColor ? ' on' : ''); t.style.background = hex;
-    t.setAttribute('aria-label', i < 3 ? '연한 색' : i > 3 ? '진한 색' : '크레용 색');
-    t.onclick = () => { curColor = hex; setPen('color'); bar.querySelectorAll('.tint').forEach(x => x.classList.toggle('on', x === t)); showCur(true); tone([1000 - i * 70]); };
-    bar.appendChild(t);
-  });
-  bar.className = 'on ' + (land ? 'v' : 'h');
-  // 크기는 offsetWidth로 잼 (나타나는 애니메이션의 scale에 영향받지 않게)
-  const w = bar.offsetWidth, h = bar.offsetHeight, r = crayon.getBoundingClientRect(), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  if (land) {   // 가로 화면: 색 칸(오른쪽) 바로 왼쪽, 누른 크레용 높이에
-    bar.style.left = $('side').getBoundingClientRect().left - w - 14 + 'px';
-    bar.style.top = clamp(r.top + r.height / 2 - h / 2, 8, innerHeight - h - 8) + 'px';
-  } else {      // 세로 화면: 색 칸(아래) 바로 위, 누른 크레용 위치에
-    bar.style.top = $('palette').getBoundingClientRect().top - h - 16 + 'px';
-    bar.style.left = clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8) + 'px';
-  }
-}
-function closeBar() { $('shadeBar').className = ''; }
-// 지금 고른 색을 큰 동그라미와 붓 굵기 점에 보여 줌
-function showCur(pop) {
-  const sw = $('curSw'); sw.style.background = penBg();
-  document.querySelectorAll('.tbtn.size i').forEach(i => { i.style.background = penBg(); i.style.boxShadow = '0 0 0 2px var(--ink)'; });
-  if (pop) { sw.classList.remove('pop'); void sw.offsetWidth; sw.classList.add('pop'); }
-}
-$('sizeBig').onclick = () => { brush = 28; renderPalette(); tone([500]); };
-$('sizeSmall').onclick = () => { brush = 12; renderPalette(); tone([800]); };
+function showSizes() { [...$('sizes').children].forEach((b, i) => { b.classList.toggle('on', SIZES[i] === brush); b.firstChild.style.background = penBg(); }); }
+
 const resetPic = () => { clearTimeout(draftT); dirty = false; dropDraft(pic.id); openPic(pic, true); speak('처음부터 다시 칠해요!'); };
 $('resetBtn').onclick = () => { if (!stroked) { resetPic(); return; } askErase(snapshot(), resetPic); };   // 칠한 것이 있으면 먼저 물어봄
 $('doneBtn').onclick = () => finishPic();
@@ -2468,7 +2421,7 @@ document.addEventListener('pointerdown', resetIdle, true);
 const TITLES = { home: '색칠 놀이', paint: '색칠 놀이', book: '내 그림책' };
 function show(id) {
   saveDraft(); $('confirm').classList.remove('on'); shownAt = performance.now();
-  VOICE.stop(); closeBar();
+  VOICE.stop();
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   $('title').textContent = id === 'paint' && pic ? pic.name : TITLES[id];
   if (id === 'home') { renderHome(); speak('그리고 싶은 그림을 골라요!'); }
