@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><title>중국어 문장표</title><base href="../"></head>
+<body>
+<!--
+  개발용 도구입니다 (아이 화면에는 나오지 않음). /tools/lang-check.html?lang=zh 로 엽니다.
+  docs/음성문장.txt의 한국어 문장을 lang/zh.js로 옮겨 중국어 음성 문장표(docs/음성문장-중국어.txt)를 만들고, 번역이 빠진 문장을 보여 줍니다.
+  한글 놀이터에서만 쓰는 문장은 뺍니다.
+-->
+<div data-nolang><div id="sum">불러오는 중…</div><pre id="err"></pre><textarea id="out" readonly style="width:95%;height:80vh"></textarea></div>
+<script src="lang/lang.js"></script>
+<script>
+'use strict';
+const hash = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };   // VOICE.hash와 같음
+fetch('docs/음성문장.txt').then(r => r.text()).then(txt => {
+  const rows = new Map(), miss = [], errs = [];
+  txt.split('\n').forEach(l => {
+    const [, ko, games] = l.split('\t'); if (!games || games === 'hangul' || ko === '한글 놀이터') return;
+    const zh = LANG.find(ko); if (!zh || /[가-힣]/.test(zh)) { miss.push(ko); return; }
+    const h = hash(zh); if (rows.has(h)) { if (rows.get(h)[0] !== zh) errs.push('해시 겹침 ' + zh); rows.get(h)[1].push(ko); } else rows.set(h, [zh, [ko]]);
+  });
+  document.getElementById('sum').textContent = `중국어 문장 ${rows.size}개, 번역이 빠진 문장 ${miss.length}개`;
+  document.getElementById('err').textContent = [...errs, ...miss].join('\n');
+  document.getElementById('out').textContent = ['# 중국어 음성 문장 목록 (tools/lang-check.html?lang=zh 로 만듦. 직접 고치지 않습니다. 번역은 lang/zh.js에서 고칩니다)', '# 형식: mp3 이름<TAB>중국어<TAB>한국어', ...[...rows].map(([h, [zh, ko]]) => [h, zh, ko.join(' / ')].join('\t'))].join('\n') + '\n';
+  window.DONE = { n: rows.size, miss };
+});
+</script>
+</body>
+</html>

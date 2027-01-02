@@ -53,7 +53,8 @@ h1{margin:0;flex:none;padding:calc(var(--u)*1.4) calc(var(--u)*5);border-radius:
 .wash{--c1:#8fdcf5;--c2:#39a7dd;--c3:#1b7fb4;}
 .ice{--c1:#6fd9dc;--c2:#2fb0b8;--c3:#1a8089;}
 @media (prefers-reduced-motion:reduce){.ic,.an svg,.an .eo{animation:none;}}
-/* 어른이 쓰는 설정: 구석에 옅게 */
+/* 어른이 쓰는 것: 구석에 옅게. 왼쪽은 언어, 오른쪽은 설정 */
+#langBtn{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));height:clamp(48px,calc(var(--u)*10.5),92px);padding:0 clamp(12px,calc(var(--u)*2.4),22px);border:0;border-radius:22px;background:rgba(255,255,255,.7);color:var(--ink);font-family:inherit;font-size:clamp(17px,calc(var(--u)*3.2),28px);font-weight:900;opacity:.85;cursor:pointer;}
 #setBtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:clamp(48px,calc(var(--u)*10.5),92px);height:clamp(48px,calc(var(--u)*10.5),92px);display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(255,255,255,.55);font-size:clamp(24px,calc(var(--u)*5),44px);text-decoration:none;opacity:.75;}
 /* ---------- 화면 고정 (아홉 파일 공통): 화면 전체가 튕기거나 끌려 움직이지 않게 고정, 글자 확대·선택·길게 누르기 메뉴 막기 ---------- */
 :root { color-scheme: only light; }   /* 다크 모드에서 브라우저가 화면 색을 강제로 어둡게 뒤집지 않게 함 (그림이 안 보임) */
@@ -63,10 +64,12 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 img { -webkit-user-drag: none; }
 </style>
 <script src="voice/list.js?v=f6af6488"></script>
+<script src="lang/lang.js?v=1b609c8a"></script>
 </head>
 <body>
 <div id="bg"></div>
 <h1>무엇을 하고 놀까요?</h1>
+<button id="langBtn" data-nolang></button>
 <a id="setBtn" href="settings.html" aria-label="설정 (어른용)">⚙️</a>
 <div class="cards">
   <a class="card cook" href="cooking.html" data-say="요리 놀이" data-pal="pig"><div class="shop"><div class="an"></div><div class="ic">🍳</div><div class="nm">요리 놀이</div></div></a>
@@ -97,7 +100,7 @@ const VOICE = (() => {
     } catch (e) { /* 소리 장치 없음 */ }
   }
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
-  const get = (h, left = 1) => fetch(`voice/${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
+  const get = (h, left = 1) => fetch(`${window.VOICE_DIR || 'voice/'}${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
       .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .catch(e => { if (!left) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(h, left - 1)); });
   // 음성마다 녹음 크기가 달라서(가장 큰 것과 작은 것의 차이 11.5dB), 말하는 부분의 크기를 재서 같은 크기로 들리게 할 배율을 구함
@@ -132,6 +135,7 @@ const VOICE = (() => {
     const list = [].concat(parts).filter(Boolean).map(norm).filter(Boolean);
     if (!list.length) { onend(); return; }
     list.forEach(t => heard.add(t));
+    if (window.LANG) list.forEach((t, i) => { list[i] = norm(LANG.say(t)); });   // 중국어로 바꿔 읽기 (lang/lang.js)
     const files = window.VOICE_FILES || {}, hs = list.map(hash);
     unlock();
     if (!ctx || !hs.every((h, i) => files[h] === list[i])) { console.warn('mp3 없음:', list.join(' ')); onend(); return; }
@@ -244,6 +248,8 @@ return {guestSVG,GUESTS};
 })();
 
 /* ================= 동물 마을 그리기 ================= */
+if(window.LANG)document.querySelector('.card.hangul').remove();   // 중국어일 때는 한글 놀이터가 없음
+document.getElementById('langBtn').textContent=window.LANG?'한국어':'中文';document.getElementById('langBtn').onclick=()=>setLang(window.LANG?'ko':'zh');
 (()=>{
   const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".92"><circle r="13"/><circle cx="17" cy="-5" r="17"/><circle cx="37" r="12"/><rect x="-10" y="-1" width="58" height="13" rx="6"/></g>`;
   const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-4" y="0" width="8" height="26" rx="3" fill="#a8764a"/><circle cy="-14" r="22" fill="#6cbf57"/><circle cx="-7" cy="-21" r="9" fill="#fff" opacity=".2"/></g>`;
@@ -319,7 +325,7 @@ document.addEventListener('pointerdown',()=>{document.querySelectorAll('.call').
     await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
     const wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(5000);   // 그 뒤에 새로 생긴 음성이 있으면 뒤에서 받아 둠
     const have = new Set(); for (const k of await caches.keys()) if (k.startsWith('voice-')) for (const r of await (await caches.open(k)).keys()) have.add(r.url.slice(-12, -4));
-    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`voice/${h}.mp3`)).arrayBuffer(); await wait(60); }
+    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`${window.VOICE_DIR || 'voice/'}${h}.mp3`)).arrayBuffer(); await wait(60); }
   } catch (e) { /* 지원하지 않는 기기에서는 인터넷으로만 */ }
 })();
 </script>

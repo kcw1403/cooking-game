@@ -6,9 +6,9 @@
    새 화면이나 그림을 추가하면 FILES에도 적습니다. */
 'use strict';
 const VOICE_VER = 1;
-const CORE = 'core-3', VOICE = 'voice-' + VOICE_VER;
+const CORE = 'core-4', VOICE = 'voice-' + VOICE_VER;
 const PAGES = ['index', 'cooking', 'hangul', 'numbers', 'coloring', 'think', 'icecream', 'handwash', 'toothbrush', 'settings'].map(n => n + '.html');
-const FILES = ['manifest.webmanifest', 'public/icons/icon-192.png', 'public/icons/apple-180.png', 'public/assets/images/bg-kitchen.webp', ['1f300', '1f31f', '1f33d', '1f344', '1f345', '1f347', '1f34c', '1f34e', '1f353', '1f355', '1f359', '1f35a', '1f35e', '1f361', '1f362', '1f36f', '1f373', '1f37d', '1f389', '1f3e0', '1f446', '1f450', '1f4a5', '1f4a7', '1f504', '1f50a', '1f525', '1f52a', '1f60b', '1f6b0', '1f7e9', '1f90f', '1f944', '1f953', '1f955', '1f95a', '1f95b', '1f95e', '1f964', '1f96a', '1f96c', '1f9c0', '1f9c2', '1f9c8', '1f9fd', '1fad1', '1fad2', '1fad7', '1fae7', '23f3', '2668', '2705', '2728', '274c', '2b50', '2b55'].map(c => `img/fluent/${c}.png`)].flat();
+const FILES = ['manifest.webmanifest', 'lang/lang.js', 'lang/zh.js', 'voice/zh/list.js', 'public/icons/icon-192.png', 'public/icons/apple-180.png', 'public/assets/images/bg-kitchen.webp', ['1f300', '1f31f', '1f33d', '1f344', '1f345', '1f347', '1f34c', '1f34e', '1f353', '1f355', '1f359', '1f35a', '1f35e', '1f361', '1f362', '1f36f', '1f373', '1f37d', '1f389', '1f3e0', '1f446', '1f450', '1f4a5', '1f4a7', '1f504', '1f50a', '1f525', '1f52a', '1f60b', '1f6b0', '1f7e9', '1f90f', '1f944', '1f953', '1f955', '1f95a', '1f95b', '1f95e', '1f964', '1f96a', '1f96c', '1f9c0', '1f9c2', '1f9c8', '1f9fd', '1fad1', '1fad2', '1fad7', '1fae7', '23f3', '2668', '2705', '2728', '274c', '2b50', '2b55'].map(c => `img/fluent/${c}.png`)].flat();
 const keyOf = url => { const u = new URL(url); if (u.pathname.endsWith('/')) u.pathname += 'index.html'; if (/\.html$/.test(u.pathname)) u.search = ''; u.hash = ''; return u.href; };   // html은 주소 뒤 ?v=…가 달라도 같은 것으로 봄
 
 self.addEventListener('install', e => e.waitUntil((async () => {
@@ -52,6 +52,6 @@ self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url); if (q.method !== 'GET' || u.origin !== location.origin || !u.href.startsWith(self.registration.scope)) return;
   const path = u.href.slice(self.registration.scope.length).split(/[?#]/)[0];
   if (path === '' || PAGES.includes(path)) e.respondWith(page(q));
-  else if (/^voice\/[0-9a-f]{8}\.mp3$/.test(path)) e.respondWith(voice(q));
+  else if (/^voice\/(zh\/)?[0-9a-f]{8}\.mp3$/.test(path)) e.respondWith(voice(q));
   else if (path === 'voice/list.js' || FILES.includes(path) || /^(public\/(icons|assets)|img\/fluent)\//.test(path)) e.respondWith(asset(q, e));
 });

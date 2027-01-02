@@ -42,6 +42,7 @@ body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none
 img { -webkit-user-drag: none; }
 </style>
 <script src="voice/list.js?v=f6af6488"></script>
+<script src="lang/lang.js?v=1b609c8a"></script>
 </head>
 <body>
 <header><button id="homeBtn" aria-label="처음으로">🏠</button><h1>설정</h1></header>
@@ -64,9 +65,11 @@ img { -webkit-user-drag: none; }
 /* ================= 인터넷 없이 하기 =================
    기기에 기억하는 값 localStorage 'offline': 'on' 다 받음(sw.js가 켜짐), 'part' 받다가 멈춤, 없음 = 인터넷이 될 때만 (처음 상태)
    음성을 먼저 다 받은 뒤 sw.js를 켭니다. 그래서 받다가 멈추면 놀이는 원래처럼 인터넷으로 됩니다. */
-const $ = id => document.getElementById(id), TOTAL = '약 25MB', VOICE_CACHE = 'voice-1';   // sw.js의 VOICE와 같게 (make-voice-melo.py --redo가 함께 바꿈)
+const $ = id => document.getElementById(id), TOTAL = window.LANG ? '약 11MB' : '약 26MB', DIR = window.VOICE_DIR || 'voice/', VOICE_CACHE = 'voice-1';   // sw.js의 VOICE와 같게 (make-voice-melo.py --redo가 함께 바꿈)
 const CAN = 'serviceWorker' in navigator && 'caches' in window && /^https?:$/.test(location.protocol);
-const state = () => { try { return localStorage.getItem('offline') || ''; } catch (e) { return ''; } };
+// 'offline-lang': 다 받은 언어(예: 'ko,zh'). 다른 언어만 받은 기기에서는 'more'(지금 언어는 더 받아야 함)
+const LG = window.LANG ? LANG.code : 'ko', langs = () => { try { return (localStorage.getItem('offline-lang') || 'ko').split(','); } catch (e) { return ['ko']; } };
+const state = () => { try { const s = localStorage.getItem('offline') || ''; return s === 'on' && !langs().includes(LG) ? 'more' : s; } catch (e) { return ''; } };
 const setState = v => { try { v ? localStorage.setItem('offline', v) : localStorage.removeItem('offline'); } catch (e) {} };
 const files = () => Object.keys(window.VOICE_FILES || {});
 let run = 0;   // 0이면 받는 중이 아님
@@ -82,7 +85,7 @@ function draw() {
 const progress = (n, all) => { const k = Math.floor(n / all * 100); $('bar').firstElementChild.style.width = k + '%'; return k; };
 const haveVoices = async () => new Set((await (await caches.open(VOICE_CACHE)).keys()).map(r => r.url.slice(-12, -4)));
 async function download() {
-  const my = run = Date.now(); setState('part'); draw(); msg('준비하고 있습니다…'); let lock = null;
+  const my = run = Date.now(), more = state() === 'more'; if (!more) setState('part'); draw(); msg('준비하고 있습니다…'); let lock = null;
   try { lock = await navigator.wakeLock.request('screen'); } catch (e) { /* 화면이 꺼질 수 있음: 꺼지면 이어받기 */ }
   try {
     const c = await caches.open(VOICE_CACHE), have = await haveVoices(), all = files(), todo = all.filter(h => !have.has(h)), total = all.length + 60; let done = all.length - todo.length;   // 60: 화면과 그림 몫
@@ -91,7 +94,7 @@ async function download() {
     const one = async () => {
       while (todo.length && run === my) {
         const h = todo.shift();
-        for (let t = 0; ; t++) { try { const r = await fetch(`voice/${h}.mp3`); if (!r.ok) throw new Error(r.status); await c.put(new URL(`voice/${h}.mp3`, location.href).href, r); break; } catch (e) { if (t >= 2 || e.name === 'QuotaExceededError') throw e; await new Promise(ok => setTimeout(ok, 800)); } }
+        for (let t = 0; ; t++) { try { const r = await fetch(`${DIR}${h}.mp3`); if (!r.ok) throw new Error(r.status); await c.put(new URL(`${DIR}${h}.mp3`, location.href).href, r); break; } catch (e) { if (t >= 2 || e.name === 'QuotaExceededError') throw e; await new Promise(ok => setTimeout(ok, 800)); } }
         done++; show();
       }
     };
@@ -101,14 +104,14 @@ async function download() {
     await new Promise((ok, no) => { const f = () => sw.state === 'activated' ? ok() : sw.state === 'redundant' ? no(new Error('설치 실패')) : 0; sw.addEventListener('statechange', f); f(); });
     if (run !== my) { await reg.unregister(); return; }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // 기기가 마음대로 지우지 않게 부탁
-    progress(1, 1); setState('on'); run = 0; draw(); msg('다 받았습니다! 이제 인터넷 없이도 할 수 있습니다.');
+    progress(1, 1); try { localStorage.setItem('offline-lang', [...new Set([...(more ? langs() : []), LG])].join()); } catch (e) {} setState('on'); run = 0; draw(); msg('다 받았습니다! 이제 인터넷 없이도 할 수 있습니다.');
   } catch (e) {
     if (run === my) { run = 0; draw(); msg(e.name === 'QuotaExceededError' ? '기기의 저장 공간이 모자랍니다. 공간을 비운 뒤 이어받기를 눌러 주세요.' : '인터넷이 끊겼습니다. 연결을 확인하고 이어받기를 눌러 주세요.', true); }
   } finally { if (lock) lock.release().catch(() => {}); }
 }
 function pause() { run = 0; draw(); msg('멈췄습니다. 이어받기를 누르면 남은 것만 받습니다.'); }
 async function removeAll() {
-  setState(''); run = 0;
+  setState(''); try { localStorage.removeItem('offline-lang'); } catch (e) {} run = 0;
   for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
   for (const k of await caches.keys()) if (/^(core|voice)-/.test(k)) await caches.delete(k);
   progress(0, 1); draw(); msg('지웠습니다. 이제 인터넷이 될 때만 놀이가 열립니다.');
@@ -162,7 +165,7 @@ if (CAN && state() === 'part') haveVoices().then(h => { const a = files(); if (!
     await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
     const wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(5000);   // 그 뒤에 새로 생긴 음성이 있으면 뒤에서 받아 둠
     const have = new Set(); for (const k of await caches.keys()) if (k.startsWith('voice-')) for (const r of await (await caches.open(k)).keys()) have.add(r.url.slice(-12, -4));
-    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`voice/${h}.mp3`)).arrayBuffer(); await wait(60); }
+    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`${window.VOICE_DIR || 'voice/'}${h}.mp3`)).arrayBuffer(); await wait(60); }
   } catch (e) { /* 지원하지 않는 기기에서는 인터넷으로만 */ }
 })();
 </script>

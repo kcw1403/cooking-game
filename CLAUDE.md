@@ -48,6 +48,8 @@
 | `settings.html` | 설정 화면(어른용, 음성 없음). 인터넷 없이 하기 받기·지우기 |
 | `tools/make-icons.js` | 홈 화면 아이콘 만들기 (Playwright 필요) |
 | `tools/voice-lines.html` | 개발용 도구. 아홉 화면의 `voiceLines()`를 모아 음성 문장표를 만든다 |
+| `lang/lang.js`, `lang/zh.js`, `voice/zh/` | 중국어(간체자) 버전. 놀이 코드는 한국어로만 쓰고, 중국어를 고른 기기에서는 `lang.js`가 화면 글과 말을 `zh.js` 번역표로 바꾼다. 한글 놀이터는 중국어에 없다. **새 글이나 문장을 넣으면 `zh.js`에도 번역을 넣고** `tools/lang-check.html?lang=zh`로 `docs/음성문장-중국어.txt`를 다시 만든 뒤 `tools/make-voice-melo.py --zh`로 음성을 만든다 |
+| `tools/lang-check.html` | 개발용 도구. 중국어 문장표를 만들고 번역이 빠진 문장을 찾는다 |
 | `docs/음성문장.txt` | 음성 문장표 (mp3 이름, 문장, 쓰는 놀이). `tools/voice-lines.html` 결과를 저장한 것 |
 | `assets/raw/`, `public/assets/` | 이미지 AI로 만든 그림의 원본과 게임용 그림. `scripts/process-assets.js`(`npm run assets`)가 누끼·크기·압축을 하고, `public/assets/toddler-assets.js`가 화면에 연결한다. 규칙은 스킬 `toddler-game-assets`. `package.json`은 이 도구용이고 놀이 화면은 쓰지 않는다 |
 | `coloring-src/` | 색칠 그림 개발 자료. 앱은 쓰지 않음. `custom/`(원본 선 그림 이미지), `pics/`(그림별 현재 모습 png와 PICS 코드 txt), `contact-sheet.png`(144장 목록), `index.csv`, `rules.md`(그림 규칙 발췌) |

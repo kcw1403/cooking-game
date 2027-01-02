@@ -432,6 +432,7 @@ img { -webkit-user-drag: none; }
 </div>
 
 <script src="voice/list.js?v=f6af6488"></script>
+<script src="lang/lang.js?v=1b609c8a"></script>
 <script>
 'use strict';
 const $=(s,p=document)=>p.querySelector(s);
@@ -552,7 +553,7 @@ const VOICE = (() => {
     } catch (e) { /* 소리 장치 없음 */ }
   }
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, unlock, true));
-  const get = (h, left = 1) => fetch(`voice/${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
+  const get = (h, left = 1) => fetch(`${window.VOICE_DIR || 'voice/'}${h}.mp3`)      // 못 받으면 잠시 뒤 한 번 더 받음
       .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .catch(e => { if (!left) throw e; return new Promise(ok => setTimeout(ok, 400)).then(() => get(h, left - 1)); });
   // 음성마다 녹음 크기가 달라서(가장 큰 것과 작은 것의 차이 11.5dB), 말하는 부분의 크기를 재서 같은 크기로 들리게 할 배율을 구함
@@ -587,6 +588,7 @@ const VOICE = (() => {
     const list = [].concat(parts).filter(Boolean).map(norm).filter(Boolean);
     if (!list.length) { onend(); return; }
     list.forEach(t => heard.add(t));
+    if (window.LANG) list.forEach((t, i) => { list[i] = norm(LANG.say(t)); });   // 중국어로 바꿔 읽기 (lang/lang.js)
     const files = window.VOICE_FILES || {}, hs = list.map(hash);
     unlock();
     if (!ctx || !hs.every((h, i) => files[h] === list[i])) { console.warn('mp3 없음:', list.join(' ')); onend(); return; }
@@ -1810,7 +1812,7 @@ showMenu();
     await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
     const wait = ms => new Promise(ok => setTimeout(ok, ms)); await wait(5000);   // 그 뒤에 새로 생긴 음성이 있으면 뒤에서 받아 둠
     const have = new Set(); for (const k of await caches.keys()) if (k.startsWith('voice-')) for (const r of await (await caches.open(k)).keys()) have.add(r.url.slice(-12, -4));
-    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`voice/${h}.mp3`)).arrayBuffer(); await wait(60); }
+    for (const h of Object.keys(window.VOICE_FILES || {})) if (!have.has(h)) { while (document.hidden || !navigator.onLine) await wait(3000); await (await fetch(`${window.VOICE_DIR || 'voice/'}${h}.mp3`)).arrayBuffer(); await wait(60); }
   } catch (e) { /* 지원하지 않는 기기에서는 인터넷으로만 */ }
 })();
 </script>
